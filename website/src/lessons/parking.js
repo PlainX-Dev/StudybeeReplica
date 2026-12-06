@@ -64,6 +64,14 @@ LESSONS.parking = {
         '<p>Passengers should get out on the side facing the pavement when they can.</p>',
       pics: [{ road: { lanes: 2, you: { x: 234, y: 200 }, objects: [{ kind: 'bike', x: 206, y: 330, dir: 'up', label: 'C', color: 'green' }] } }],
     },
+    {
+      h: "Time plates, dates and yellow lines",
+      body: "<p>A white <strong>time plate</strong> under a sign says when the sign applies. Times <strong>without brackets</strong> apply on weekdays (Monday to Friday). Times <strong>in brackets</strong> apply on the day before a Sunday or public holiday, usually Saturday. <strong>Red</strong> times apply on Sundays and public holidays. A day with no times on the plate has no ban.</p>" +
+        "<p>On the post in the picture, parking is banned 8–18 on weekdays, 8–14 on Saturdays and 11–15 on Sundays and public holidays. So on a Saturday at 15:00 you may park.</p>" +
+        "<p>Some no-parking signs have white lines across the middle: <strong>one</strong> line means <strong>odd</strong> dates (1st, 3rd, 5th…), <strong>two</strong> lines mean <strong>even</strong> dates (2nd, 4th…). They are often used where the street is cleaned.</p>" +
+        "<p>A <strong>continuous yellow line</strong> along the edge of the road bans <strong>stopping and parking</strong>. A <strong>dashed yellow line</strong> bans <strong>parking</strong> only, so a short stop to let someone out is allowed.</p>",
+      pics: [{"post": {"signs": ["no-parking"], "plate": [{"t": "8 - 18"}, {"t": "(8 - 14)"}, {"t": "11 - 15", "red": true}]}}],
+    },
   ],
   keyFacts: [
     'Letting passengers on or off and loading goods is stopping, not parking. Waiting for someone is parking, even with the engine running.',
@@ -76,5 +84,8 @@ LESSONS.parking = {
     'One red bar = no parking. Red cross = no stopping or parking. They apply on the side of the road where the sign stands.',
     'On unlit roads in the dark, a standing car shows parking lights.',
     'Check the mirror and look over your shoulder for cyclists before you open the door.',
+    "Time plates: no brackets = weekdays, brackets = day before a Sunday or holiday (usually Saturday), red = Sundays and holidays.",
+    "Continuous yellow edge line = no stopping or parking. Dashed yellow edge line = no parking.",
+    "No-parking sign with one line = odd dates, two lines = even dates.",
   ],
 };

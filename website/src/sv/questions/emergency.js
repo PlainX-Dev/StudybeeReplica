@@ -110,4 +110,15 @@ SV.q({
     options: ['Avbryter hjärt-lungräddningen och väntar på ambulansen i stället', 'Använder den inte, bara utbildad personal får använda en hjärtstartare', 'Använder den bara om personen andas', 'Slår på den och följer de talade instruktionerna, och fortsätter med hjärt-lungräddning när den säger till'],
     explain: 'En publik hjärtstartare är gjord för att vem som helst ska kunna använda den. Den talar om vad du ska göra, analyserar hjärtrytmen och ger bara en strömstöt om det behövs. Fortsätt med hjärt-lungräddning mellan instruktionerna.',
   },
+  'emergency-23': {
+    q: "Din bil går sönder på motorvägen och du lyckas stanna på vägrenen. I vilken ordning ska du göra följande?\n1) Ringa efter hjälp 2) Få ut alla och ställa er bakom vägräcket 3) Slå på varningsblinkers 4) Ta på en reflexväst",
+    options: [
+      "3, 4, 2 och 1",
+      "2, 3, 1 och 4",
+      "1, 3, 2 och 4",
+      "3, 1, 4 och 2",
+      "4, 2, 3 och 1",
+    ],
+    explain: "Varna först andra med varningsblinkers, ta på västen innan du kliver ut, få ut alla på sidan bort från trafiken och bakom vägräcket, och ring efter hjälp därifrån. Att sitta kvar i en bil på vägrenen är farligt.",
+  },
 });

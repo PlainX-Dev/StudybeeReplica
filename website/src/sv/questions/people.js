@@ -232,4 +232,39 @@ SV.q({
     ],
     explain: 'Trötthet och alkohol gör att du reagerar långsammare och försämrar ditt omdöme. Under den extra reaktionstiden fortsätter bilen i full fart, så den totala stoppsträckan blir längre.',
   },
+  'people-25': {
+    q: "Vilka av dessa är tecken på att du är för trött för att köra?\n1) Du gäspar om och om igen 2) Du minns inte de senaste kilometrarna 3) Du vinglar i körfältet 4) Ögonlocken känns tunga 5) Du känner dig piggare med fönstret öppet",
+    options: ["1, 2, 3 och 4", "1 och 4", "Alla fem", "2 och 3", "1, 3 och 5"],
+    explain: "Gäspningar, minnesluckor, vinglande och tunga ögonlock varnar för att du kan somna. Frisk luft eller hög musik döljer bara tröttheten några minuter: det enda som hjälper är att stanna och vila eller sova.",
+  },
+  'people-26': {
+    q: "Hur skiljer sig nya förare oftast från erfarna i var de tittar?",
+    options: [
+      "De tittar närmare framför bilen och kollar sidorna och speglarna mindre",
+      "De tittar längre fram och i speglarna oftare",
+      "De sprider sin uppmärksamhet mer",
+      "Det finns ingen skillnad när de väl har körkort",
+    ],
+    explain: "Nya förare fäster ofta blicken strax framför bilen och missar det som händer vid sidorna och bakom. Träna på att flytta blicken: långt fram, åt sidorna och till speglarna.",
+  },
+  'people-27': {
+    q: "Vilket personlighetsdrag är kopplat till högre risk att råka ut för en olycka?",
+    options: [
+      "Att söka spänning och handla impulsivt",
+      "Att känna sina egna begränsningar",
+      "Att vara försiktig i nya situationer",
+      "Att planera resan i förväg",
+    ],
+    explain: "Förare som söker spänning och handlar impulsivt tar större risker och råkar oftare ut för olyckor. Att veta hur du själv reagerar hjälper dig att behålla kontrollen.",
+  },
+  'people-28': {
+    q: "Dina kompisar i bilen hejar på dig att köra fortare. Vad ska du göra?",
+    options: [
+      "Hålla en säker hastighet: du har ansvaret för alla i bilen",
+      "Öka lite så att de slutar tjata",
+      "Köra fortare en kort sträcka för att göra dem nöjda",
+      "Bara köra fortare där det inte finns någon annan trafik",
+    ],
+    explain: "Grupptryck är en känd orsak till olyckor bland unga förare. Som förare bestämmer du, och du har ansvaret för dina passagerare.",
+  },
 });

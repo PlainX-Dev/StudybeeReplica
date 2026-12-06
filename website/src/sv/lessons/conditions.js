@@ -47,5 +47,6 @@ SV.lessons.conditions = {
     'Isen är halast runt 0 °C; broar fryser först.',
     'Vilt är mest aktivt i gryning och skymning, och fler djur kan följa efter.',
     'Krock med älg, rådjur eller vildsvin: märk ut platsen och anmäl till polisen.',
+    "När du möter en bil i mörker, slå på helljuset igen när ni passerar varandra.",
   ],
 };

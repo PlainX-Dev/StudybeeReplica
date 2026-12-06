@@ -31,7 +31,10 @@ QB.push(
 ```
 
 Rules:
-- 3 or 4 options (2 only for true/false style), exactly one correct.
+- 3 to 5 options (2 only for yes/no style), exactly one correct. The real test uses all of these.
+- Combination questions, as on the real test: list numbered statements in `q` on their own lines
+  (`\n1) ... 2) ...`) and make the options combinations (`'1, 2 and 4'`, `'All five'`). Add
+  `fixedOrder: true` so the options are not shuffled. Use it for orderings ("in which order...") too.
 - Wrong options must be plausible: the mistakes real learners make.
 - `explain` teaches the rule in 1–3 sentences: why the answer is right and, where useful, why the tempting wrong answer is wrong.
 - Write plain English, as the real test does. No "all of the above".
@@ -45,6 +48,13 @@ All pictures are drawn by `src/scenes.js`. Read its header comments for every op
 
 ### `{ sign: 'yield' }` / `{ signs: ['yield','stop','main-road'], labels: ['A','B','C'] }`
 Sign names: run `node -e "require('./src/scenes.js'); console.log(Signs.list().join(' '))"`.
+
+### `{ post: { signs: ['no-parking'], plate: [{ t: '8 - 18' }, { t: '(8 - 14)' }, { t: '11 - 15', red: true }] } }`
+A sign post with a white time plate (T6) under it. No brackets = weekdays, brackets = day before a Sunday
+or public holiday, red = Sundays and public holidays. Any sign key works, including catalogue keys like `'c37'`.
+
+Every other official sign, plate, signal and road marking is available by its lower-case code
+(`'a29'`, `'t6'`, `'sig8'`, `'m21'`), from `src/signs-catalog.js` (tools/fetch_sign_catalog.py).
 
 ### `{ junction: {...} }` — top-down, 400×400, YOU come from the bottom (`'S'`).
 ```js

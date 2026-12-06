@@ -40,6 +40,13 @@ SV.lessons.people = {
         '<li>Barn som är <strong>kortare än 135 cm</strong> ska använda bilbarnstol, bälteskudde eller annan lämplig skyddsanordning för barn.</li>' +
         '<li>Placera aldrig en <strong>bakåtvänd bilbarnstol</strong> framför en <strong>aktiverad krockkudde</strong>.</li></ul>',
     },
+    {
+      h: "Trötthet, blicken och de du har med dig",
+      body: "<p>Varningstecken på <strong>trötthet</strong>: du gäspar om och om igen, ögonlocken känns tunga, du vinglar i körfältet och du minns inte de senaste kilometrarna. Frisk luft eller hög musik döljer det bara i några minuter. Det enda som hjälper är att <strong>stanna och vila eller sova</strong>.</p>" +
+        "<p>Nya förare tittar ofta <strong>precis framför bilen</strong> och kollar sidorna och speglarna för lite. Öva på att flytta blicken: långt fram, åt sidorna och i speglarna.</p>" +
+        "<p>Förare som <strong>söker spänning och handlar impulsivt</strong> tar större risker och krockar oftare. Att känna till hur du själv reagerar hjälper dig att behålla kontrollen.</p>" +
+        "<p><strong>Grupptryck</strong> från kompisar i bilen är en känd orsak till olyckor bland unga förare. Du är föraren: du bestämmer hastigheten och du ansvarar för alla i bilen.</p>",
+    },
   ],
   keyFacts: [
     'Gräns för rattfylleri: 0,2 promille (0,10 mg/l i utandningsluften).',
@@ -52,5 +59,8 @@ SV.lessons.people = {
     'Barn under 135 cm ska ha bilbarnstol eller bälteskudde; ingen bakåtvänd stol framför en aktiverad krockkudde.',
     'Riskutbildning: två delar, båda gjorda före kunskapsprovet och körprovet.',
     'En förare som är farlig i trafiken just nu: håll avstånd och ring 112 när det är säkert (114 14 är för sådant som inte är akut).',
+    "Trötthet: gäspningar, tunga ögonlock, vinglande och minnesluckor. Bara vila eller sömn hjälper.",
+    "Nya förare tittar för nära framför bilen. Flytta blicken långt fram, åt sidorna och i speglarna.",
+    "Spänningssökande och impulsiva förare krockar oftare. Grupptryck från passagerare är en känd risk: du bestämmer.",
   ],
 };

@@ -220,4 +220,9 @@ SV.q({
     ],
     explain: 'Den blå fyrkanten med en vit pil (din) och en röd pil (mötande) betyder att du har företräde framför mötande trafik på den smala sträckan. Var ändå uppmärksam ifall den andra föraren inte lämnar företräde.',
   },
+  'signs-25': {
+    q: "Vilka av dessa är varningsmärken?",
+    options: ["1, 3 och 5", "1, 3, 5 och 6", "1, 2, 3 och 5", "3 och 5", "Alla"],
+    explain: "Varningsmärken är trianglar med röd kant och gul botten som pekar uppåt. Märket för väjningsplikt (6) är också en triangel, men den pekar nedåt: det är ett väjningspliktsmärke.",
+  },
 });

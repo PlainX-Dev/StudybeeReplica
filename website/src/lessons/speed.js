@@ -68,5 +68,6 @@ LESSONS.speed = {
     'Overtake on the left; a vehicle turning left is overtaken on the right.',
     'No overtaking before hilltops, in bends, just before or on an uncontrolled pedestrian crossing, or across a solid line.',
     'Being overtaken: keep right and do not speed up.',
+    "Towing a trailer: at most 80 km/h, even where the signs allow more.",
   ],
 };

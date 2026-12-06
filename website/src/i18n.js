@@ -68,7 +68,7 @@
       }
       if (window.Signs) {
         const name = window.Signs.name;
-        window.Signs.name = (n) => SV.signs[n] || name(n);
+        window.Signs.name = (n) => SV.signs[n] || (window.Signs.svName && window.Signs.svName(n)) || name(n);
       }
     },
   };

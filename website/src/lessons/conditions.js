@@ -53,5 +53,6 @@ LESSONS.conditions = {
     'Ice is most slippery around 0 °C; bridges freeze first.',
     'Wildlife is most active at dawn and dusk, and more animals may follow.',
     'Hit a moose, deer or wild boar: mark the place and report to the police.',
+    "After meeting a car in the dark, switch back to full beam as you pass it.",
   ],
 };

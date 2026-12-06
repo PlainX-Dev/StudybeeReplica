@@ -49,6 +49,14 @@ SV.lessons.vehicle = {
         '<li><strong>Föraren</strong> ansvarar för att bilen är i trafiksäkert skick under körningen, även om bilen är lånad.</li>' +
         '<li>En bil med <strong>körförbud</strong> får bara köras till en besiktning eller till och från en reparation.</li></ul>',
     },
+    {
+      h: "Vikter, bredd och skyltar på fordon",
+      body: "<p><strong>Tjänstevikt</strong> är bilen körklar: full tank, vätskor, reservhjul, verktyg och en förare, som räknas som 75 kg. <strong>Totalvikt</strong> är tjänstevikten plus den tyngsta last bilen får ta. Passagerare och bagage är last. Båda vikterna står i registreringsbeviset.</p>" +
+        "<p>Med B-körkort får totalvikten vara högst <strong>3 500 kg</strong>. Ett fordon får vara högst <strong>2,6 m brett</strong>, lasten inräknad.</p>" +
+        "<p>Om <strong>temperaturmätaren</strong> stiger är den troligaste orsaken för lite <strong>kylarvätska</strong>. Stanna när det är säkert och låt motorn svalna. Öppna aldrig locket på ett varmt kylsystem.</p>" +
+        "<p>En rektangulär <strong>orange skylt</strong> fram och bak betyder att fordonet transporterar <strong>farligt gods</strong>. En <strong>orange triangel med röd kant</strong> (LGF-skylt) visar ett <strong>långsamtgående fordon</strong>, till exempel en traktor eller en A-traktor.</p>" +
+        "<p><strong>Bromssträckan</strong> beror på hastigheten, vägbanan, däcken och bromsarna. Din <strong>reaktionstid</strong> lägger till reaktionssträckan före den. Tillsammans blir de <strong>stoppsträckan</strong>.</p>",
+    },
   ],
   keyFacts: [
     'B-körkort: totalvikt högst 3 500 kg och högst 8 passagerare utöver föraren.',
@@ -61,5 +69,8 @@ SV.lessons.vehicle = {
     'Last som sticker ut mer än 1 m bakåt ska markeras; föraren ansvarar för att den är säkrad.',
     'Körförbud: kör bara till besiktning eller till och från reparation.',
     'Ägaren: försäkring, besiktning, skatt. Föraren: trafiksäker bil och säkrad last under körning.',
+    "Tjänstevikt = bilen körklar med en förare på 75 kg. Totalvikt = tjänstevikt + maxlast. B-körkort: totalvikt högst 3 500 kg.",
+    "Ett fordon får vara högst 2,6 m brett, lasten inräknad.",
+    "Orange rektangulär skylt = farligt gods. Orange triangel med röd kant (LGF) = långsamtgående fordon.",
   ],
 };

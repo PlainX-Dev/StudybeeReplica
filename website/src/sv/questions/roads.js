@@ -230,4 +230,19 @@ SV.q({
     ],
     explain: 'Det är förbjudet att göra U-sväng, backa och köra på mittremsan på motorväg. Kör vidare till nästa avfart för att vända.',
   },
+  'roads-25': {
+    q: "Vid ett vägarbete finns både vita och gula vägmarkeringar, och de stämmer inte överens. Vilka följer du?",
+    options: ["De gula", "De vita", "De som syns tydligast"],
+    explain: "Gula markeringar är tillfälliga, till exempel vid vägarbeten, och gäller i stället för de vita så länge de finns.",
+  },
+  'roads-26': {
+    q: "Hur nära en plankorsning får du parkera?",
+    options: [
+      "Inte närmare än 30 m",
+      "Inte närmare än 10 m",
+      "Inte närmare än 5 m",
+      "Var som helst, bara du inte står på spåret",
+    ],
+    explain: "Du får inte parkera inom 30 m från en plankorsning, så att du aldrig blockerar den eller skymmer den för andra. Att stanna är bara förbjudet i själva korsningen: stanna aldrig på spåret.",
+  },
 });

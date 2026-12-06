@@ -300,4 +300,17 @@ QB.push(
     answer: 3,
     explain: 'Full beam would dazzle the driver ahead through the mirrors. Use dipped beam when you are close behind another vehicle, just as when meeting one.',
   },
+  {
+    id: "conditions-25",
+    topic: "conditions",
+    q: "You dipped your headlights to meet a car in the dark. When should you switch back to full beam?",
+    options: [
+      "As you pass the oncoming car",
+      "Five car lengths before you meet",
+      "Only when the other car is far behind you",
+      "Not until the next straight stretch",
+    ],
+    answer: 0,
+    explain: "Switch to full beam again as you pass the other car. That lights up the road straight away, where pedestrians or animals may have been hidden by the oncoming headlights.",
+  },
 );

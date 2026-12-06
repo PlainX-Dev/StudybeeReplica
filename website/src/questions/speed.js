@@ -304,4 +304,13 @@ QB.push(
     answer: 0,
     explain: 'The speed limit is a maximum, and you often need to drive slower. But driving very slowly without a good reason, so that others are held up unnecessarily, is not allowed and can tempt others into risky overtaking.',
   },
+  {
+    id: "speed-25",
+    topic: "speed",
+    q: "You are towing a braked trailer on a motorway where the limit is 120 km/h. How fast may you drive at most?",
+    options: ["120 km/h", "110 km/h", "100 km/h", "90 km/h", "80 km/h"],
+    answer: 4,
+    fixedOrder: true,
+    explain: "A car towing a trailer may drive at most 80 km/h, even where the signs allow more. A lower limit on a sign still applies.",
+  },
 );

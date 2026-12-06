@@ -331,4 +331,14 @@ QB.push(
     answer: 1,
     explain: 'Turning right still takes you into B\'s lane. With a give-way sign you must give way to all traffic on the road you enter, including traffic from the left.',
   },
+  {
+    id: "priority-27",
+    topic: "priority",
+    q: "After which of these signs does the right-hand rule NOT apply at the next junction?",
+    img: { signs: ["yield", "main-road", "stop", "w-crossroads", "end-main-road"], labels: ["1", "2", "3", "4", "5"] },
+    options: ["1, 2 and 3", "1 and 3", "1, 2, 3 and 5", "2, 4 and 5", "All of them"],
+    answer: 0,
+    fixedOrder: true,
+    explain: "Give way (1) and stop (3) mean you give way to all crossing traffic, and on a priority road (2) the side roads give way to you. The crossroads warning (4) marks a junction where the right-hand rule applies, and after the priority road ends (5) it applies again unless other signs say otherwise.",
+  },
 );

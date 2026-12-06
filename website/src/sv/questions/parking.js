@@ -240,4 +240,63 @@ SV.q({
     ],
     explain: 'Det blå P-märket visar en plats där parkering är tillåten. Läs alltid eventuella tilläggstavlor, som kan ange tidsgränser, kräva avgift eller reservera platsen för vissa fordon.',
   },
+  'parking-25': {
+    q: "Det är lördag klockan 15. Får du parkera här?",
+    options: [
+      "Ja, på lördagar gäller förbudet bara 8–14",
+      "Nej, förbudet gäller till 18",
+      "Nej, det är parkeringsförbud hela dagen på lördagar",
+    ],
+    explain: "Tider utan parentes gäller vardagar, tider inom parentes gäller dagen före sön- och helgdag (oftast lördag), och röda tider gäller sön- och helgdagar. Den här lördagen slutar förbudet klockan 14.",
+  },
+  'parking-26': {
+    q: "Det är söndag klockan 11. Får du parkera här?",
+    options: [
+      "Ja, förbudet gäller inte sön- och helgdagar",
+      "Nej, förbudet gäller 8–18 varje dag",
+      "Nej, på söndagar gäller förbudet 8–14",
+    ],
+    explain: "Tider utan parentes gäller vardagar, tider inom parentes gäller dagen före sön- och helgdag (oftast lördag), och röda tider gäller sön- och helgdagar. Tavlan har inga röda tider, så förbudet gäller inte på söndagen. Andra regler, som förbudet nära korsningar, gäller fortfarande.",
+  },
+  'parking-27': {
+    q: "Det är en helgdag klockan 12. Får du stanna här en kort stund för att släppa av en passagerare?",
+    options: [
+      "Nej, på helgdagar gäller förbudet 11–15",
+      "Ja, förbudet gäller bara 7–9",
+      "Ja, att släppa av en passagerare räknas inte som att stanna",
+    ],
+    explain: "Tider utan parentes gäller vardagar, tider inom parentes gäller dagen före sön- och helgdag (oftast lördag), och röda tider gäller sön- och helgdagar. Märket förbjuder både att stanna och att parkera, så mellan 11 och 15 på en helgdag får du inte ens släppa av en passagerare.",
+  },
+  'parking-28': {
+    q: "Det är tisdag den 14:e och klockan är 10. Får du parkera här?",
+    options: [
+      "Nej, här är det parkeringsförbud dagar med jämnt datum under de här tiderna",
+      "Ja, förbudet gäller bara dagar med udda datum",
+      "Ja, förbudet gäller bara på natten",
+    ],
+    explain: "Märket förbjuder parkering dagar med jämnt datum, här mellan 8 och 16 på vardagar. Den 14:e är ett jämnt datum, så du får inte parkera nu. Den 15:e hade du fått det.",
+  },
+  'parking-29': {
+    q: "Längs vägkanten finns en heldragen gul linje. Vad betyder den?",
+    options: [
+      "Du får inte stanna eller parkera längs den",
+      "Du får stanna men inte parkera längs den",
+      "Bara bussar får stanna längs den",
+      "Den markerar kanten på ett cykelfält",
+    ],
+    explain: "En heldragen gul linje längs kanten förbjuder både att stanna och att parkera. En streckad gul linje förbjuder bara parkering, så du får stanna en kort stund, till exempel för att släppa av någon.",
+  },
+  'parking-30': {
+    q: "Längs trottoarkanten finns en streckad gul linje. Får du stanna här en kort stund för att släppa av en passagerare?",
+    options: [
+      "Ja, en streckad gul linje förbjuder bara parkering",
+      "Nej, en streckad gul linje förbjuder även att stanna",
+    ],
+    explain: "En streckad gul linje förbjuder parkering men inte att stanna, så du får stanna en kort stund för att släppa av någon eller lasta. En heldragen gul linje förbjuder båda.",
+  },
+  'parking-31': {
+    q: "Var får du INTE stanna, inte ens en kort stund?\n1) På ett övergångsställe 2) Mindre än 10 m före ett övergångsställe 3) I en vägtunnel 4) I en plankorsning 5) Längs en streckad gul linje",
+    options: ["1, 2, 3 och 4", "1 och 4", "Alla fem", "1, 3 och 5", "2, 3 och 4"],
+    explain: "Du får inte stanna på ett övergångsställe eller mindre än 10 m före det, i en tunnel eller i en plankorsning. En streckad gul linje förbjuder bara parkering, så där får du stanna en kort stund.",
+  },
 });

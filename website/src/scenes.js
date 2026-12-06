@@ -106,11 +106,24 @@
     'meeting-place': 'Passing place (mötesplats)',
   };
 
+  // The rest of the official catalogue (tools/fetch_sign_catalog.py): every other sign, plate, signal and road marking.
+  const GROUP_NAME = { warning: 'Warning signs', priority: 'Priority signs', prohibition: 'Prohibition signs', mandatory: 'Mandatory signs',
+    information: 'Information signs', direction: 'Direction signs', service: 'Service and tourist signs', plates: 'Supplementary plates',
+    signals: 'Traffic signals', markings: 'Road markings', devices: 'Other traffic devices' };
+  const CATALOG = (typeof window !== 'undefined' && window.SIGN_CATALOG) || {};
+  for (const [k, [code, , en, , w, h, uri]] of Object.entries(CATALOG)) {
+    SIGNS[k] = en;
+    if (typeof window !== 'undefined') (window.SIGN_ART = window.SIGN_ART || {})[k] = [code, w, h, uri];
+  }
+
   const Signs = {
     list: () => Object.keys(SIGNS),
     has: (n) => Object.prototype.hasOwnProperty.call(SIGNS, n),
     name: (n) => SIGNS[n] || n,
+    /** Swedish name of a catalogue sign (the hand-picked ones have theirs in sv/signs.js) */
+    svName: (n) => (CATALOG[n] || [])[3],
     group(n) {
+      if (CATALOG[n]) return GROUP_NAME[CATALOG[n][1]];
       if (/^w-/.test(n)) return 'Warning signs';
       if (/^speed-|^no-/.test(n)) return 'Prohibition signs';
       if (['yield', 'stop', 'main-road', 'end-main-road', 'oncoming-priority', 'priority-over-oncoming'].includes(n)) return 'Priority signs';
@@ -685,6 +698,7 @@
     render(spec) {
       if (!spec) return '';
       if (spec.sign) return `<div class="scene-sign">${Signs.svg(spec.sign, 180)}</div>`;
+      if (spec.post) return post(spec.post);
       if (spec.signs) return `<div class="scene-signs">${spec.signs.map((s) => `<figure>${Signs.svg(s, 120)}${spec.labels ? `<figcaption>${esc(spec.labels[spec.signs.indexOf(s)])}</figcaption>` : ''}</figure>`).join('')}</div>`;
       if (spec.junction) return junction(spec.junction);
       if (spec.roundabout) return roundabout(spec.roundabout);
@@ -694,6 +708,25 @@
     },
     junction, roundabout, road, view,
   };
+
+  /**
+   * A sign post: signs stacked top to bottom, with an optional white time plate (T6) under them.
+   * plate: lines of times. A line in brackets applies on Saturdays and days before public holidays;
+   * red: true makes it a red line, which applies on Sundays and public holidays.
+   *   { post: { signs: ['no-parking'], plate: [{ t: '8 - 18' }, { t: '(8 - 14)' }, { t: '10 - 14', red: true }] } }
+   */
+  function post(o) {
+    const signs = [].concat(o.signs || []); const lines = o.plate || [];
+    const S = 120, W = 200, plateH = lines.length ? 22 + lines.length * 30 : 0;
+    const H = 16 + signs.length * (S + 6) + plateH + 60;
+    let g = `<rect x="${W / 2 - 4}" y="0" width="8" height="${H}" fill="#8b9097"/>`; let y = 10;
+    for (const s of signs) { g += `<g transform="translate(${(W - S) / 2} ${y}) scale(${S / 100})">${Signs.g(s)}</g>`; y += S + 6; }
+    if (lines.length) {
+      g += `<rect x="${(W - 124) / 2}" y="${y}" width="124" height="${plateH}" rx="6" fill="#fff" stroke="#111" stroke-width="3"/>`;
+      lines.forEach((l, i) => { g += `<text x="${W / 2}" y="${y + 34 + i * 30}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="25" fill="${l.red ? '#d0021b' : '#111'}">${esc(l.t)}</text>`; });
+    }
+    return svgWrap(W, H, g, o.alt);
+  }
 
   global.Signs = Signs;
   global.Scene = Scene;

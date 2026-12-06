@@ -318,4 +318,29 @@ QB.push(
     answer: 2,
     explain: 'U-turns, reversing and driving on the central reservation are forbidden on motorways. Drive on to the next exit to turn around.',
   },
+  {
+    id: "roads-25",
+    topic: "roads",
+    q: "At roadworks the road has both white and yellow markings, and they do not match. Which do you follow?",
+    options: [
+      "The yellow markings",
+      "The white markings",
+      "Whichever is easier to see",
+    ],
+    answer: 0,
+    explain: "Yellow markings are temporary, for example at roadworks, and apply instead of the white ones while they are there.",
+  },
+  {
+    id: "roads-26",
+    topic: "roads",
+    q: "How close to a level crossing may you park?",
+    options: [
+      "No closer than 30 m",
+      "No closer than 10 m",
+      "No closer than 5 m",
+      "Anywhere, as long as you are not on the tracks",
+    ],
+    answer: 0,
+    explain: "You may not park within 30 m of a level crossing, so you never block it or hide it from others. Stopping is banned only on the crossing itself: never stop on the tracks.",
+  },
 );

@@ -93,5 +93,6 @@ LESSONS.roads = {
     'Long steep downhill: lower gear and engine braking. Constant footbrake can overheat the brakes.',
     'Level crossing: never stop on the tracks; stop when red lights flash. Stuck? Everyone out and away, then call 112.',
     'Tunnel fire: engine off, key left in the car, walk to the emergency exit.',
+    "Yellow road markings are temporary (for example at roadworks) and apply instead of the white ones.",
   ],
 };

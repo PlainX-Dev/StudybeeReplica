@@ -56,5 +56,6 @@ SV.lessons.signs = {
     'Släpp fram fotgängare som är på eller just ska gå ut på ett övergångsställe.',
     'Gångfartsområde: gångfart, väjningsplikt mot gående, parkering bara där det är markerat.',
     'Bashastighet: 50 km/h inom tättbebyggt område, 70 km/h utanför.',
+    "Varningsmärken är trianglar med spetsen uppåt. Märket väjningsplikt har spetsen nedåt och hör till väjningspliktsmärkena.",
   ],
 };

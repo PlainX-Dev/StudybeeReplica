@@ -69,5 +69,6 @@ SV.lessons.priority = {
     'Vid en cykelöverfart utan signaler eller polis lämnar förare företräde åt cyklister; vid en cykelpassage är det cyklisten som väjer.',
     'Blinkande gult ljus: följ vägmärkena, och om det inte finns några, högerregeln.',
     'Ge utryckningsfordon med blåljus och siren fri väg.',
+    "Högerregeln gäller inte efter väjningsplikt, stopplikt eller på huvudled. Varningsmärket för vägkorsning visar en korsning där högerregeln gäller.",
   ],
 };

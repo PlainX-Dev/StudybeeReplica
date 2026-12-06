@@ -76,5 +76,6 @@ SV.lessons.roads = {
     'Lång, brant nedförsbacke: lägre växel och motorbroms. Att bromsa hela tiden med fotbromsen kan överhetta bromsarna.',
     'Plankorsning: stanna aldrig på spåret; stanna när de röda ljusen blinkar. Fast? Alla ut och bort, ring sedan 112.',
     'Brand i tunnel: stäng av motorn, lämna nyckeln i bilen och gå till nödutgången.',
+    "Gula vägmarkeringar är tillfälliga (till exempel vid vägarbete) och gäller i stället för de vita.",
   ],
 };

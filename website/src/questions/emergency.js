@@ -184,4 +184,19 @@ QB.push(
     answer: 3,
     explain: 'A public defibrillator is made for anyone to use. It tells you what to do, analyses the heart rhythm and only gives a shock if needed. Continue CPR between its instructions.',
   },
+  {
+    id: "emergency-23",
+    topic: "emergency",
+    q: "Your car breaks down on a motorway and you manage to stop on the hard shoulder. In which order should you act?\n1) Call for help 2) Get everyone out and behind the crash barrier 3) Switch on the hazard warning lights 4) Put on a high-visibility vest",
+    options: [
+      "3, 4, 2 and 1",
+      "2, 3, 1 and 4",
+      "1, 3, 2 and 4",
+      "3, 1, 4 and 2",
+      "4, 2, 3 and 1",
+    ],
+    answer: 0,
+    fixedOrder: true,
+    explain: "First warn others with the hazard lights, put the vest on before you step out, get everyone out on the side away from traffic and behind the barrier, and call for help from there. Staying in a car on the hard shoulder is dangerous.",
+  },
 );

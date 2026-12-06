@@ -57,5 +57,6 @@ LESSONS.emergency = {
     'Leave a motorcyclist\'s helmet on unless it must come off for the airway or CPR.',
     'If you are involved in an accident you must stop, help and give your name and address.',
     'Motorway breakdown: wait behind the crash barrier, never behind or in front of the car.',
+    "Breakdown on a motorway: hazard lights on, high-visibility vest on, everyone out on the side away from traffic and behind the barrier, then call for help.",
   ],
 };

@@ -238,4 +238,9 @@ SV.q({
     ],
     explain: 'En högersväng tar dig ändå in i B:s körfält. Med väjningsplikt måste du väja för all trafik på vägen du kör ut på, även trafik från vänster.',
   },
+  'priority-27': {
+    q: "Efter vilka av dessa vägmärken gäller INTE högerregeln i nästa korsning?",
+    options: ["1, 2 och 3", "1 och 3", "1, 2, 3 och 5", "2, 4 och 5", "Alla"],
+    explain: "Väjningsplikt (1) och stopplikt (3) betyder att du ska lämna företräde åt all korsande trafik, och på en huvudled (2) har de anslutande vägarna väjningsplikt mot dig. Varningen för vägkorsning (4) visar en korsning där högerregeln gäller, och när huvudleden upphör (5) gäller den igen om inga andra märken säger annat.",
+  },
 });

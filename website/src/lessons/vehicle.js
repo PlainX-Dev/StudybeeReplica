@@ -59,6 +59,14 @@ LESSONS.vehicle = {
         '<li>The <strong>driver</strong> is responsible for the car being roadworthy while driving, even a borrowed car.</li>' +
         '<li>A car with a <strong>driving ban (körförbud)</strong> may only be driven to an inspection, or to and from a repair.</li></ul>',
     },
+    {
+      h: "Weights, width and plates on vehicles",
+      body: "<p><strong>Kerb weight</strong> (tjänstevikt) is the car ready to drive: full tank, fluids, spare wheel, tools and a driver, counted as 75 kg. <strong>Total weight</strong> (totalvikt) is the kerb weight plus the heaviest load the car may carry. Passengers and luggage are load. Both weights are in the registration certificate.</p>" +
+        "<p>With a B licence the total weight may be at most <strong>3,500 kg</strong>. A vehicle may be at most <strong>2.6 m wide</strong>, load included.</p>" +
+        "<p>If the <strong>temperature gauge</strong> climbs, the most likely cause is too little <strong>coolant</strong>. Stop when it is safe and let the engine cool. Never open the cap on a hot cooling system.</p>" +
+        "<p>A rectangular <strong>orange plate</strong> at the front and back means the vehicle carries <strong>dangerous goods</strong>. An <strong>orange triangle with a red border</strong> (LGF sign) marks a <strong>slow-moving vehicle</strong>, such as a tractor or an A-tractor.</p>" +
+        "<p><strong>Braking distance</strong> depends on speed, the road surface, the tyres and the brakes. Your <strong>reaction time</strong> adds the reaction distance before it. Together they make the <strong>stopping distance</strong>.</p>",
+    },
   ],
   keyFacts: [
     'B licence: total weight at most 3,500 kg and at most 8 passengers besides the driver.',
@@ -71,5 +79,8 @@ LESSONS.vehicle = {
     'A load sticking out more than 1 m behind must be marked; the driver is responsible for securing it.',
     'Körförbud: drive only to inspection or to and from repair.',
     'Owner: insurance, inspection, tax. Driver: roadworthy car and secure load while driving.',
+    "Kerb weight = car ready to drive with a 75 kg driver. Total weight = kerb weight + maximum load. B licence: total weight at most 3,500 kg.",
+    "A vehicle may be at most 2.6 m wide, load included.",
+    "Orange rectangular plate = dangerous goods. Orange triangle with red border (LGF) = slow-moving vehicle.",
   ],
 };

@@ -213,4 +213,14 @@ SV.q({
     options: ['Helljus', 'Bara parkeringsljus', 'Bara dimljus', 'Halvljus'],
     explain: 'Helljuset skulle blända föraren framför via backspeglarna. Använd halvljus när du kör nära bakom ett annat fordon, precis som vid möte.',
   },
+  'conditions-25': {
+    q: "Du har bländat av för ett mötande fordon i mörker. När ska du slå på helljuset igen?",
+    options: [
+      "I mötesögonblicket, när ni passerar varandra",
+      "Fem billängder före mötet",
+      "Först när den andra bilen är långt bakom dig",
+      "Inte förrän på nästa raksträcka",
+    ],
+    explain: "Slå på helljuset igen när ni passerar varandra. Då lyser du direkt upp vägen där fotgängare eller djur kan ha varit dolda av den mötandes strålkastare.",
+  },
 });

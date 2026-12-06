@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const root = path.join(__dirname, '..', 'src');
 const ctx = { console }; ctx.window = ctx; ctx.globalThis = ctx; vm.createContext(ctx);
 const load = (f) => vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, { filename: f });
-load(path.join(root, 'signs-official.js')); load(path.join(root, 'scenes.js')); load(path.join(root, 'topics.js'));
+load(path.join(root, 'signs-official.js')); load(path.join(root, 'signs-catalog.js')); load(path.join(root, 'scenes.js')); load(path.join(root, 'topics.js'));
 const only = process.argv[2];
 for (const dir of ['questions', 'lessons'])
   for (const f of fs.readdirSync(path.join(root, dir)).filter((x) => x.endsWith('.js')).sort())
@@ -19,7 +19,7 @@ for (const q of ctx.QB) {
   if (!q.id || ids.has(q.id)) errors.push(`${w}: missing or duplicate id`); ids.add(q.id);
   if (!topics.has(q.topic)) errors.push(`${w}: unknown topic ${q.topic}`);
   if (typeof q.q !== 'string' || q.q.length < 10) errors.push(`${w}: question text missing`);
-  if (!Array.isArray(q.options) || q.options.length < 2 || q.options.length > 4) errors.push(`${w}: needs 2-4 options`);
+  if (!Array.isArray(q.options) || q.options.length < 2 || q.options.length > 5) errors.push(`${w}: needs 2-5 options`);
   if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= (q.options || []).length) errors.push(`${w}: answer index out of range`);
   if (new Set(q.options).size !== (q.options || []).length) errors.push(`${w}: duplicate options`);
   if (typeof q.explain !== 'string' || q.explain.length < 20) errors.push(`${w}: explanation missing/too short`);
@@ -62,7 +62,7 @@ if (!only) {
     d.tasks.forEach((t, i) => { for (const k of ['text', 'label']) if (t[k] && !((s.tasks || {})[i] || {})[k]) sv.push(`plan day ${d.day} task ${i}: Swedish ${k} missing`); });
   }
   for (const t of ctx.TOPICS) if (!SV.topics[t.id] || !SV.topics[t.id].name || !SV.topics[t.id].short) sv.push(`topic ${t.id}: Swedish name missing`);
-  const signNames = ctx.Signs.list().map((n) => SV.signs[n]);
+  const signNames = ctx.Signs.list().map((n) => SV.signs[n] || ctx.Signs.svName(n));
   ctx.Signs.list().forEach((n, i) => { if (!signNames[i]) sv.push(`sign ${n}: Swedish name missing`); });
   if (new Set(signNames).size !== signNames.length) sv.push('Swedish sign names are not unique');
   for (const l of Object.values(ctx.LESSONS)) for (const sec of l.sections) for (const p of sec.pics || []) for (const t of p.labels || []) if (/[a-z]/.test(t) && !SV.labels[t]) sv.push(`lesson picture label "${t}": Swedish missing`);

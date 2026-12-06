@@ -63,5 +63,6 @@ LESSONS.signs = {
     'Give way to pedestrians on or about to step onto a zebra crossing.',
     'Gångfartsområde: walking pace, give way to pedestrians, park only where marked.',
     'Basic speed limit: 50 km/h in built-up areas, 70 km/h outside.',
+    "Warning signs are triangles pointing up. The give-way triangle points down: it is a priority sign.",
   ],
 };

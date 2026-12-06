@@ -220,4 +220,9 @@ SV.q({
     ],
     explain: 'Hastighetsbegränsningen är en högsta gräns, och ofta behöver du köra långsammare. Men att utan giltigt skäl köra så långsamt att andra hindras i onödan är inte tillåtet, och det kan locka andra till riskabla omkörningar.',
   },
+  'speed-25': {
+    q: "Du kör med en bromsad släpvagn på motorväg där hastighetsgränsen är 120 km/h. Hur fort får du köra som mest?",
+    options: ["120 km/h", "110 km/h", "100 km/h", "90 km/h", "80 km/h"],
+    explain: "En bil med släpvagn får köra högst 80 km/h, även där vägmärkena tillåter mer. En lägre gräns på ett vägmärke gäller förstås.",
+  },
 });

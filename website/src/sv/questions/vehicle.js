@@ -110,4 +110,59 @@ SV.q({
     options: ['Titta över vänster axel för att kontrollera döda vinkeln, där bil B kan vara dold', 'Ingenting, backspeglarna visar allt', 'Blinka och byta körfält direkt; bil B måste lämna företräde', 'Tuta innan du byter körfält'],
     explain: 'Backspeglarna lämnar döda vinklar bredvid och strax bakom bilen. Ett fordon som bil B kan vara dolt där, så vrid på huvudet och titta över axeln innan du byter körfält. Att du blinkar ger dig inte rätt att byta körfält.',
   },
+  'vehicle-23': {
+    q: "Vad ingår i en bils tjänstevikt?\n1) Full bränsletank 2) Föraren 3) Passagerare 4) Reservhjul och verktyg 5) Bagage",
+    options: ["1, 2 och 4", "1 och 4", "1, 2, 3 och 4", "Alla fem", "2, 3 och 5"],
+    explain: "Tjänstevikten är bilen körklar: full tank, vätskor, reservhjul, verktyg och en förare (räknas som 75 kg). Passagerare och bagage är last, och tjänstevikten plus lasten får inte överstiga totalvikten.",
+  },
+  'vehicle-24': {
+    q: "Vad är ett fordons totalvikt?",
+    options: [
+      "Tjänstevikten plus den största last fordonet får lasta",
+      "Det fordonet väger just nu, med det som finns i det",
+      "Vikten utan bränsle och förare",
+      "Endast lastens vikt",
+    ],
+    explain: "Totalvikten är tjänstevikten plus den största tillåtna lasten, enligt registreringen. Med B-körkort får totalvikten vara högst 3 500 kg.",
+  },
+  'vehicle-25': {
+    q: "Hur brett får ett fordon vara som mest på svenska vägar, lasten inräknad?",
+    options: ["2,2 m", "2,4 m", "2,6 m", "2,8 m", "3,2 m"],
+    explain: "Största tillåtna bredd är 2,6 m, lasten inräknad. Bredare last kräver dispens och särskild märkning.",
+  },
+  'vehicle-26': {
+    q: "Temperaturmätaren visar att motorn blir för varm. Vad är den troligaste orsaken?",
+    options: [
+      "För lite kylvätska",
+      "För högt lufttryck i däcken",
+      "Slitna bromsbelägg",
+      "Ett svagt batteri",
+    ],
+    explain: "För låg kylvätskenivå är den vanligaste orsaken till överhettning. Stanna när det är säkert, låt motorn svalna och öppna aldrig locket på ett varmt kylsystem.",
+  },
+  'vehicle-27': {
+    q: "En lastbil har en rektangulär orange skylt fram och bak. Vad visar den?",
+    options: [
+      "Att den transporterar farligt gods",
+      "Att den är ett långsamtgående fordon",
+      "Att den har bred last",
+      "Att den är ett väghållningsfordon",
+    ],
+    explain: "Orange skyltar visar att fordonet transporterar farligt gods, till exempel bränsle eller kemikalier. Håll avstånd, och berätta om skylten för räddningstjänsten vid en olycka.",
+  },
+  'vehicle-28': {
+    q: "Ett fordon har en orange triangel med röd kant baktill. Vad betyder den?",
+    options: [
+      "Att det är ett långsamtgående fordon, till exempel en traktor eller A-traktor",
+      "Att det transporterar farligt gods",
+      "Att föraren övningskör",
+      "Att det bogseras",
+    ],
+    explain: "Triangeln (LGF-skylten) märker ut ett långsamtgående fordon som är byggt för låg hastighet. Räkna med att det kör mycket långsammare än du, och kör bara om där det är säkert.",
+  },
+  'vehicle-29': {
+    q: "Vilka av dessa påverkar bromssträckan?\n1) Hastigheten 2) Väglaget 3) Däckens skick 4) Bromsarnas skick 5) Din reaktionstid",
+    options: ["1, 2, 3 och 4", "Alla fem", "1, 2 och 3", "2, 3, 4 och 5", "1 och 2"],
+    explain: "Bromssträckan räknas från att bromsarna börjar verka tills bilen står still, så den beror på hastighet, väglag, däck och bromsar. Reaktionstiden ger reaktionssträckan före det, och tillsammans blir de stoppsträckan.",
+  },
 });

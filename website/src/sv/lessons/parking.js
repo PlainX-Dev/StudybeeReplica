@@ -58,6 +58,13 @@ SV.lessons.parking = {
       body: '<p>En dörr som plötsligt öppnas kan få en cyklist som passerar att falla. Innan <strong>du</strong> eller dina passagerare öppnar en dörr ska du titta i <strong>backspegeln</strong> och vrida på huvudet och titta bakåt över <strong>axeln</strong> efter cyklister och annan trafik. Vänta tills de har passerat.</p>' +
         '<p>Passagerare bör stiga ur på den sida som vetter mot trottoaren när det går.</p>',
     },
+    {
+      h: "Tidstavlor, datum och gula linjer",
+      body: "<p>En vit <strong>tilläggstavla med tider</strong> under ett märke visar när märket gäller. Tider <strong>utan parentes</strong> gäller vardagar (måndag till fredag). Tider <strong>inom parentes</strong> gäller dag före sön- och helgdag, oftast lördag. <strong>Röda</strong> tider gäller sön- och helgdagar. En dag som inte har några tider på tavlan har inget förbud.</p>" +
+        "<p>På stolpen i bilden är det förbjudet att parkera 8–18 på vardagar, 8–14 på lördagar och 11–15 på sön- och helgdagar. En lördag kl. 15.00 får du alltså parkera.</p>" +
+        "<p>Vissa parkeringsförbud har vita streck i mitten: <strong>ett</strong> streck betyder <strong>udda</strong> datum (1, 3, 5 …), <strong>två</strong> streck betyder <strong>jämna</strong> datum (2, 4 …). De används ofta där gatan städas.</p>" +
+        "<p>En <strong>heldragen gul linje</strong> längs vägkanten förbjuder <strong>stannande och parkering</strong>. En <strong>streckad gul linje</strong> förbjuder bara <strong>parkering</strong>, så du får stanna en kort stund för att släppa av någon.</p>",
+    },
   ],
   keyFacts: [
     'Att släppa av eller ta upp passagerare och att lasta gods är stannande, inte parkering. Att vänta på någon är parkering, även med motorn igång.',
@@ -70,5 +77,8 @@ SV.lessons.parking = {
     'Ett rött snedstreck = förbud att parkera. Rött kryss = förbud att stanna och parkera. De gäller på den sida av vägen där märket står.',
     'På obelysta vägar i mörker ska en bil som står still ha parkeringsljus tända.',
     'Titta i backspegeln och över axeln efter cyklister innan du öppnar dörren.',
+    "Tidstavlor: utan parentes = vardagar, inom parentes = dag före sön- och helgdag (oftast lördag), röda = sön- och helgdagar.",
+    "Heldragen gul kantlinje = förbud att stanna och parkera. Streckad gul kantlinje = förbud att parkera.",
+    "Parkeringsförbud med ett streck = udda datum, två streck = jämna datum.",
   ],
 };

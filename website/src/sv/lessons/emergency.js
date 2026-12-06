@@ -49,5 +49,6 @@ SV.lessons.emergency = {
     'Låt en motorcyklists hjälm sitta kvar om den inte måste av för luftvägen eller HLR.',
     'Är du inblandad i en olycka måste du stanna, hjälpa till och lämna namn och adress.',
     'Motorstopp på motorväg: vänta bakom vägräcket, aldrig bakom eller framför bilen.',
+    "Motorstopp på motorväg: varningsblinkers på, reflexväst på, alla ut på sidan bort från trafiken och bakom räcket, ring sedan efter hjälp.",
   ],
 };

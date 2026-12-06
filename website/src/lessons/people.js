@@ -45,6 +45,13 @@ LESSONS.people = {
         '<li>Children <strong>shorter than 135 cm</strong> must use a child seat, booster or other suitable child restraint.</li>' +
         '<li>Never put a <strong>rear-facing child seat</strong> in front of an <strong>active airbag</strong>.</li></ul>',
     },
+    {
+      h: "Tiredness, your eyes and the people with you",
+      body: "<p>Warning signs of <strong>tiredness</strong>: you yawn again and again, your eyelids feel heavy, you drift in your lane, and you cannot remember the last few kilometres. Fresh air or loud music only hides it for a few minutes. The only cure is to <strong>stop and rest or sleep</strong>.</p>" +
+        "<p>New drivers tend to look <strong>just in front of the car</strong> and check the sides and mirrors too little. Practise moving your eyes: far ahead, to the sides and to the mirrors.</p>" +
+        "<p>Drivers who <strong>seek excitement and act on impulse</strong> take more risks and crash more often. Knowing how you react helps you stay in control.</p>" +
+        "<p><strong>Group pressure</strong> from friends in the car is a known cause of crashes among young drivers. You are the driver: you decide the speed and you are responsible for everyone in the car.</p>",
+    },
   ],
   keyFacts: [
     'Drink-driving limit: 0.2 per mille (0.10 mg/l breath).',
@@ -57,5 +64,8 @@ LESSONS.people = {
     'Children under 135 cm need a child restraint; no rear-facing seat in front of an active airbag.',
     'Riskutbildning: two parts, both done before the theory test and the driving test.',
     'A driver who is a danger on the road right now: keep back and call 112 when safe (114 14 is for non-urgent matters).',
+    "Tiredness: yawning, heavy eyelids, drifting and memory gaps. Only rest or sleep helps.",
+    "New drivers look too close in front of the car. Move your eyes far ahead, to the sides and to the mirrors.",
+    "Thrill-seeking and impulsive drivers crash more. Group pressure from passengers is a known risk: you decide.",
   ],
 };

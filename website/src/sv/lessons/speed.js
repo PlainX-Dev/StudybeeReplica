@@ -62,5 +62,6 @@ SV.lessons.speed = {
     'Kör om till vänster; ett fordon som ska svänga vänster körs om till höger.',
     'Ingen omkörning före backkrön, i kurvor, strax före eller på ett obevakat övergångsställe eller över en spärrlinje.',
     'När du blir omkörd: håll till höger och öka inte farten.',
+    "Med släpvagn: högst 80 km/h, även där skyltarna tillåter mer.",
   ],
 };

@@ -11,7 +11,7 @@
   const $ =(s, el = document) => el.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const TOPIC = Object.fromEntries(TOPICS.map((t) => [t.id, t]));
-  const LETTERS = ['A', 'B', 'C', 'D'];
+  const LETTERS = ['A', 'B', 'C', 'D', 'E'];
   const DAY_MS = 86400000;
   const DAILY_GOAL = 30; // questions a day for the green ring
   const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -117,6 +117,8 @@
     leaf: '<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15z"/><path d="M5 19 13 11"/>',
     cross: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
     bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+    flag: '<path d="M5 21V4h11l-1.5 4L16 12H5"/>',
+    speaker: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',
     more: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
   };
   const icon = (n, cls = '') => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
@@ -137,7 +139,10 @@
   // ------------------------------------------------------ question pool
   // Sign drill questions are generated from the sign library.
   // Signs.group() returns English group names; they are data keys here and get translated for display.
-  const GROUP_KEY = { 'Warning signs': 'warning', 'Prohibition signs': 'prohibition', 'Priority signs': 'priority', 'Mandatory signs': 'mandatory', 'Information signs': 'information' };
+  const GROUP_KEY = { 'Warning signs': 'warning', 'Prohibition signs': 'prohibition', 'Priority signs': 'priority', 'Mandatory signs': 'mandatory', 'Information signs': 'information',
+    'Direction signs': 'direction', 'Service and tourist signs': 'service', 'Supplementary plates': 'plates', 'Traffic signals': 'signals', 'Road markings': 'markings', 'Other traffic devices': 'devices' };
+  /** "What does this sign mean?", or "... this road marking / signal / plate" */
+  const signAsk = (group) => T({ markings: 'sign.qMarking', signals: 'sign.qSignal', plates: 'sign.qPlate' }[GROUP_KEY[group]] || 'sign.q');
   const SIGN_Q = Signs.list().map((name) => {
     const group = Signs.group(name);
     const pool = Signs.list().filter((n) => n !== name);
@@ -147,13 +152,31 @@
     const wrong = pick(same.length >= 3 ? same : pool, 3, seed).map((n) => Signs.name(n));
     return {
       id: `sign-${name}`, topic: 'signs', generated: true,
-      q: T('sign.q'), img: { sign: name },
+      q: signAsk(group), img: { sign: name },
       options: [Signs.name(name)].concat(wrong), answer: 0,
       explain: T('sign.explain', { name: Signs.name(name), hint: groupHint(group) }),
     };
   });
   function groupHint(g) { return GROUP_KEY[g] ? T(`signs.hint.${GROUP_KEY[g]}`) : ''; }
-  const ALL = QB.concat(SIGN_Q);
+  /**
+   * "Which of these means X?" with five labelled signs, A to E, as the real test asks it.
+   * The four others come from the same group, so the choice turns on the details.
+   */
+  const PANEL_Q = Signs.list().map((name, idx) => {
+    const group = Signs.group(name);
+    const same = Signs.list().filter((n) => n !== name && Signs.group(n) === group);
+    const pool = same.length >= 4 ? same : same.concat(Signs.list().filter((n) => n !== name && Signs.group(n) !== group));
+    const rnd = (i, seed) => ((i + 1) * 2654435761 + seed * 40503) % 4294967296;
+    const others = pool.map((n, i) => [n, rnd(i, idx + 17)]).sort((a, b) => a[1] - b[1]).slice(0, 4).map((x) => x[0]);
+    const at = rnd(idx, 7) % 5; const signs = others.slice(); signs.splice(at, 0, name);
+    return {
+      id: `panel-${name}`, topic: 'signs', generated: true, fixedOrder: true,
+      q: T('panel.q', { name: Signs.name(name) }), img: { signs, labels: LETTERS },
+      options: LETTERS.slice(), answer: at,
+      explain: T('panel.explain', { letter: LETTERS[at], name: Signs.name(name), hint: groupHint(group) }),
+    };
+  });
+  const ALL = QB.concat(SIGN_Q, PANEL_Q);
   const REAL = QB; // written questions (used for practice + mocks)
 
   // ------------------------------------------------------------- stats
@@ -259,7 +282,7 @@
   function pickMock() {
     const out = [];
     for (const [topic, k] of Object.entries(MOCK_MIX)) {
-      const pool = shuffle(REAL.filter((q) => q.topic === topic)).sort((a, b) => ((S.q[a.id] || {}).last || 0) - ((S.q[b.id] || {}).last || 0));
+      const pool = shuffle((topic === 'signs' ? ALL : REAL).filter((q) => q.topic === topic)).sort((a, b) => ((S.q[a.id] || {}).last || 0) - ((S.q[b.id] || {}).last || 0));
       out.push(...pool.slice(0, k));
     }
     const rest = shuffle(ALL.filter((q) => !out.includes(q)));
@@ -281,7 +304,7 @@
   const AREAS = [['rules', ['signs', 'priority', 'turning', 'speed', 'parking', 'roads']], ['safety', ['vulnerable', 'conditions', 'emergency']],
     ['vehicle', ['vehicle']], ['env', ['environment']], ['personal', ['people']]];
   function pickSigns(n) {
-    const sorted = SIGN_Q.slice().sort((a, b) => priority(a) - priority(b));
+    const sorted = SIGN_Q.concat(PANEL_Q).sort((a, b) => priority(a) - priority(b));
     return shuffle(n ? sorted.slice(0, n) : sorted);
   }
 
@@ -322,7 +345,7 @@
   let pendingTask = null;
   function startSession(opts) {
     if (!opts.items.length) { toast(T('session.none')); return; }
-    const items = opts.items.map((q) => ({ q, order: shuffle(q.options.map((_, i) => i)), pick: null, trial: !!(opts.trial && opts.trial.has(q.id)) }));
+    const items = opts.items.map((q) => ({ q, order: q.fixedOrder ? q.options.map((_, i) => i) : shuffle(q.options.map((_, i) => i)), pick: null, trial: !!(opts.trial && opts.trial.has(q.id)) }));
     session = { mode: opts.mode, title: opts.title, items, i: 0, taskKey: opts.taskKey || null, started: Date.now(), revealed: false, finished: false,
       deadline: opts.mode === 'mock' ? Date.now() + MOCK.minutes * 60000 : null, combo: 0, xp: 0, xpBefore: S.xp, levelBefore: level().n };
     go('quiz');
@@ -915,7 +938,7 @@
   function viewSigns() {
     const groups = {};
     for (const n of Signs.list()) (groups[Signs.group(n)] = groups[Signs.group(n)] || []).push(n);
-    const order = ['Warning signs', 'Priority signs', 'Prohibition signs', 'Mandatory signs', 'Information signs'];
+    const order = ['Warning signs', 'Priority signs', 'Prohibition signs', 'Mandatory signs', 'Information signs', 'Direction signs', 'Service and tourist signs', 'Supplementary plates', 'Traffic signals', 'Road markings', 'Other traffic devices'];
     return `<header class="pagehead"><p class="eyebrow">${T('signs.count', { n: Signs.list().length })}</p><h1 class="large-title">${T('nav.signs')}</h1>
       <p class="lede">${T('signs.lede')}</p>
       <div class="actions"><button class="btn filled" data-act="signdrill" data-n="20">${T('signs.drill20')}</button><button class="btn tinted" data-act="signdrill" data-n="0">${T('session.everySign')}</button><button class="btn plain" data-act="revealAll">${T('signs.showAll')}</button></div></header>
@@ -995,7 +1018,9 @@
       <div class="qgrid ${q.img ? '' : 'noimg'}">
         ${q.img ? `<figure class="pic qpic">${questionPic(q)}</figure>` : ''}
         <div class="qside">
-          <p class="eyebrow">${esc(s.title)} · ${esc(TOPIC[q.topic].short)} · ${T('common.ofN', { n: s.i + 1, m: s.items.length })}</p>
+          <div class="qtools"><p class="eyebrow">${esc(s.title)} · ${esc(TOPIC[q.topic].short)} · ${T('common.ofN', { n: s.i + 1, m: s.items.length })}</p>
+            ${canSpeak() ? `<button class="iconbtn" data-act="speak" aria-label="${T('quiz.speak')}" title="${T('quiz.speak')}">${icon('speaker')}</button>` : ''}
+            ${mock ? `<button class="chipbtn ${it.flag ? 'on' : ''}" data-act="flag" aria-pressed="${!!it.flag}">${icon('flag')}${it.flag ? T('quiz.unflag') : T('quiz.flag')}</button>` : ''}</div>
           <h1 class="qtext">${esc(q.q)}</h1>
           <div class="opts" role="group" aria-label="${T('quiz.answers')}">${opts}</div>
           ${!mock && s.revealed ? `<div class="feedback ${ok ? 'ok' : 'bad'}" role="status"><b>${ok ? (s.combo >= 3 ? T('quiz.correctStreak', { n: s.combo }) : T('quiz.correct')) : T('quiz.notQuite')}</b><p>${esc(q.explain)}</p></div>` : ''}
@@ -1006,8 +1031,19 @@
           <p class="muted small keys">${T('quiz.keys')}</p>
         </div>
       </div>
-      ${mock ? `<div class="qmap" aria-label="${T('quiz.map')}">${s.items.map((x, i) => `<button class="${i === s.i ? 'cur' : ''} ${x.pick !== null ? 'ans' : ''}" data-act="jump" data-i="${i}" aria-label="${T('quiz.qN', { n: i + 1 })}${x.pick !== null ? T('quiz.answered') : ''}">${i + 1}</button>`).join('')}</div>` : ''}
+      ${mock ? `<div class="qmap" aria-label="${T('quiz.map')}">${s.items.map((x, i) => `<button class="${i === s.i ? 'cur' : ''} ${x.pick !== null ? 'ans' : ''} ${x.flag ? 'flag' : ''}" data-act="jump" data-i="${i}" aria-label="${T('quiz.qN', { n: i + 1 })}${x.pick !== null ? T('quiz.answered') : ''}${x.flag ? T('quiz.flagged') : ''}">${i + 1}</button>`).join('')}</div>` : ''}
     </div>`;
+  }
+  // Read the question aloud, as the real test can through headphones (in Swedish there).
+  const canSpeak = () => typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
+  const hush = () => { if (canSpeak()) speechSynthesis.cancel(); };
+  function speak(it) {
+    if (!canSpeak()) return;
+    hush();
+    const text = [it.q.q.replace(/\n/g, '. ')].concat(it.order.map((oi, k) => `${LETTERS[k]}. ${it.q.options[oi]}`)).join('. ');
+    const u = new SpeechSynthesisUtterance(text); u.lang = I18N.locale; u.rate = 0.95;
+    const v = speechSynthesis.getVoices().find((x) => x.lang && x.lang.toLowerCase().startsWith(I18N.lang)); if (v) u.voice = v;
+    speechSynthesis.speak(u);
   }
   function tickTimer() {
     clearInterval(timer);
@@ -1094,9 +1130,11 @@
     if (act === 'toggle') { markDone(b.dataset.key, !S.done[b.dataset.key]); newBadges = []; checkBadges(); save(); render(); }
     else if (act === 'task') startTask(+b.dataset.day, +b.dataset.i);
     else if (act === 'answer') answer(+b.dataset.o);
-    else if (act === 'next') next();
-    else if (act === 'prev') { if (session.i > 0) { session.i--; render(); } }
-    else if (act === 'jump') { session.i = +b.dataset.i; render(); }
+    else if (act === 'next') { hush(); next(); }
+    else if (act === 'prev') { hush(); if (session.i > 0) { session.i--; render(); } }
+    else if (act === 'jump') { hush(); session.i = +b.dataset.i; render(); }
+    else if (act === 'flag') { const it = session.items[session.i]; it.flag = !it.flag; render(); }
+    else if (act === 'speak') speak(session.items[session.i]);
     else if (act === 'quit') {
       if (session.mode === 'mock') {
         const left = session.items.filter((x) => x.pick === null).length;
@@ -1152,7 +1190,7 @@
     if (route !== 'quiz' || !session || session.finished) return;
     if (e.target.matches('input, textarea')) return;
     const k = e.key.toUpperCase();
-    const n = ['1', '2', '3', '4'].indexOf(k);
+    const n = ['1', '2', '3', '4', '5'].indexOf(k);
     const idx = n >= 0 ? n : LETTERS.indexOf(k);
     const it = session.items[session.i];
     if (idx >= 0 && idx < it.order.length) { e.preventDefault(); answer(it.order[idx]); }

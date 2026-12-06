@@ -369,6 +369,7 @@ label.chip input:focus-visible + span, .seg input:focus-visible + span { outline
 .qpic svg.scene { border-radius: 14px; }
 @media (max-width: 920px) { .qpic { position: static; } }
 .qside { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.qtext, .mitem h3 { white-space: pre-line; }
 .qtext { font-family: var(--font-display); font-size: clamp(21px, 18px + 0.6vw, 26px); font-weight: 700; line-height: 1.28; letter-spacing: -0.02em; }
 .opts { display: flex; flex-direction: column; gap: 10px; }
 .opt { display: flex; gap: 14px; align-items: center; text-align: left; font: 500 16px/1.4 var(--font); color: var(--label); background: var(--surface); border: 2px solid transparent; border-radius: 14px; padding: 13px 16px; min-height: 58px; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.12s var(--ease), border-color 0.15s, background 0.15s; }
@@ -398,6 +399,13 @@ label.chip input:focus-visible + span, .seg input:focus-visible + span { outline
 .qmap { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; padding-top: 14px; border-top: 1px solid var(--sep); }
 .qmap button { font: 600 13px/1 var(--font); min-height: 36px; border-radius: 10px; border: 0; background: var(--fill); color: var(--label); cursor: pointer; font-variant-numeric: tabular-nums; }
 .qmap button.ans { background: var(--blue); color: #fff; }
+.qmap button.flag { background: var(--orange, #ff9500); color: #fff; }
+.qmap button.ans.flag { background: linear-gradient(135deg, var(--blue) 50%, var(--orange, #ff9500) 50%); }
+.qtools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.qtools .eyebrow { margin: 0; flex: 1; min-width: 0; }
+.chipbtn { display: inline-flex; align-items: center; gap: 6px; font: 600 13px/1 var(--font); padding: 8px 12px; border-radius: 999px; border: 0; background: var(--fill); color: var(--label); cursor: pointer; }
+.chipbtn .ico { width: 16px; height: 16px; }
+.chipbtn.on { background: var(--orange, #ff9500); color: #fff; }
 .qmap button.cur { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--label); }
 
 /* ---------------------------------------------------------------- results */

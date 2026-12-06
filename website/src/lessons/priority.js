@@ -99,5 +99,6 @@ LESSONS.priority = {
     'At a cycle crossing (cykelöverfart) without lights or police, drivers give way to cyclists; at a cycle passage the cyclist gives way.',
     'Flashing yellow lights: follow the signs, and with no signs the right-hand rule.',
     'Give emergency vehicles with blue lights and siren a free way.',
+    "No right-hand rule after a give-way sign, a stop sign or on a priority road. The crossroads warning sign marks a right-hand-rule junction.",
   ],
 };

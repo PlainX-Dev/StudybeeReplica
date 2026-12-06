@@ -314,4 +314,14 @@ QB.push(
     answer: 1,
     explain: 'The blue square with a white arrow (yours) and a red arrow (oncoming) means you have priority over oncoming traffic on the narrow section. Still watch out in case the other driver does not give way.',
   },
+  {
+    id: "signs-25",
+    topic: "signs",
+    q: "Which of these are warning signs?",
+    img: { signs: ["w-children", "no-overtaking", "w-moose", "main-road", "w-slippery", "yield"], labels: ["1", "2", "3", "4", "5", "6"] },
+    options: ["1, 3 and 5", "1, 3, 5 and 6", "1, 2, 3 and 5", "3 and 5", "All of them"],
+    answer: 0,
+    fixedOrder: true,
+    explain: "Warning signs are triangles with a red border and a yellow face, pointing up. The give-way sign (6) is a triangle too, but it points down: it is a priority sign.",
+  },
 );
