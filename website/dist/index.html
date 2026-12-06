@@ -1512,7 +1512,7 @@ window.LESSONS = window.LESSONS || {};
  *   { type: 'practice', topics: [...], n }          practice set ('weak' = your weakest topics right now)
  *   { type: 'signs', n }                            sign recognition drill (n = 0 means every sign)
  *   { type: 'review' }                              redo your mistakes
- *   { type: 'mock' }                                full 65-question timed mock exam
+ *   { type: 'mock' }                                full timed mock exam: 70 questions (65 scored + 5 hidden trial questions) in 50 minutes
  *   { type: 'facts' }                               read the key-facts sheet
  *   { type: 'todo', text }                          real-world task you tick off yourself
  * `goal` is the score to aim for on the day's practice or mock.
@@ -1585,7 +1585,7 @@ window.PLAN = [
     { type: 'practice', topics: ['speed', 'parking', 'roads'], n: 30, label: 'Rules mix' },
     { type: 'practice', topics: ['priority', 'turning'], n: 15, label: 'Junction drill' },
   ], goal: '80% on the rules mix.' },
-  { day: 14, week: 2, title: 'First mock exam', focus: 'Your first full test: the 65 scored questions in 50 minutes. The real test adds 5 unscored trial questions.', tasks: [
+  { day: 14, week: 2, title: 'First mock exam', focus: 'Your first full test, exactly like the real one: 70 questions in 50 minutes. 5 are unmarked trial questions, so 65 count.', tasks: [
     { type: 'mock' },
     { type: 'review' },
   ], goal: '46 of 65 (70%). The real pass mark is 52.' },
@@ -1670,7 +1670,8 @@ window.MOCK_MIX = {
   signs: 7, priority: 9, turning: 6, speed: 6, parking: 4, roads: 5,
   vulnerable: 7, people: 6, conditions: 5, vehicle: 4, environment: 3, emergency: 3,
 };
-window.MOCK = { questions: 65, minutes: 50, pass: 52 };
+/* The real test (Trafikverket): 70 questions in 50 minutes. 5 are unmarked trial questions, so 65 count and 52 pass. */
+window.MOCK = { questions: 65, trial: 5, total: 70, minutes: 50, pass: 52 };
 
 </script>
 <script>/* questions/conditions.js */
@@ -6871,7 +6872,7 @@ SV.plan = {
     0: { label: 'Regelmix' },
     1: { label: 'Korsningsdrill' },
   } },
-  14: { title: 'Första övningsprovet', focus: 'Ditt första fullständiga prov: de 65 frågor som räknas, på 50 minuter. Det riktiga provet har dessutom 5 testfrågor som inte räknas.', goal: '46 av 65 (70 %). Gränsen för godkänt på det riktiga provet är 52.' },
+  14: { title: 'Första övningsprovet', focus: 'Ditt första fullständiga prov, precis som det riktiga: 70 frågor på 50 minuter. 5 är testfrågor som inte räknas, så 65 räknas.', goal: '46 av 65 (70 %). Gränsen för godkänt på det riktiga provet är 52.' },
   15: { title: 'Känn din bil', focus: 'Körkortsregler, lyktor, däck, last och släp.', goal: '75 % på fordonsövningen.' },
   16: { title: 'Sparsam körning', focus: 'Kör mjukt och spara bränsle.', goal: '80 % på miljöövningen.', tasks: {
     2: { label: 'Lyft svaga områden' },
@@ -9654,11 +9655,11 @@ window.STRINGS = {
 
   // ---------------------------------------------------------------- mock exam
   'mock.eyebrow': { en: 'Exam conditions', sv: 'Som på riktigt' },
-  'mock.lede': { en: '{q} questions in {m} minutes, spread across topics like the real test. Answers stay hidden until you hand in. You need {p} correct.', sv: '{q} frågor på {m} minuter, fördelade över områdena som på det riktiga provet. Svaren visas först när du lämnar in. Du behöver {p} rätt.' },
+  'mock.lede': { en: '{q} questions in {m} minutes, like the real test. {c} count and the rest are trial questions you cannot tell apart. Answers stay hidden until you hand in. You need {p} correct.', sv: '{q} frågor på {m} minuter, som på det riktiga provet. {c} räknas och resten är testfrågor som du inte kan skilja ut. Svaren visas först när du lämnar in. Du behöver {p} rätt.' },
   'mock.tip1': { en: 'Sit somewhere quiet and put your phone away.', sv: 'Sätt dig någonstans lugnt och lägg undan mobilen.' },
   'mock.tip2': { en: 'Skip and come back with the question map.', sv: 'Hoppa över och kom tillbaka via frågekartan.' },
   'mock.tip3': { en: 'Read every option. Many wrong answers are almost right.', sv: 'Läs alla alternativ. Många fel svar är nästan rätt.' },
-  'mock.tip4': { en: 'The real test has 70 questions: 65 scored and 5 unscored trial questions.', sv: 'Det riktiga provet har 70 frågor: 65 som räknas och 5 testfrågor som inte räknas.' },
+  'mock.tip4': { en: 'The real test also hides which 5 of the 70 are trial questions, so treat every question as if it counts.', sv: 'Det riktiga provet döljer också vilka 5 av de 70 som är testfrågor, så behandla varje fråga som om den räknas.' },
   'mock.start': { en: 'Start mock exam', sv: 'Starta provexamen' },
   'mock.yours': { en: 'Your mocks', sv: 'Dina provexamen' },
   'mock.takenPassed': { en: '{n} taken · {p} passed', sv: '{n} gjorda · {p} godkända' },
@@ -9749,7 +9750,16 @@ window.STRINGS = {
   'result.backToday': { en: 'Back to today', sv: 'Tillbaka till idag' },
   'result.retry': { en: 'Retry {n} missed', sv: 'Försök igen med {n} missade' },
   'result.more': { en: 'More practice', sv: 'Öva mer' },
-  'result.byTopic': { en: 'By topic', sv: 'Per område' },
+  'area.rules': { en: 'Road traffic rules', sv: 'Trafikregler' },
+  'area.safety': { en: 'Road safety', sv: 'Trafiksäkerhet' },
+  'area.vehicle': { en: 'Vehicle knowledge and manoeuvring', sv: 'Fordonskännedom och manövrering' },
+  'area.env': { en: 'Environment', sv: 'Miljö' },
+  'area.personal': { en: 'Personal factors (peer pressure, impulsive actions)', sv: 'Personliga förutsättningar (grupptryck, impulsiva handlingar)' },
+  'result.byArea': { en: 'By Trafikverket area', sv: 'Per område hos Trafikverket' },
+  'result.areaWrong': { en: '{n} wrong', sv: '{n} fel' },
+  'result.areaClean': { en: 'All right', sv: 'Alla rätt' },
+  'result.areaNote': { en: 'The real test shows only pass or fail and the areas you got wrong, not which questions. We sort your topics into its five areas. The questions you missed are listed below so you can learn from them.', sv: 'Det riktiga provet visar bara godkänt eller underkänt och inom vilka områden du svarat fel, inte vilka frågor. Vi sorterar dina ämnen i dess fem områden. Frågorna du missade står nedan så att du kan lära dig av dem.' },
+  'result.byTopic': { en: 'By topic', sv: 'Per ämne' },
   'result.review': { en: 'Review', sv: 'Genomgång' },
   'result.nMissed': { en: '{n} missed', sv: '{n} missade' },
   'result.notAnswered': { en: 'Not answered', sv: 'Inte besvarad' },
@@ -10025,6 +10035,20 @@ window.STRINGS = {
     while (out.length < MOCK.questions && rest.length) out.push(rest.shift());
     return shuffle(out);
   }
+  /**
+   * A mock exam like the real one: 70 questions, of which 5 are unmarked trial questions. The candidate cannot tell which,
+   * and they do not count towards the 65-point score.
+   */
+  function startMock(taskKey) {
+    const scored = pickMock(); const used = new Set(scored);
+    const trial = shuffle(ALL.filter((q) => !used.has(q))).slice(0, MOCK.trial);
+    startSession({ mode: 'mock', title: T('session.mock'), items: shuffle([...scored, ...trial]), trial: new Set(trial.map((q) => q.id)), taskKey: taskKey || null });
+  }
+  /** The questions that count towards the score: everything, except a mock's trial questions. */
+  const scoredItems = (s) => (s.mode === 'mock' ? s.items.filter((x) => !x.trial) : s.items);
+  /** Trafikverket's five content areas, with the topics of this app that belong to each. */
+  const AREAS = [['rules', ['signs', 'priority', 'turning', 'speed', 'parking', 'roads']], ['safety', ['vulnerable', 'conditions', 'emergency']],
+    ['vehicle', ['vehicle']], ['env', ['environment']], ['personal', ['people']]];
   function pickSigns(n) {
     const sorted = SIGN_Q.slice().sort((a, b) => priority(a) - priority(b));
     return shuffle(n ? sorted.slice(0, n) : sorted);
@@ -10067,7 +10091,7 @@ window.STRINGS = {
   let pendingTask = null;
   function startSession(opts) {
     if (!opts.items.length) { toast(T('session.none')); return; }
-    const items = opts.items.map((q) => ({ q, order: shuffle(q.options.map((_, i) => i)), pick: null }));
+    const items = opts.items.map((q) => ({ q, order: shuffle(q.options.map((_, i) => i)), pick: null, trial: !!(opts.trial && opts.trial.has(q.id)) }));
     session = { mode: opts.mode, title: opts.title, items, i: 0, taskKey: opts.taskKey || null, started: Date.now(), revealed: false, finished: false,
       deadline: opts.mode === 'mock' ? Date.now() + MOCK.minutes * 60000 : null, combo: 0, xp: 0, xpBefore: S.xp, levelBefore: level().n };
     go('quiz');
@@ -10087,7 +10111,7 @@ window.STRINGS = {
       if (!list.length) { markDone(key); checkBadges(); save(); toast(T('session.noMistakesTicked')); render(); return; }
       startSession({ mode: 'practice', title: T('session.mistakesReview'), items: shuffle(list).slice(0, 40), taskKey: key });
     }
-    if (t.type === 'mock') startSession({ mode: 'mock', title: T('session.mock'), items: pickMock(), taskKey: key });
+    if (t.type === 'mock') startMock(key);
   }
   function nextTask() {
     const n = planDay(); const i = PLAN[n - 1].tasks.findIndex((_, k) => !S.done[`${n}-${k}`]);
@@ -10116,12 +10140,13 @@ window.STRINGS = {
     if (!session || session.finished) return;
     session.finished = true;
     clearInterval(timer);
-    const right = session.items.filter((x) => x.pick === x.q.answer).length;
-    const total = session.items.length;
+    const scored = scoredItems(session);
+    const right = scored.filter((x) => x.pick === x.q.answer).length;
+    const total = scored.length;
     if (session.mode === 'mock') {
       for (const it of session.items) record(it.q.id, it.pick === it.q.answer);
       const byTopic = {};
-      for (const it of session.items) { const b = byTopic[it.q.topic] || (byTopic[it.q.topic] = [0, 0]); b[1]++; if (it.pick === it.q.answer) b[0]++; }
+      for (const it of scored) { const b = byTopic[it.q.topic] || (byTopic[it.q.topic] = [0, 0]); b[1]++; if (it.pick === it.q.answer) b[0]++; }
       const passed = Math.round((right / total) * MOCK.questions) >= MOCK.pass;
       S.mocks.push({ date: Date.now(), score: right, total, passed, byTopic, secs: Math.round((Date.now() - session.started) / 1000) });
       const g = right * 5 + 100 + (passed ? 200 : 0); session.xp += g; addXP(g);
@@ -10238,7 +10263,7 @@ window.STRINGS = {
       }
       case 'signs': return t.n ? T('task.nSigns', { n: t.n }) : T('task.everySign', { n: SIGN_Q.length });
       case 'review': return T('task.reviewMistakes');
-      case 'mock': return T('task.mockLabel', { q: MOCK.questions, m: MOCK.minutes });
+      case 'mock': return T('task.mockLabel', { q: MOCK.total, m: MOCK.minutes });
       case 'facts': return T('task.factsSheet');
       case 'todo': return t.text;
       default: return '';
@@ -10615,7 +10640,7 @@ window.STRINGS = {
       <div class="hub">
         <button class="hubcard c-blue" data-act="quick" data-topics="all" data-n="20"><span>${icon('bolt')}</span><b>${T('session.quick20')}</b><em>${T('practice.mixed')}</em></button>
         <button class="hubcard c-orange" data-act="quick" data-topics="weak" data-n="20"><span>${icon('star')}</span><b>${T('session.weakSpots')}</b><em>${esc(weakTopics(2).map((x) => TOPIC[x].short).join(' + '))}</em></button>
-        <a class="hubcard c-indigo" href="#mock"><span>${icon('mock')}</span><b>${T('nav.mock')}</b><em>${T('common.qMin', { q: MOCK.questions, m: MOCK.minutes })}</em></a>
+        <a class="hubcard c-indigo" href="#mock"><span>${icon('mock')}</span><b>${T('nav.mock')}</b><em>${T('common.qMin', { q: MOCK.total, m: MOCK.minutes })}</em></a>
         <a class="hubcard c-pink" href="#mistakes"><span>${icon('mistakes')}</span><b>${T('nav.mistakes')}</b><em>${T('practice.toFix', { n: mc })}</em></a>
         <a class="hubcard c-yellow" href="#signs"><span>${icon('signs')}</span><b>${T('nav.signs')}</b><em>${T('practice.nSigns', { n: SIGN_Q.length })}</em></a>
       </div>
@@ -10633,7 +10658,7 @@ window.STRINGS = {
   function viewMockIntro() {
     const passes = S.mocks.filter((m) => m.passed).length;
     return `<header class="pagehead"><p class="eyebrow">${T('mock.eyebrow')}</p><h1 class="large-title">${T('nav.mock')}</h1>
-      <p class="lede">${T('mock.lede', { q: MOCK.questions, m: MOCK.minutes, p: MOCK.pass })}</p></header>
+      <p class="lede">${T('mock.lede', { q: MOCK.total, c: MOCK.questions, m: MOCK.minutes, p: MOCK.pass })}</p></header>
       <div class="grid-2"><section class="card mock-card">
         <div class="mock-dial">${rings([{ v: 1, color: '#5e5ce6' }], 120)}<span><b>${MOCK.minutes}</b>min</span></div>
         <ul class="prose"><li>${T('mock.tip1')}</li><li>${T('mock.tip2')}</li><li>${T('mock.tip3')}</li><li>${T('mock.tip4')}</li></ul>
@@ -10767,9 +10792,10 @@ window.STRINGS = {
     const s = session; const { right, total } = s.result; const mock = s.mode === 'mock';
     const pct = Math.round((right / total) * 100);
     const passed = mock && Math.round((right / total) * MOCK.questions) >= MOCK.pass;
-    const wrong = s.items.filter((x) => x.pick !== x.q.answer);
+    const scored = scoredItems(s);
+    const wrong = scored.filter((x) => x.pick !== x.q.answer);
     const byTopic = {};
-    for (const it of s.items) { const b = byTopic[it.q.topic] || (byTopic[it.q.topic] = [0, 0]); b[1]++; if (it.pick === it.q.answer) b[0]++; }
+    for (const it of scored) { const b = byTopic[it.q.topic] || (byTopic[it.q.topic] = [0, 0]); b[1]++; if (it.pick === it.q.answer) b[0]++; }
     const lv = level(); const levelUp = lv.n > s.levelBefore;
     const color = mock ? (passed ? '#30d158' : '#ff453a') : pct >= 80 ? '#30d158' : pct >= 60 ? '#ff9f0a' : '#ff453a';
     const headline = T(mock ? (passed ? (pct >= 92 ? 'result.testReady' : 'result.pass') : 'result.notPass') : pct >= 90 ? 'result.excellent' : pct >= 75 ? 'result.nice' : pct >= 50 ? 'result.getting' : 'result.keepGoing');
@@ -10792,6 +10818,8 @@ window.STRINGS = {
           <a class="btn plain large" href="#practice">${T('result.more')}</a>
         </div>
       </section>
+      ${mock ? `<section class="card"><h2>${T('result.byArea')}</h2><ul class="group plain">${AREAS.map(([id, topics]) => { const its = scored.filter((x) => topics.includes(x.q.topic)); const r = its.filter((x) => x.pick === x.q.answer).length; const bad = its.length - r;
+        return `<li class="row"><span class="rowlink"><span class="grow">${T(`area.${id}`)}</span>${bad ? `<span class="muted small">${T('result.areaWrong', { n: bad })}</span>` : `<span class="okc small">${T('result.areaClean')}</span>`}<span class="num ${bad ? '' : 'okc'}">${r}/${its.length}</span></span></li>`; }).join('')}</ul><p class="muted small">${T('result.areaNote')}</p></section>` : ''}
       <section class="card"><h2>${T('result.byTopic')}</h2><ul class="group plain">${Object.entries(byTopic).map(([t, [r, n]]) => `<li class="row"><span class="rowlink">${topicTile(t, 28)}<span class="grow">${esc(TOPIC[t].name)}</span><span class="num ${r === n ? 'okc' : ''}">${r}/${n}</span></span></li>`).join('')}</ul></section>
       ${wrong.length ? `<div class="section-head"><h2>${T('result.review')}</h2><span class="muted">${T('result.nMissed', { n: wrong.length })}</span></div><div class="mlist">${wrong.map((it) => `<article class="card mitem open">
         <p class="eyebrow">${esc(TOPIC[it.q.topic].short)}</p><h3>${esc(it.q.q)}</h3>${it.q.img ? `<div class="pic">${Scene.render(it.q.img)}</div>` : ''}
@@ -10847,7 +10875,7 @@ window.STRINGS = {
       else { session = null; go('practice'); }
     }
     else if (act === 'quick') { const topics = b.dataset.topics.split(','); startSession({ mode: 'practice', title: topics[0] === 'weak' ? T('session.weakSpots') : topics[0] === 'all' ? T('session.quick20') : T('session.practiceTopics', { topics: TOPIC[topics[0]].short }), items: pickPractice(topics, +b.dataset.n) }); }
-    else if (act === 'mock') startSession({ mode: 'mock', title: T('session.mock'), items: pickMock(), taskKey: findTask('mock') });
+    else if (act === 'mock') startMock(findTask('mock'));
     else if (act === 'review') startSession({ mode: 'practice', title: T('session.mistakesReview'), items: shuffle(mistakes()).slice(0, 40), taskKey: findTask('review') });
     else if (act === 'signdrill') startSession({ mode: 'practice', title: +b.dataset.n ? T('session.signDrill') : T('session.everySign'), items: pickSigns(+b.dataset.n) });
     else if (act === 'retryWrong') { const w = session.items.filter((x) => x.pick !== x.q.answer).map((x) => x.q); startSession({ mode: 'practice', title: T('session.retryMissed'), items: w }); }
