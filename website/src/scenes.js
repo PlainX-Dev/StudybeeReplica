@@ -134,6 +134,9 @@
     g(n) {
       const art = (window.SIGN_ART || {})[n];
       if (!SIGNS[n] || !art) throw new Error(`Unknown sign: ${n}`);
+      // Road markings are drawn on a piece of road (markings.js), not shown as the official thumbnails.
+      const mk = (global.MARKINGS || {})[n];
+      if (mk) { const id = nextId('mk'); return `<clipPath id="${id}"><rect width="100" height="100" rx="10"/></clipPath><g clip-path="url(#${id})">${mk()}</g>`; }
       return `<image href="${art[3]}" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet"/>`;
     },
     /** official sign number, e.g. B1 */
