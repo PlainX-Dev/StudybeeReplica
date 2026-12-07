@@ -3,6 +3,7 @@ QB.push(
   {
     id: 'environment-01',
     topic: 'environment',
+    img: {"illus": {"kind": "dash"}},
     q: 'Which way of using the gears saves the most fuel?',
     options: ['Let the engine rev high in every gear before shifting up', 'Stay in a low gear so the car responds quickly', 'Shift up early and drive in the highest gear that suits the speed', 'Use the same gear all the time in town'],
     answer: 2,
@@ -65,6 +66,7 @@ QB.push(
   {
     id: 'environment-08',
     topic: 'environment',
+    img: {"illus": {"kind": "side", "bg": "snow", "heater": true}},
     q: 'Why does an engine block heater (motorvärmare) help the environment?',
     options: ['It makes the engine more powerful', 'It reduces fuel consumption, harmful emissions and engine wear when you start in the cold', 'It makes the catalytic converter unnecessary', 'It removes carbon dioxide from the exhaust'],
     answer: 1,
@@ -73,6 +75,7 @@ QB.push(
   {
     id: 'environment-09',
     topic: 'environment',
+    img: {"illus": {"kind": "side", "bg": "snow", "exhaust": true}},
     q: 'Why are short trips with a cold engine especially bad for the environment?',
     options: ['The catalytic converter only cleans the exhaust well once it is warm', 'The tyres wear more when they are cold', 'The car uses less fuel but more oil', 'Cold engines give off more carbon dioxide per litre of fuel'],
     answer: 0,
@@ -81,6 +84,7 @@ QB.push(
   {
     id: 'environment-10',
     topic: 'environment',
+    img: {"illus": {"kind": "side", "exhaust": true, "color": "#dc2626"}},
     q: 'Which emission does a catalytic converter NOT reduce?',
     options: ['Carbon monoxide', 'Nitrogen oxides', 'Unburnt hydrocarbons', 'Carbon dioxide'],
     answer: 3,
@@ -89,6 +93,7 @@ QB.push(
   {
     id: 'environment-11',
     topic: 'environment',
+    img: {"illus": {"kind": "side", "exhaust": true, "bg": "motorway", "color": "#6b7280"}},
     q: 'Carbon dioxide (CO2) from cars running on petrol or diesel mainly contributes to which problem?',
     options: ['Climate change (the greenhouse effect)', 'Holes in the road surface', 'Acid rain only', 'Noise'],
     answer: 0,
@@ -106,6 +111,7 @@ QB.push(
   {
     id: 'environment-13',
     topic: 'environment',
+    img: {"illus": {"kind": "tyre", "flat": true}},
     q: 'What happens if your tyre pressure is too low?',
     options: ['The car uses less fuel because the tyre grips better', 'Nothing important, as long as the tyres are new', 'Rolling resistance and fuel consumption increase, the tyres wear faster and handling gets worse', 'Only the comfort gets worse'],
     answer: 2,
@@ -114,6 +120,7 @@ QB.push(
   {
     id: 'environment-14',
     topic: 'environment',
+    img: {"illus": {"kind": "side", "roofbox": true, "bg": "motorway"}},
     q: 'You have an empty roof box on the car that you will not need for several weeks. What should you do?',
     options: ['Take it off, because it increases air resistance and fuel use', 'Leave it on, an empty box weighs very little', 'Leave it on but drive in a lower gear', 'Open it while driving to reduce drag'],
     answer: 0,
@@ -122,6 +129,7 @@ QB.push(
   {
     id: 'environment-15',
     topic: 'environment',
+    img: {"illus": {"kind": "side", "heavy": true}},
     q: 'You keep heavy things you rarely use in the boot. How does that affect your fuel consumption?',
     options: ['It increases it, especially in town traffic where you often accelerate', 'It reduces it, because the car holds the road better', 'It makes no difference', 'It only matters on motorways'],
     answer: 0,
@@ -130,6 +138,7 @@ QB.push(
   {
     id: 'environment-16',
     topic: 'environment',
+    img: {"illus": {"kind": "dash", "lamps": ["ac"]}},
     q: 'How does using the air conditioning affect fuel consumption?',
     options: ['It has no effect', 'It increases fuel consumption', 'It reduces fuel consumption by cooling the engine', 'It only affects electric cars'],
     answer: 1,
@@ -138,6 +147,7 @@ QB.push(
   {
     id: 'environment-17',
     topic: 'environment',
+    img: {"view": {"signs": [{"name": "w-queue", "side": "right", "d": 0.12}], "objects": [{"kind": "car", "x": 0.5, "d": 0.3, "braking": true}, {"kind": "car", "x": 0.5, "d": 0.5, "braking": true, "color": "grey"}, {"kind": "truck", "x": 0.5, "d": 0.7}]}},
     q: 'Which of these is good route and trip planning from an environmental point of view?',
     options: ['Making several short trips with a cold engine during the day', 'Choosing the route with the most traffic lights because it is shorter', 'Combining several errands into one trip and avoiding queues where possible', 'Always taking the car, even for a few hundred metres'],
     answer: 2,
@@ -146,6 +156,7 @@ QB.push(
   {
     id: 'environment-18',
     topic: 'environment',
+    img: {"illus": {"kind": "side", "plug": true, "color": "#16a34a"}},
     q: 'What is true about an electric car\'s effect on the environment?',
     options: ['It gives no emissions of any kind, including particles', 'It pollutes more than a petrol car while driving', 'It is not affected by how you drive', 'It has no exhaust emissions while driving, but tyres, brakes and road wear still create particles'],
     answer: 3,
@@ -154,6 +165,7 @@ QB.push(
   {
     id: 'environment-19',
     topic: 'environment',
+    img: {"signs": ["h3", "h4", "h27"]},
     q: 'Why are renewable fuels such as biogas, ethanol and HVO better for the climate than petrol and diesel?',
     options: ['They give off no exhaust at all', 'They make the engine more powerful', 'The carbon in them comes from plants and waste, not from fossil sources, so they add less new carbon dioxide to the atmosphere', 'They do not burn, so no CO2 is formed'],
     answer: 2,
@@ -162,6 +174,7 @@ QB.push(
   {
     id: 'environment-20',
     topic: 'environment',
+    img: {"view": {"signs": [{"name": "speed-50", "side": "right", "d": 0.15}], "objects": [{"kind": "car", "x": 0.5, "d": 0.25, "braking": true}]}},
     q: 'How do hybrid and electric cars save energy when you slow down?',
     options: ['The electric motor works as a generator and charges the battery (regenerative braking)', 'They switch off the headlights', 'They use less brake fluid', 'They do not save any energy when slowing down'],
     answer: 0,
@@ -170,6 +183,7 @@ QB.push(
   {
     id: 'environment-21',
     topic: 'environment',
+    img: {"view": {"lanes": "motorway", "objects": [{"kind": "truck", "x": 0.5, "d": 0.35}, {"kind": "car", "x": -0.3, "d": 0.5, "color": "grey"}]}},
     q: 'Which of these increases the noise from your car the most?',
     options: ['Driving at a steady speed in a high gear', 'Using dipped headlights', 'Driving with the air conditioning off', 'Hard acceleration at high engine revs'],
     answer: 3,

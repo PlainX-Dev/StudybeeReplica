@@ -3,6 +3,7 @@ QB.push(
   {
     id: 'parking-01',
     topic: 'parking',
+    img: {"road": {"lanes": 2, "you": {"lane": "right", "y": 300, "path": "pull-in"}, "objects": [{"kind": "ped", "lane": "verge", "y": 150}]}},
     q: 'You pull in at the side of the street so that your friend can get out of the car, then you drive on. In traffic law, what have you done?',
     options: [
       'Parked',
@@ -16,6 +17,7 @@ QB.push(
   {
     id: 'parking-02',
     topic: 'parking',
+    img: {"illus": {"kind": "side", "bg": "parking", "people": 1, "exhaust": true}},
     q: 'You stay in the car with the engine running while you wait ten minutes for a friend who is shopping. Is that parking?',
     options: [
       'No, because you are sitting in the car',
@@ -98,6 +100,7 @@ QB.push(
   {
     id: 'parking-09',
     topic: 'parking',
+    img: {"road": {"lanes": 2, "you": {"lane": "right", "y": 320}, "objects": [{"kind": "car", "lane": "shoulder", "y": 130, "color": "grey"}]}},
     q: 'Where is it forbidden even to stop your car (unless traffic forces you to)?',
     options: [
       'On a level crossing',
@@ -111,6 +114,7 @@ QB.push(
   {
     id: 'parking-10',
     topic: 'parking',
+    img: {"view": {"tunnel": true, "objects": [{"kind": "car", "x": 0.5, "d": 0.45, "color": "grey"}]}},
     q: 'Traffic is moving normally and you want to stop for a moment inside a road tunnel to check your route. Is this allowed?',
     options: [
       'Yes, if you put the hazard lights on',
@@ -180,6 +184,7 @@ QB.push(
   {
     id: 'parking-15',
     topic: 'parking',
+    img: {"illus": {"kind": "side", "bg": "parking", "color": "#16a34a"}},
     q: 'You want to park for a few minutes on the street right in front of the entrance to someone else\'s driveway. Is that allowed?',
     options: [
       'Yes, if you are back within five minutes',
@@ -193,6 +198,7 @@ QB.push(
   {
     id: 'parking-16',
     topic: 'parking',
+    img: {"view": {"objects": [{"kind": "bike", "x": 1.0, "d": 0.25}]}},
     q: 'May you stop in a cycle lane to let a passenger get out?',
     options: [
       'Yes, it only takes a moment',
@@ -206,6 +212,7 @@ QB.push(
   {
     id: 'parking-17',
     topic: 'parking',
+    img: {"illus": {"kind": "side", "bg": "hill"}},
     q: 'You park facing downhill next to a kerb. Which way should you turn the front wheels?',
     options: [
       'Towards the kerb',
@@ -219,6 +226,7 @@ QB.push(
   {
     id: 'parking-18',
     topic: 'parking',
+    img: {"illus": {"kind": "items", "items": ["key"]}},
     q: 'You are going to leave your parked car for a short while. What should you do?',
     options: [
       'Leave the engine running so the car stays warm',
@@ -380,6 +388,7 @@ QB.push(
   {
     id: "parking-29",
     topic: "parking",
+    img: {"view": {"yellowEdge": "solid", "objects": [{"kind": "car", "x": -0.5, "d": 0.5, "facing": "toward", "color": "grey"}]}},
     q: "There is a continuous yellow line along the edge of the road. What does it mean?",
     options: [
       "You may not stop or park along it",
@@ -393,6 +402,7 @@ QB.push(
   {
     id: "parking-30",
     topic: "parking",
+    img: {"view": {"yellowEdge": "dashed", "objects": [{"kind": "ped", "x": 1.3, "d": 0.3}]}},
     q: "There is a dashed yellow line along the kerb. May you stop here for a moment to let a passenger out?",
     options: [
       "Yes, a dashed yellow line only bans parking",
@@ -404,6 +414,7 @@ QB.push(
   {
     id: "parking-31",
     topic: "parking",
+    img: {"view": {"crossing": 0.3, "objects": [{"kind": "ped", "x": 1.3, "d": 0.28}]}},
     q: "Where are you NOT allowed to stop, even for a moment?\n1) On a pedestrian crossing 2) Less than 10 m before a pedestrian crossing 3) In a road tunnel 4) On a level crossing 5) Along a dashed yellow line",
     options: ["1, 2, 3 and 4", "1 and 4", "All five", "1, 3 and 5", "2, 3 and 4"],
     answer: 0,

@@ -1278,7 +1278,7 @@ window.PHOTOS = {
    *   you: { arm:'S', path:'left'|'right'|'straight'|'uturn'|'stop', kind, at:85 },
    *   vehicles: [{ arm:'E', path:'straight', kind:'car'|'bus'|'bike'|..., color:'red', label:'B', at:85,
    *                lane:'in'|'out' (out = driving away), inside:true (already in the middle) }],
-   *   peds: [{ arm:'N', x:-0.5..0.5, label, color }],     // on the crossing of that arm
+   *   peds: [{ arm:'N', x:-0.5..0.5, label, color, kind:'bike' }],     // on the crossing of that arm
    *   people: [{ x, y, label, color }],                  // anywhere, absolute coords
    *   crossings: ['N'],  bikeCrossings: ['E'],
    *   signs: { S:'yield', E:'main-road' },  lights: { S:'red' },
@@ -1380,7 +1380,7 @@ window.PHOTOS = {
     for (const p of o.peds || []) {
       const ang = ARM_ANGLE[p.arm || 'S'];
       const q = rot([200 + (p.x || 0) * 70, crossings.includes(p.arm) ? 264 : 266], ang);
-      objs += placed(pedTop(p.color || 'orange'), q[0], q[1], ang + 90);
+      objs += p.kind === 'bike' ? placed(vehicle('bike', p.color || 'green'), q[0], q[1], ang + 90) : placed(pedTop(p.color || 'orange'), q[0], q[1], ang + 90);
       if (p.label) labels += tag(q[0] + 16, q[1] - 16, p.label, '#9a3412');
     }
     for (const p of o.people || []) {
@@ -1627,6 +1627,11 @@ window.PHOTOS = {
     // trees on horizon
     if (!o.weather || o.weather !== 'fog') g += `<path d="M0 ${HY} ${Array.from({ length: 21 }, (_, i) => `L${i * 20} ${HY - 8 - ((i * 37) % 13)} L${i * 20 + 10} ${HY}`).join(' ')} L400 ${HY} Z" fill="${night ? '#0f172a' : '#3f6b3a'}"/>`;
     g += `<rect y="${HY}" width="400" height="${300 - HY}" fill="${ground}"/>`;
+    if (o.tunnel) {
+      g += `<rect width="400" height="300" fill="#3b4048"/><path d="M0 0 L${f(cx(0.97) - 18)} ${HY - 26} L${f(cx(0.97) + 18)} ${HY - 26} L400 0 Z" fill="#2b2f36"/>` +
+        `<ellipse cx="${f(cx(0.97))}" cy="${HY - 8}" rx="22" ry="18" fill="${o.smoke ? '#6b7280' : '#fef3c7'}"/>`;
+      for (let i = 1; i < 9; i++) { const d = i / 10, y = HY - 26 * (1 - Math.pow(1 - d, 2.2)) - (HY) * Math.pow(1 - d, 2.2) * 0.9; g += `<ellipse cx="${f(cx(d))}" cy="${f(Math.max(6, y))}" rx="${f(26 * Math.pow(1 - d, 2) + 2)}" ry="${f(4 * Math.pow(1 - d, 2) + 1)}" fill="#fde68a"/>`; }
+    }
     // road polygon
     const N = 30;
     const L = [], R = [];
@@ -1666,6 +1671,29 @@ window.PHOTOS = {
         g += `<path d="M${f(xa)} ${f(y0)} L${f(xb)} ${f(y0)} L${f(xc)} ${f(y1)} L${f(xd)} ${f(y1)} Z" fill="#f8fafc"/>`;
       }
     }
+    if (o.rail !== undefined) {
+      const d = o.rail;
+      for (const k of [0, 0.03]) g += `<path d="M0 ${f(yAt(d + k))} L400 ${f(yAt(d + k))}" stroke="#d1d5db" stroke-width="${f(4 * (1 - d) + 1)}"/>`;
+      for (let x = 10; x < 400; x += 26) g += `<rect x="${x}" y="${f(yAt(d) - 1)}" width="${f(8 * (1 - d) + 2)}" height="${f(yAt(d + 0.03) - yAt(d) + 2)}" fill="#57534e" opacity=".55"/>`;
+      if (o.barriers) {
+        const by = yAt(d - 0.04), down = o.barriers === 'down';
+        const bx = cx(d - 0.04) + half(d - 0.04) + 10;
+        g += `<rect x="${f(bx - 4)}" y="${f(by - 40)}" width="8" height="40" fill="#e5e7eb"/>`;
+        g += down ? `<path d="M${f(bx)} ${f(by - 34)} L${f(cx(d - 0.04) - 6)} ${f(by - 34)}" stroke="#dc2626" stroke-width="7" stroke-dasharray="14 10"/><path d="M${f(bx)} ${f(by - 34)} L${f(cx(d - 0.04) - 6)} ${f(by - 34)}" stroke="#fff" stroke-width="7" stroke-dasharray="10 14" stroke-dashoffset="-14"/>`
+          : `<path d="M${f(bx)} ${f(by - 34)} L${f(bx - 30)} ${f(by - 110)}" stroke="#dc2626" stroke-width="6"/>`;
+        if (o.flashing) g += `<circle cx="${f(bx - 7)}" cy="${f(by - 52)}" r="7" fill="#ef4444"/><circle cx="${f(bx - 7)}" cy="${f(by - 52)}" r="14" fill="#ef4444" opacity=".35"/><circle cx="${f(bx + 9)}" cy="${f(by - 52)}" r="7" fill="#450a0a"/>`;
+      }
+    }
+    if (o.yellowEdge) {
+      const E = [];
+      for (let i = 0; i <= 14; i++) { const d = i / 14 * 0.9; E.push([cx(d) + half(d) * 0.97, yAt(d)]); }
+      g += `<path d="${pts(E)}" stroke="#facc15" stroke-width="6" fill="none"${o.yellowEdge === 'dashed' ? ' stroke-dasharray="22 16"' : ''}/>`;
+    }
+    if (o.yellowLine) {
+      const L2 = [], k = o.yellowLine === 'shift' ? 1 : 0;
+      for (let i = 0; i <= 12; i++) { const d = i / 12 * 0.9; L2.push([cx(d) + (k ? -0.35 + 0.35 * Math.min(1, d * 2.2) : 0) * half(d), yAt(d)]); }
+      g += `<path d="${pts(L2)}" stroke="#facc15" stroke-width="5" fill="none" stroke-dasharray="${o.yellowLine === 'solid' ? 'none' : '16 12'}"/>`;
+    }
     // signs and objects sorted far -> near
     const items = [];
     for (const s of o.signs || []) items.push({ d: s.d ?? 0.3, draw: () => {
@@ -1690,7 +1718,13 @@ window.PHOTOS = {
       switch (ob.kind) {
         case 'child': case 'ped': {
           const h = (ob.kind === 'child' ? 70 : 105) * sc;
-          s = `<g transform="translate(${f(x)} ${f(y)}) scale(${f(h / 40)})"><circle cx="0" cy="-35" r="5" fill="#f1c27d"/><rect x="-6" y="-30" width="12" height="16" rx="4" fill="${col(ob.color || 'orange')}"/><rect x="-5" y="-15" width="4" height="15" fill="#1e3a8a"/><rect x="1" y="-15" width="4" height="15" fill="#1e3a8a"/></g>`;
+          s = `<g transform="translate(${f(x)} ${f(y)}) scale(${f(h / 40)})"><circle cx="0" cy="-35" r="5" fill="#f1c27d"/><rect x="-6" y="-30" width="12" height="16" rx="4" fill="${col(ob.color || 'orange')}"/><rect x="-5" y="-15" width="4" height="15" fill="#1e3a8a"/><rect x="1" y="-15" width="4" height="15" fill="#1e3a8a"/>${ob.cane ? '<path d="M-8 -22 L-16 0" stroke="#fff" stroke-width="2"/><path d="M-14.5 -4 L-16 0" stroke="#dc2626" stroke-width="2"/>' : ''}</g>`;
+          break;
+        }
+        case 'cone': s = `<path d="M${f(x - 9 * sc - 2)} ${f(y)} L${f(x)} ${f(y - 40 * sc - 4)} L${f(x + 9 * sc + 2)} ${f(y)} Z" fill="#f97316"/><path d="M${f(x - 5 * sc - 1)} ${f(y - 16 * sc - 2)} L${f(x + 5 * sc + 1)} ${f(y - 16 * sc - 2)}" stroke="#fff" stroke-width="${f(5 * sc + 1)}"/>`; break;
+        case 'horse': {
+          s = `<g transform="translate(${f(x)} ${f(y)}) scale(${f(sc * 1.7)})"><g fill="#7c4a21"><path d="M-30 -40 Q-30 -55 -10 -55 L18 -55 L26 -70 L36 -66 L34 -56 L26 -50 L24 -40 L22 0 L17 0 L15 -36 L-18 -36 L-20 0 L-25 0 L-26 -36 Z"/><path d="M-30 -50 L-40 -30 L-36 -30 Z"/></g>` +
+            `<rect x="-6" y="-80" width="12" height="24" rx="4" fill="${col(ob.color || 'yellow')}"/><circle cx="0" cy="-86" r="6" fill="#f1c27d"/><path d="M-6 -90 Q0 -98 6 -90 Z" fill="#111"/><rect x="-3" y="-58" width="5" height="16" fill="#1e3a8a"/></g>`;
           break;
         }
         case 'ball': s = `<circle cx="${f(x)}" cy="${f(y - 10 * sc)}" r="${f(10 * sc + 1)}" fill="#ef4444" stroke="#fff" stroke-width="${f(2 * sc + 0.5)}"/>`; break;
@@ -1715,6 +1749,8 @@ window.PHOTOS = {
             `<rect x="${f(-w * 0.44)}" y="${f(-h * 0.45)}" width="${f(w * 0.14)}" height="${f(h * 0.1)}" fill="${toward ? '#fffbe6' : '#ef4444'}"/><rect x="${f(w * 0.3)}" y="${f(-h * 0.45)}" width="${f(w * 0.14)}" height="${f(h * 0.1)}" fill="${toward ? '#fffbe6' : '#ef4444'}"/>` +
             (ob.braking ? `<rect x="${f(-w * 0.1)}" y="${f(-h * 0.98)}" width="${f(w * 0.2)}" height="${f(h * 0.05)}" fill="#ef4444"/>` : '') +
             (ob.kind === 'tractor' ? `<path d="M${f(-w * 0.3)} ${f(-h * 0.98)} L${f(w * 0.3)} ${f(-h * 0.98)} L${f(w * 0.2)} ${f(-h * 1.12)} L${f(-w * 0.2)} ${f(-h * 1.12)} Z" fill="#f97316"/>` : '') +
+            (ob.plate === 'dg' ? `<rect x="${f(-w * 0.16)}" y="${f(-h * 0.3)}" width="${f(w * 0.32)}" height="${f(h * 0.13)}" fill="#f97316" stroke="#111" stroke-width="${f(1.5 * sc + 0.5)}"/><path d="M${f(-w * 0.16)} ${f(-h * 0.235)} L${f(w * 0.16)} ${f(-h * 0.235)}" stroke="#111" stroke-width="${f(1 * sc + 0.4)}"/>` : '') +
+            (ob.plate === 'lgf' ? `<path d="M0 ${f(-h * 0.62)} L${f(w * 0.17)} ${f(-h * 0.33)} L${f(-w * 0.17)} ${f(-h * 0.33)} Z" fill="#f97316" stroke="#dc2626" stroke-width="${f(4 * sc + 1)}" stroke-linejoin="round"/>` : '') +
             (ob.kind === 'bus' ? `<rect x="${f(-w * 0.2)}" y="${f(-h * 0.6)}" width="${f(w * 0.4)}" height="${f(h * 0.12)}" fill="#fde047"/>` : '') +
             `</g>`;
           if (toward && night) s += `<circle cx="${f(x - w * 0.37)}" cy="${f(y - h * 0.4)}" r="${f(20 * sc + 3)}" fill="#fffbe6" opacity=".9"/><circle cx="${f(x + w * 0.37)}" cy="${f(y - h * 0.4)}" r="${f(20 * sc + 3)}" fill="#fffbe6" opacity=".9"/>`;
@@ -1775,6 +1811,218 @@ window.PHOTOS = {
 
   global.Signs = Signs;
   global.Scene = Scene;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>/* illus.js */
+/*
+ * Illustrations for questions that are not about a traffic layout: the dashboard, tyres, first aid,
+ * a car seen from the side, child seats and so on. They hold no words, so they need no translation.
+ *
+ *   { illus: { kind: 'dash', lamps: ['oil'], temp: 'hot', revs: 'high' } }
+ *        lamps: oil temp brake battery hazard fullbeam rearfog ac
+ *   { illus: { kind: 'tyre', tread: 'deep'|'worn', studs: true, gauge: true } }
+ *   { illus: { kind: 'tyre', flat: true } }                    a soft tyre, seen from the side
+ *   { illus: { kind: 'side', ... } }                           a car seen from the side
+ *        bg: road|motorway|hill|water|parking|snow, trailer: 'trailer'|'caravan', roofbox, planks,
+ *        people: 1..5, heavy, smoke, exhaust, plug, heater, snowy, sign: 'speed-120', color
+ *   { illus: { kind: 'aid', pose: 'recovery'|'cpr'|'bleeding'|'shock'|'aed'|'seated' } }
+ *   { illus: { kind: 'phone' } }                               a phone calling 112
+ *   { illus: { kind: 'items', items: ['beer','wine','key','breath','pills','medicine','licence','papers'] } }
+ *   { illus: { kind: 'seat', seat: 'rear-facing'|'booster'|'belt', airbag: true, front: true } }
+ *   { illus: { kind: 'stopping' } }                            reaction (A) + braking (B) distance
+ */
+(function (global) {
+  'use strict';
+  const f = (n) => Math.round(n * 10) / 10;
+  const wrap = (w, h, inner) => `<svg class="scene" viewBox="0 0 ${w} ${h}" role="img" aria-label="Illustration" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+  const tag = (x, y, t) => `<g><circle cx="${x}" cy="${y}" r="13" fill="#fff" stroke="#111" stroke-width="2.5"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="14" fill="#111">${t}</text></g>`;
+  const sky = (night) => `<defs><linearGradient id="isky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${night ? '#0b1020' : '#9cc9ef'}"/><stop offset="1" stop-color="${night ? '#1e293b' : '#e0f2fe'}"/></linearGradient></defs><rect width="400" height="300" fill="url(#isky)"/>`;
+
+  // ------------------------------------------------------------ car, side view (faces right)
+  // x, y = rear wheel contact point area: the car spans x..x+172, wheels sit on y.
+  function car(x, y, o = {}) {
+    const c = o.color || '#2563eb';
+    let g = `<g transform="translate(${x} ${y})">`;
+    if (o.roofbox) g += `<rect x="70" y="-84" width="70" height="16" rx="8" fill="#1f2937"/><rect x="88" y="-70" width="4" height="4" fill="#111"/><rect x="118" y="-70" width="4" height="4" fill="#111"/>`;
+    if (o.planks) g += `<rect x="-70" y="-80" width="210" height="7" fill="#b45309"/><rect x="-66" y="-87" width="206" height="7" fill="#d97706"/><rect x="76" y="-73" width="4" height="5" fill="#111"/><rect x="120" y="-73" width="4" height="5" fill="#111"/>` +
+      (o.planks === 'flag' ? `<path d="M-66 -84 L-66 -56 L-46 -62 L-66 -70" fill="#dc2626"/>` : '');
+    g += `<path d="M0 -18 Q0 -38 14 -40 L46 -42 L70 -66 Q76 -70 86 -70 L128 -70 Q136 -70 142 -62 L158 -42 Q172 -40 172 -26 L172 -14 Q172 -10 166 -10 L6 -10 Q0 -10 0 -18 Z" fill="${c}" stroke="#0006" stroke-width="1.5"/>`;
+    const win = o.snowy ? '#f8fafc' : '#bfdbfe';
+    g += `<path d="M76 -44 L92 -63 L112 -63 L112 -44 Z" fill="${win}"/><path d="M118 -44 L118 -63 L131 -63 L147 -44 Z" fill="${win}"/><path d="M52 -44 L70 -44 L70 -60 Z" fill="${win}"/>`;
+    const heads = Math.min(o.people || 0, 5);
+    if (!o.snowy) for (let i = 0; i < heads; i++) { const hx = [130, 102, 84, 62, 94][i]; g += `<circle cx="${hx}" cy="-52" r="7" fill="${['#f1c27d', '#c68642', '#e0ac69', '#8d5524', '#f1c27d'][i]}"/>`; }
+    if (o.heavy) g += `<rect x="10" y="-36" width="22" height="18" fill="#78350f"/><rect x="30" y="-32" width="16" height="14" fill="#92400e"/>`;
+    if (o.snowy) g += `<path d="M44 -44 Q60 -74 86 -76 L128 -76 Q146 -74 160 -44 Z" fill="#fff"/><path d="M2 -30 Q20 -46 46 -44 L46 -40 L2 -26 Z" fill="#fff"/><path d="M158 -42 Q172 -42 172 -30 L150 -40 Z" fill="#fff"/>`;
+    g += `<rect x="164" y="-34" width="8" height="7" rx="2" fill="#fef9c3"/><rect x="0" y="-34" width="6" height="8" rx="2" fill="#ef4444"/>`;
+    for (const wx of [36, 140]) g += `<circle cx="${wx}" cy="-12" r="14" fill="#111"/><circle cx="${wx}" cy="-12" r="6" fill="#9ca3af"/>`;
+    if (o.smoke) g += `<g fill="#9ca3af" opacity=".85"><circle cx="160" cy="-60" r="12"/><circle cx="172" cy="-78" r="16"/><circle cx="160" cy="-100" r="20"/><circle cx="182" cy="-112" r="16"/></g>`;
+    if (o.exhaust) g += `<rect x="-6" y="-16" width="10" height="4" fill="#4b5563"/><g fill="#6b7280" opacity=".6"><circle cx="-16" cy="-16" r="8"/><circle cx="-32" cy="-22" r="11"/><circle cx="-52" cy="-28" r="14"/></g>`;
+    g += `</g>`;
+    if (o.plug) g += `<rect x="${x - 60}" y="${y - 70}" width="22" height="70" rx="4" fill="#16a34a"/><rect x="${x - 55}" y="${y - 62}" width="12" height="10" rx="2" fill="#dcfce7"/><path d="M${x - 38} ${y - 40} Q${x - 20} ${y - 4} ${x + 4} ${y - 30}" stroke="#111" stroke-width="4" fill="none"/>`;
+    if (o.heater) g += `<rect x="${x + 218}" y="${y - 50}" width="12" height="50" fill="#6b7280"/><rect x="${x + 214}" y="${y - 56}" width="20" height="12" rx="2" fill="#374151"/><path d="M${x + 218} ${y - 48} Q${x + 196} ${y - 2} ${x + 170} ${y - 22}" stroke="#ea580c" stroke-width="4" fill="none"/>`;
+    return g;
+  }
+  function trailer(x, y, kind) {
+    if (kind === 'caravan') return `<g transform="translate(${x} ${y})"><path d="M0 -22 L0 -88 Q0 -100 14 -100 L118 -100 Q132 -100 134 -88 L140 -22 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><rect x="20" y="-76" width="40" height="22" rx="3" fill="#bfdbfe"/><rect x="88" y="-80" width="24" height="54" rx="3" fill="#e2e8f0" stroke="#94a3b8"/><path d="M140 -26 L176 -20" stroke="#111" stroke-width="4"/><circle cx="66" cy="-12" r="13" fill="#111"/><circle cx="66" cy="-12" r="5" fill="#9ca3af"/></g>`;
+    return `<g transform="translate(${x} ${y})"><rect x="0" y="-54" width="104" height="34" fill="#9ca3af" stroke="#4b5563" stroke-width="2"/><path d="M104 -26 L140 -20" stroke="#111" stroke-width="4"/><circle cx="52" cy="-12" r="13" fill="#111"/><circle cx="52" cy="-12" r="5" fill="#9ca3af"/></g>`;
+  }
+  function side(o) {
+    let g = sky(o.night);
+    const ground = 250;
+    if (o.bg === 'water') {
+      g += `<rect y="150" width="400" height="150" fill="#7fae6a"/><path d="M0 170 L400 170 L400 300 L0 300 Z" fill="#1d4ed8" opacity=".9"/>`;
+      g += `<g transform="rotate(-8 200 230)">${car(110, 250, o)}</g>`;
+      g += `<path d="M0 196 Q50 186 100 196 T200 196 T300 196 T400 196 L400 300 L0 300 Z" fill="#1e40af" opacity=".75"/>`;
+      return wrap(400, 300, g);
+    }
+    if (o.bg === 'hill') {
+      g += `<path d="M0 150 L400 260 L400 300 L0 300 Z" fill="#7fae6a"/><path d="M0 170 L400 280 L400 300 L0 300 Z" fill="#646a70"/><path d="M0 162 L400 272 L400 280 L0 170 Z" fill="#d1d5db"/>`;
+      g += `<g transform="rotate(15.4 200 220)">${car(120, 224, o)}</g>`;
+      return wrap(400, 300, g);
+    }
+    const snow = o.bg === 'snow' || o.snowy;
+    g += `<rect y="190" width="400" height="110" fill="${snow ? '#eef2f7' : '#7fae6a'}"/>`;
+    if (o.bg !== 'parking') g += `<rect y="${ground - 24}" width="400" height="44" fill="#646a70"/><path d="M0 ${ground + 8} L400 ${ground + 8}" stroke="#fff" stroke-width="3" stroke-dasharray="${o.bg === 'motorway' ? 'none' : '26 18'}"/>`;
+    else g += `<rect y="${ground - 10}" width="400" height="30" fill="#9ca3af"/>`;
+    if (o.sign) { const sx = 340; g += `<rect x="${sx - 3}" y="90" width="6" height="${ground - 110}" fill="#8b9097"/><g transform="translate(${sx - 30} 52) scale(0.6)">${global.Signs.g(o.sign)}</g>`; }
+    const cx = o.trailer ? 190 : 110;
+    if (o.trailer) g += trailer(cx - (o.trailer === 'caravan' ? 178 : 142), ground, o.trailer);
+    g += car(cx, ground, o);
+    return wrap(400, 300, g);
+  }
+
+  // ------------------------------------------------------------------- dashboard
+  const LAMP = {
+    oil: (c) => `<path d="M-14 4 L8 4 L16 -6 L22 -4 L10 8 L-14 8 Z M-10 4 L-10 -2 L4 -2 L4 4" fill="${c}"/><path d="M18 2 q2 6 0 8" stroke="${c}" stroke-width="2.5" fill="none"/>`,
+    temp: (c) => `<rect x="-3" y="-14" width="6" height="18" rx="3" fill="${c}"/><circle cx="0" cy="6" r="6" fill="${c}"/><path d="M4 -10 h6 M4 -5 h6 M4 0 h6" stroke="${c}" stroke-width="2"/><path d="M-14 12 q4 -3 7 0 t7 0 t7 0 t7 0" stroke="${c}" stroke-width="2" fill="none"/>`,
+    brake: (c) => `<circle r="12" fill="none" stroke="${c}" stroke-width="3"/><path d="M-17 -9 q-4 9 0 18 M17 -9 q4 9 0 18" stroke="${c}" stroke-width="3" fill="none"/><rect x="-1.8" y="-7" width="3.6" height="9" fill="${c}"/><circle cx="0" cy="6" r="2" fill="${c}"/>`,
+    battery: (c) => `<rect x="-14" y="-8" width="28" height="18" rx="2" fill="none" stroke="${c}" stroke-width="3"/><path d="M-9 -12 v4 M9 -12 v4 M-9 1 h6 M4 1 h8 M8 -3 v8" stroke="${c}" stroke-width="3"/>`,
+    hazard: (c) => `<path d="M0 -14 L15 12 L-15 12 Z" fill="none" stroke="${c}" stroke-width="3.5" stroke-linejoin="round"/><path d="M0 -4 L7 8 L-7 8 Z" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>`,
+    fullbeam: (c) => `<path d="M-4 -11 Q12 -11 12 0 Q12 11 -4 11 Z" fill="${c}"/><path d="M-8 -9 h-10 M-8 -3 h-10 M-8 3 h-10 M-8 9 h-10" stroke="${c}" stroke-width="3"/>`,
+    rearfog: (c) => `<path d="M4 -11 Q-12 -11 -12 0 Q-12 11 4 11 Z" fill="none" stroke="${c}" stroke-width="3"/><path d="M8 -8 h12 M8 0 h12 M8 8 h12" stroke="${c}" stroke-width="3"/><path d="M-2 -14 q4 14 0 28" stroke="${c}" stroke-width="2" fill="none"/>`,
+    ac: (c) => `<g stroke="${c}" stroke-width="3" stroke-linecap="round"><path d="M0 -14 v28 M-12 -7 l24 14 M-12 7 l24 -14"/><path d="M-4 -12 l4 3 l4 -3 M-4 12 l4 -3 l4 3"/></g>`,
+  };
+  const LAMP_COLOR = { oil: '#ef4444', temp: '#ef4444', brake: '#ef4444', battery: '#ef4444', hazard: '#ef4444', fullbeam: '#3b82f6', rearfog: '#f59e0b', ac: '#38bdf8' };
+  function gauge(cx, cy, r, frac, ticks) {
+    let g = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#0b1220" stroke="#334155" stroke-width="4"/>`;
+    for (let i = 0; i <= ticks; i++) { const a = Math.PI * (0.75 + 1.5 * i / ticks); g += `<path d="M${f(cx + Math.cos(a) * r * 0.78)} ${f(cy + Math.sin(a) * r * 0.78)} L${f(cx + Math.cos(a) * r * 0.92)} ${f(cy + Math.sin(a) * r * 0.92)}" stroke="${i / ticks > 0.8 && ticks < 10 ? '#ef4444' : '#e2e8f0'}" stroke-width="3"/>`; }
+    const a = Math.PI * (0.75 + 1.5 * frac);
+    return g + `<path d="M${cx} ${cy} L${f(cx + Math.cos(a) * r * 0.8)} ${f(cy + Math.sin(a) * r * 0.8)}" stroke="#f97316" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="6" fill="#94a3b8"/>`;
+  }
+  function dash(o) {
+    let g = `<rect width="400" height="300" fill="#1f2937"/><rect x="14" y="30" width="372" height="210" rx="40" fill="#111827" stroke="#374151" stroke-width="3"/>`;
+    g += gauge(110, 128, 74, o.speed ?? 0.35, 12) + gauge(290, 128, 74, o.revs === 'high' ? 0.82 : o.revs === 'low' ? 0.18 : 0.3, 8);
+    // temperature bar
+    const t = o.temp === 'hot' ? 0.95 : 0.5;
+    g += `<g transform="translate(200 70)">${LAMP.temp('#94a3b8').replace(/<path d="M-14 12[^>]*>/, '')}</g><rect x="186" y="92" width="28" height="90" rx="6" fill="#0b1220" stroke="#334155" stroke-width="2"/><rect x="192" y="${f(178 - 82 * t)}" width="16" height="${f(82 * t)}" rx="3" fill="${o.temp === 'hot' ? '#ef4444' : '#38bdf8'}"/><path d="M186 104 h28" stroke="#ef4444" stroke-width="2"/>`;
+    const lamps = o.lamps || [];
+    lamps.forEach((k, i) => { const x = 200 + (i - (lamps.length - 1) / 2) * 56; g += `<g transform="translate(${x} 214)">${LAMP[k](LAMP_COLOR[k])}</g>`; });
+    if (o.button) g += `<rect x="160" y="250" width="80" height="40" rx="10" fill="#374151" stroke="#4b5563" stroke-width="2"/><g transform="translate(200 271) scale(.8)">${LAMP.hazard('#ef4444')}</g>`;
+    return wrap(400, 300, g);
+  }
+
+  // ------------------------------------------------------------------------ tyres
+  function tyre(o) {
+    let g = `<rect width="400" height="300" fill="${o.studs || o.winter ? '#e8eef3' : '#e5e7eb'}"/>`;
+    if (o.flat) {
+      g += `<rect y="236" width="400" height="64" fill="#9ca3af"/><path d="M200 50 A92 92 0 0 1 286 200 Q300 236 250 238 L150 238 Q100 236 114 200 A92 92 0 0 1 200 50 Z" fill="#111"/><circle cx="200" cy="146" r="52" fill="#9ca3af"/><circle cx="200" cy="146" r="16" fill="#6b7280"/>${[0, 72, 144, 216, 288].map((a) => `<circle cx="${f(200 + Math.cos(a * Math.PI / 180) * 32)}" cy="${f(146 + Math.sin(a * Math.PI / 180) * 32)}" r="5" fill="#4b5563"/>`).join('')}`;
+      return wrap(400, 300, g);
+    }
+    const worn = o.tread === 'worn';
+    g += `<rect x="70" y="20" width="260" height="260" rx="30" fill="#1f2937"/>`;
+    const depth = worn ? 4 : 14;
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 4; c++) {
+      const x = 86 + c * 62 + (r % 2 ? 14 : 0), y = 34 + r * 42;
+      g += `<rect x="${x}" y="${y}" width="44" height="30" rx="5" fill="#374151" stroke="#111" stroke-width="${depth / 2}"/>`;
+      if (o.studs) g += `<circle cx="${x + 22}" cy="${y + 15}" r="4" fill="#cbd5e1" stroke="#64748b"/>`;
+      if (o.winter && !worn) g += `<path d="M${x + 6} ${y + 10} h32 M${x + 6} ${y + 20} h32" stroke="#111" stroke-width="2"/>`;
+    }
+    if (o.gauge) g += `<rect x="190" y="60" width="20" height="200" rx="3" fill="#facc15" stroke="#a16207" stroke-width="2"/>${Array.from({ length: 9 }, (_, i) => `<path d="M190 ${80 + i * 20} h${i % 2 ? 8 : 14}" stroke="#713f12" stroke-width="2"/>`).join('')}`;
+    return wrap(400, 300, g);
+  }
+
+  // -------------------------------------------------------------------- first aid
+  const skin = '#f1c27d';
+  function lying(x, y, back) { // person lying, head to the left
+    return back ? `<circle cx="${x}" cy="${y - 14}" r="14" fill="${skin}"/><rect x="${x + 14}" y="${y - 30}" width="80" height="30" rx="12" fill="#2563eb"/><rect x="${x + 92}" y="${y - 26}" width="90" height="22" rx="10" fill="#1e3a8a"/>`
+      : `<circle cx="${x}" cy="${y - 16}" r="14" fill="${skin}"/><rect x="${x + 14}" y="${y - 34}" width="76" height="30" rx="12" fill="#2563eb"/><path d="M${x + 86} ${y - 30} L${x + 150} ${y - 26} L${x + 150} ${y - 12} L${x + 88} ${y - 8} Z" fill="#1e3a8a"/><path d="M${x + 96} ${y - 20} L${x + 126} ${y - 4} L${x + 160} ${y - 4}" stroke="#1e3a8a" stroke-width="16" stroke-linecap="round" fill="none"/><path d="M${x + 30} ${y - 10} L${x - 4} ${y - 2}" stroke="#2563eb" stroke-width="12" stroke-linecap="round"/>`;
+  }
+  function kneeling(x, y, c = '#16a34a') {
+    return `<circle cx="${x}" cy="${y - 112}" r="13" fill="#c68642"/><rect x="${x - 14}" y="${y - 98}" width="28" height="50" rx="10" fill="${c}"/><path d="M${x - 6} ${y - 50} L${x + 26} ${y - 30} L${x + 26} ${y}" stroke="#374151" stroke-width="14" stroke-linecap="round" fill="none"/>`;
+  }
+  function aid(o) {
+    let g = `<rect width="400" height="300" fill="#dbeafe"/><rect y="220" width="400" height="80" fill="#9ca3af"/>`;
+    const y = 232;
+    switch (o.pose) {
+      case 'recovery': g += lying(110, y, false); break;
+      case 'cpr': g += lying(70, y, true) + `<g transform="translate(-6 0)">${kneeling(150, y)}</g><path d="M146 ${y - 92} L134 ${y - 34} M152 ${y - 92} L140 ${y - 34}" stroke="#16a34a" stroke-width="10" stroke-linecap="round"/>`; break;
+      case 'aed': g += lying(70, y, true) + `<rect x="250" y="${y - 50}" width="60" height="46" rx="8" fill="#16a34a"/><path d="M280 ${y - 40} q-12 -8 -12 4 q0 8 12 16 q12 -8 12 -16 q0 -12 -12 -4 Z" fill="#fff"/><path d="M282 ${y - 34} l-6 10 h6 l-4 8" stroke="#16a34a" stroke-width="2" fill="none"/><path d="M250 ${y - 20} Q200 ${y - 60} 120 ${y - 24} M250 ${y - 14} Q200 ${y - 50} 150 ${y - 26}" stroke="#111" stroke-width="3" fill="none"/><rect x="112" y="${y - 32}" width="14" height="10" fill="#fff" stroke="#111"/><rect x="144" y="${y - 32}" width="14" height="10" fill="#fff" stroke="#111"/>`; break;
+      case 'shock': g += lying(90, y, true) + `<rect x="96" y="${y - 38}" width="190" height="34" rx="10" fill="#dc2626" opacity=".9"/><path d="M266 ${y - 30} L300 ${y - 70}" stroke="#1e3a8a" stroke-width="18" stroke-linecap="round"/>`; break;
+      case 'bleeding': g += `<circle cx="170" cy="${y - 128}" r="14" fill="${skin}"/><rect x="154" y="${y - 112}" width="32" height="56" rx="12" fill="#2563eb"/><path d="M162 ${y - 58} L150 ${y}" stroke="#1e3a8a" stroke-width="14" stroke-linecap="round"/><path d="M178 ${y - 58} L190 ${y}" stroke="#1e3a8a" stroke-width="14" stroke-linecap="round"/><path d="M182 ${y - 104} L214 ${y - 150}" stroke="${skin}" stroke-width="12" stroke-linecap="round"/><rect x="194" y="${y - 140}" width="18" height="18" rx="3" fill="#fff" transform="rotate(-34 203 ${y - 131})"/><circle cx="210" cy="${y - 126}" r="5" fill="#dc2626"/>` + kneeling(270, y).replace(/translate/, 'translate') + `<path d="M260 ${y - 92} L214 ${y - 134}" stroke="#16a34a" stroke-width="10" stroke-linecap="round"/>`; break;
+      case 'seated': g = sky() + `<rect y="190" width="400" height="110" fill="#7fae6a"/><rect y="226" width="400" height="44" fill="#646a70"/>` + car(70, 250, { color: '#dc2626', people: 1 }) + `<g transform="translate(300 0)">${kneeling(0, 250, '#f97316')}</g>`; break;
+      case 'down': g += lying(110, y, true); break;
+      case 'hurt': case 'sitting': g += `<circle cx="170" cy="${y - 96}" r="14" fill="${o.pose === 'sitting' ? '#e7e5e4' : skin}"/><rect x="154" y="${y - 80}" width="32" height="56" rx="12" fill="#2563eb"/><path d="M164 ${y - 26} L230 ${y - 22} L236 ${y}" stroke="#1e3a8a" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M180 ${y - 70} L214 ${y - 44}" stroke="#2563eb" stroke-width="12" stroke-linecap="round"/>` +
+        (o.pose === 'hurt' ? `<path d="M196 ${y - 60} q8 4 12 10 q-6 10 -16 2 Z" fill="#dc2626"/><path d="M204 ${y - 46} q2 10 -2 16 M212 ${y - 48} q3 8 0 14" stroke="#dc2626" stroke-width="3" fill="none"/>` : `<path d="M186 ${y - 104} q3 6 0 8 M192 ${y - 98} q3 6 0 8" stroke="#38bdf8" stroke-width="2.5" fill="none"/>`); break;
+    }
+    return wrap(400, 300, g);
+  }
+
+  // ---------------------------------------------------------------------- things
+  function phone() {
+    return wrap(400, 300, `<rect width="400" height="300" fill="#e0f2fe"/><rect x="140" y="20" width="120" height="260" rx="18" fill="#111827"/><rect x="150" y="44" width="100" height="196" rx="6" fill="#f8fafc"/>` +
+      `<text x="200" y="104" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="36" fill="#111">112</text>` +
+      `<circle cx="200" cy="196" r="22" fill="#16a34a"/><path d="M190 188 q4 -6 8 0 l-3 4 q3 6 8 9 l4 -3 q6 4 0 8 q-12 4 -20 -12 Z" fill="#fff"/>`);
+  }
+  const ITEM = {
+    beer: `<path d="M-22 -60 L22 -60 L18 30 L-18 30 Z" fill="#fbbf24" stroke="#92400e" stroke-width="2"/><path d="M-24 -72 Q-14 -84 0 -74 Q14 -84 24 -72 L22 -58 L-22 -58 Z" fill="#fff"/><path d="M22 -40 Q42 -40 40 -10 Q38 10 20 8" stroke="#92400e" stroke-width="5" fill="none"/>`,
+    wine: `<path d="M-24 -70 L24 -70 Q26 -24 0 -16 Q-26 -24 -24 -70 Z" fill="#fff" stroke="#64748b" stroke-width="2"/><path d="M-22 -50 L22 -50 Q20 -22 0 -18 Q-20 -22 -22 -50 Z" fill="#9f1239"/><path d="M0 -16 L0 24 M-18 28 L18 28" stroke="#64748b" stroke-width="4"/>`,
+    key: `<circle cx="-20" cy="-10" r="20" fill="#374151"/><circle cx="-20" cy="-10" r="7" fill="#e5e7eb"/><rect x="-2" y="-14" width="50" height="9" fill="#9ca3af"/><rect x="34" y="-6" width="5" height="10" fill="#9ca3af"/><rect x="42" y="-6" width="5" height="8" fill="#9ca3af"/>`,
+    breath: `<rect x="-24" y="-70" width="48" height="100" rx="12" fill="#facc15" stroke="#a16207" stroke-width="2"/><rect x="-16" y="-58" width="32" height="20" rx="3" fill="#1f2937"/><rect x="-5" y="-96" width="10" height="28" rx="3" fill="#e5e7eb"/><circle cx="0" cy="-10" r="7" fill="#16a34a"/>`,
+    pills: `<rect x="-30" y="-40" width="60" height="70" rx="6" fill="#fff" stroke="#64748b" stroke-width="2"/><rect x="-30" y="-56" width="60" height="18" rx="4" fill="#f97316"/><rect x="-36" y="40" width="26" height="12" rx="6" fill="#ef4444"/><rect x="-23" y="40" width="13" height="12" rx="6" fill="#fff"/><circle cx="16" cy="46" r="7" fill="#e5e7eb" stroke="#94a3b8"/>`,
+    medicine: `<rect x="-60" y="-50" width="120" height="80" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><rect x="-60" y="-50" width="120" height="16" fill="#0ea5e9"/><path d="M28 -22 L48 12 L8 12 Z" fill="#fff" stroke="#dc2626" stroke-width="5" stroke-linejoin="round"/><path d="M-48 -18 h56 M-48 -6 h44 M-48 6 h50" stroke="#94a3b8" stroke-width="4"/>`,
+    licence: `<rect x="-80" y="-50" width="160" height="100" rx="10" fill="#fbcfe8" stroke="#be185d" stroke-width="2"/><rect x="-68" y="-32" width="44" height="56" rx="4" fill="#e5e7eb"/><circle cx="-46" cy="-14" r="11" fill="#9ca3af"/><path d="M-62 22 Q-46 0 -30 22 Z" fill="#9ca3af"/><path d="M-10 -26 h70 M-10 -12 h56 M-10 2 h64 M-10 16 h40" stroke="#be185d" stroke-width="4" opacity=".6"/><text x="56" y="38" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="20" fill="#be185d">B</text>`,
+    papers: `<rect x="-52" y="-66" width="104" height="132" rx="4" fill="#fff" stroke="#64748b" stroke-width="2"/><path d="M-38 -44 h76 M-38 -28 h60 M-38 -12 h70 M-38 4 h50 M-38 20 h66" stroke="#94a3b8" stroke-width="4"/><circle cx="26" cy="44" r="12" fill="none" stroke="#2563eb" stroke-width="3"/>`,
+    clock: `<circle r="46" fill="#fff" stroke="#374151" stroke-width="5"/><path d="M0 0 L0 -30 M0 0 L22 10" stroke="#111" stroke-width="5" stroke-linecap="round"/>`,
+  };
+  function items(o) {
+    const list = o.items || [];
+    let g = `<rect width="400" height="300" fill="${o.night ? '#1e293b' : '#f1f5f9'}"/><rect y="230" width="400" height="70" fill="${o.night ? '#334155' : '#d6d3d1'}"/>`;
+    list.forEach((k, i) => { const x = 200 + (i - (list.length - 1) / 2) * (list.length > 2 ? 120 : 150); g += `<g transform="translate(${x} 170)">${ITEM[k]}</g>`; });
+    return wrap(400, 300, g);
+  }
+
+  // ----------------------------------------------------------------- child seats
+  function seat(o) {
+    let g = `<rect width="400" height="300" fill="#e5e7eb"/><path d="M20 260 L20 60 Q20 30 60 30 L340 30 Q380 30 380 60 L380 260 Z" fill="#cbd5e1"/>`;
+    g += `<path d="M300 250 L300 120 Q300 100 320 98 L340 96 L346 250 Z" fill="#475569"/><rect x="240" y="216" width="100" height="30" rx="8" fill="#475569"/>`;
+    if (o.front) g += `<path d="M370 70 L370 250" stroke="#94a3b8" stroke-width="10"/><rect x="352" y="120" width="26" height="70" rx="6" fill="#334155"/>`;
+    if (o.airbag) g += `<circle cx="372" cy="150" r="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><path d="M360 150 h24" stroke="#dc2626" stroke-width="3"/>`;
+    if (o.seat === 'rear-facing') g += `<path d="M244 214 L250 120 Q252 104 266 108 L296 130 L290 214 Z" fill="#0ea5e9"/><circle cx="268" cy="132" r="12" fill="${skin}"/><rect x="262" y="146" width="22" height="40" rx="8" fill="#fde047"/>`;
+    else if (o.seat === 'booster') g += `<rect x="248" y="196" width="70" height="20" rx="6" fill="#0ea5e9"/><circle cx="296" cy="120" r="13" fill="${skin}"/><rect x="282" y="134" width="26" height="62" rx="10" fill="#fde047"/><path d="M286 196 L230 200" stroke="#1e3a8a" stroke-width="12" stroke-linecap="round"/><path d="M306 138 L284 190" stroke="#111" stroke-width="5"/>`;
+    else g += `<circle cx="304" cy="104" r="14" fill="${skin}"/><rect x="290" y="120" width="28" height="92" rx="10" fill="#16a34a"/><path d="M296 214 L230 214" stroke="#1e3a8a" stroke-width="14" stroke-linecap="round"/>${o.belt === false ? '' : '<path d="M314 122 L292 200 M290 200 L320 204" stroke="#111" stroke-width="5"/>'}`;
+    return wrap(400, 300, g);
+  }
+
+  // -------------------------------------------------------------- stopping distance
+  function stopping(o) {
+    let g = sky() + `<rect y="180" width="400" height="120" fill="#7fae6a"/><rect y="200" width="400" height="50" fill="#646a70"/>`;
+    g += car(10, 236, { color: '#2563eb' }).replace('translate(10 236)', 'translate(10 236) scale(.62)');
+    g += `<path d="M118 262 L218 262" stroke="#f97316" stroke-width="8"/><path d="M218 262 L370 262" stroke="#dc2626" stroke-width="8"/><path d="M118 254 v16 M218 254 v16 M370 254 v16" stroke="#111" stroke-width="3"/>`;
+    g += tag(168, 284, 'A') + tag(294, 284, 'B');
+    g += `<circle cx="378" cy="214" r="10" fill="#ef4444" stroke="#fff" stroke-width="2"/>`;
+    return wrap(400, 300, g);
+  }
+
+  const KINDS = { dash, tyre, side, aid, phone, items, seat, stopping };
+  function illus(o) {
+    const k = KINDS[o.kind];
+    if (!k) throw new Error('Unknown illustration: ' + o.kind);
+    return k(o);
+  }
+  const base = global.Scene.render;
+  global.Scene.render = (spec) => (spec && spec.illus ? illus(spec.illus) : base(spec));
+  global.Scene.illus = illus;
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
@@ -2042,6 +2290,7 @@ QB.push(
   {
     id: 'conditions-06',
     topic: 'conditions',
+    img: {"view": {"weather": "fog", "objects": [{"kind": "car", "x": 0.5, "d": 0.3}]}},
     q: 'When may you use the rear fog light?',
     options: [
       'Whenever it is dark',
@@ -2069,6 +2318,7 @@ QB.push(
   {
     id: 'conditions-08',
     topic: 'conditions',
+    img: {"view": {"weather": "rain", "objects": [{"kind": "car", "x": 0.5, "d": 0.3}]}},
     q: 'It starts to rain after a long dry spell. Why do you need to be extra careful at first?',
     options: [
       'Dust, rubber and oil on the road mix with the water and make it very slippery',
@@ -2107,6 +2357,7 @@ QB.push(
   {
     id: 'conditions-11',
     topic: 'conditions',
+    img: {"illus": {"kind": "tyre", "tread": "deep", "winter": true}},
     q: 'When must a car have winter tyres in Sweden?',
     options: [
       '1 October to 30 April, whatever the weather',
@@ -2120,6 +2371,7 @@ QB.push(
   {
     id: 'conditions-12',
     topic: 'conditions',
+    img: {"illus": {"kind": "tyre", "tread": "deep", "winter": true, "studs": true}},
     q: 'When may you normally use studded tyres?',
     options: [
       '1 October to 15 April, and outside that period if there are winter road conditions',
@@ -2133,6 +2385,7 @@ QB.push(
   {
     id: 'conditions-13',
     topic: 'conditions',
+    img: {"illus": {"kind": "tyre", "tread": "deep", "winter": true, "gauge": true}},
     q: 'What is the minimum tread depth for winter tyres during the winter tyre period?',
     options: ['1.6 mm', '2 mm', '3 mm', '5 mm'],
     answer: 2,
@@ -2141,6 +2394,7 @@ QB.push(
   {
     id: 'conditions-14',
     topic: 'conditions',
+    img: {"illus": {"kind": "tyre", "tread": "worn", "gauge": true}},
     q: 'What is the legal minimum tread depth for summer tyres?',
     options: ['1.6 mm', '3 mm', '1 mm', '4 mm'],
     answer: 0,
@@ -2149,6 +2403,7 @@ QB.push(
   {
     id: 'conditions-15',
     topic: 'conditions',
+    img: {"illus": {"kind": "side", "snowy": true, "bg": "snow"}},
     q: 'Your car is covered in snow after a night outdoors. What must you do before driving?',
     options: [
       'Scrape a small hole in the windscreen to look through',
@@ -2203,6 +2458,7 @@ QB.push(
   {
     id: 'conditions-19',
     topic: 'conditions',
+    img: {"view": {"time": "dusk", "objects": [{"kind": "deer", "x": 1.25, "d": 0.3}], "signs": [{"name": "w-deer", "side": "right", "d": 0.12}]}},
     q: 'You hit a roe deer. It runs off into the forest. What must you do?',
     options: [
       'Nothing, since the animal was able to run away',
@@ -2216,6 +2472,7 @@ QB.push(
   {
     id: 'conditions-20',
     topic: 'conditions',
+    img: {"view": {"time": "dusk", "curve": 0.5, "signs": [{"name": "w-moose", "side": "right", "d": 0.2}]}},
     q: 'After a collision with which of these animals must you report to the police?',
     options: ['A hare', 'A fox', 'A wild boar', 'A badger'],
     answer: 2,
@@ -2273,6 +2530,7 @@ QB.push(
   {
     id: "conditions-25",
     topic: "conditions",
+    img: {"view": {"time": "night", "objects": [{"kind": "car", "x": -0.5, "d": 0.35, "facing": "toward", "color": "grey"}]}},
     q: "You dipped your headlights to meet a car in the dark. When should you switch back to full beam?",
     options: [
       "As you pass the oncoming car",
@@ -2346,6 +2604,7 @@ QB.push(
   {
     id: 'emergency-07',
     topic: 'emergency',
+    img: {"illus": {"kind": "phone"}},
     q: 'You call 112 after a road accident. What is most important to tell the operator?',
     options: ['Your own name and personal number first of all', 'Where the accident is, what has happened and how many are injured', 'Which insurance company the drivers have', 'The registration numbers of all cars'],
     answer: 1,
@@ -2354,6 +2613,7 @@ QB.push(
   {
     id: 'emergency-08',
     topic: 'emergency',
+    img: {"illus": {"kind": "aid", "pose": "down"}},
     q: 'In the first-aid rule L-ABC, what does "L" mean?',
     options: ['Look for injuries', 'Life-threatening location: move the injured out of danger if they are where they risk further injury', 'Lift the legs', 'Lie the person on their back'],
     answer: 1,
@@ -2362,6 +2622,7 @@ QB.push(
   {
     id: 'emergency-09',
     topic: 'emergency',
+    img: {"illus": {"kind": "aid", "pose": "hurt"}},
     q: 'In the Swedish first-aid rule L-ABC, what does "B" stand for?',
     options: ['Breathing', 'Blood pressure', 'Bleeding: stop heavy bleeding', 'Bandaging all wounds'],
     answer: 2,
@@ -2370,6 +2631,7 @@ QB.push(
   {
     id: 'emergency-10',
     topic: 'emergency',
+    img: {"illus": {"kind": "aid", "pose": "down"}},
     q: 'An injured person is unconscious but breathing normally. What do you do?',
     options: ['Sit the person up', 'Put the person in the recovery position, check breathing and keep them warm', 'Start chest compressions at once', 'Give the person water'],
     answer: 1,
@@ -2378,6 +2640,7 @@ QB.push(
   {
     id: 'emergency-11',
     topic: 'emergency',
+    img: {"illus": {"kind": "aid", "pose": "down"}},
     q: 'A person is unconscious and not breathing normally. 112 has been called. What do you do?',
     options: ['Start CPR: 30 chest compressions followed by 2 rescue breaths, and keep going', 'Put the person in the recovery position and wait', 'Give 2 chest compressions followed by 30 breaths', 'Shake the person and wait for the ambulance'],
     answer: 0,
@@ -2386,6 +2649,7 @@ QB.push(
   {
     id: 'emergency-12',
     topic: 'emergency',
+    img: {"illus": {"kind": "aid", "pose": "hurt"}},
     q: 'An injured person is bleeding heavily from an arm. What do you do?',
     options: ['Wash the wound with water first', 'Let it bleed to clean the wound', 'Give the person something to drink', 'Press hard directly on the wound, raise the arm if possible, and apply a pressure bandage'],
     answer: 3,
@@ -2394,6 +2658,7 @@ QB.push(
   {
     id: 'emergency-13',
     topic: 'emergency',
+    img: {"illus": {"kind": "aid", "pose": "sitting"}},
     q: 'An injured person is pale, cold, sweaty, anxious and has a fast, weak pulse. This may be shock. What do you do?',
     options: ['Let the person lie down, keep them warm and calm, and give nothing to eat or drink', 'Give the person coffee to raise their blood pressure', 'Get the person to walk around', 'Leave them alone, shock passes by itself'],
     answer: 0,
@@ -2411,6 +2676,7 @@ QB.push(
   {
     id: 'emergency-15',
     topic: 'emergency',
+    img: {"illus": {"kind": "aid", "pose": "seated"}},
     q: 'An injured driver is sitting in a crashed car. There is no fire and no risk of being hit by traffic. Should you move the driver out of the car?',
     options: ['Yes, always get injured people out of the car', 'No, not unless the person is in danger or you must move them to give life-saving first aid', 'Yes, but only if they ask you to', 'Yes, lay them on the road so they can rest'],
     answer: 1,
@@ -2419,6 +2685,7 @@ QB.push(
   {
     id: 'emergency-16',
     topic: 'emergency',
+    img: {"road": {"lanes": 2, "you": {"lane": "right", "y": 250}, "objects": [{"kind": "car", "lane": "right", "y": 178, "color": "red", "label": "B"}]}},
     q: 'You are involved in a minor collision. Nobody is hurt. What must you do?',
     options: ['Drive on if the damage is small', 'Stop, and give your name and address to the others involved', 'Only stop if the other driver signals to you', 'Exchange details only if the police come'],
     answer: 1,
@@ -2427,6 +2694,7 @@ QB.push(
   {
     id: 'emergency-17',
     topic: 'emergency',
+    img: {"road": {"lanes": 2, "you": {"lane": "right", "y": 220}, "objects": [{"kind": "car", "lane": "shoulder", "y": 300, "color": "grey"}, {"kind": "car", "lane": "shoulder", "y": 140, "color": "green"}]}},
     q: 'When you reverse out of a parking space, you damage a parked car. The owner is nowhere to be seen. What do you do?',
     options: ['Leave, since nobody saw it happen', 'Wait ten minutes and then leave', 'Leave your name and contact details for the owner and report it to the police', 'Only report it to your own insurance company'],
     answer: 2,
@@ -2435,6 +2703,7 @@ QB.push(
   {
     id: 'emergency-18',
     topic: 'emergency',
+    img: {"illus": {"kind": "side", "smoke": true, "people": 2}},
     q: 'Smoke comes from under the bonnet while you are driving. What do you do?',
     options: ['Stop, switch off the engine, get everyone out of the car and call 112 if it is burning', 'Open the bonnet wide at once to see what is wrong', 'Drive fast to the nearest garage', 'Keep the engine running so the fan cools it'],
     answer: 0,
@@ -2443,6 +2712,7 @@ QB.push(
   {
     id: 'emergency-19',
     topic: 'emergency',
+    img: {"illus": {"kind": "side", "bg": "water"}},
     q: 'Your car goes off the road into deep water. What is the best thing to do?',
     options: ['Wait until the car is full of water so the doors open easily', 'Stay calm in the car and wait for rescue', 'Undo your seat belt, open or break a side window at once and get out', 'Try to drive the car back up onto the road'],
     answer: 2,
@@ -2451,6 +2721,7 @@ QB.push(
   {
     id: 'emergency-20',
     topic: 'emergency',
+    img: {"view": {"tunnel": true, "smoke": true, "objects": [{"kind": "car", "x": 0.5, "d": 0.3, "braking": true}, {"kind": "car", "x": 0.5, "d": 0.55, "braking": true, "color": "grey"}]}},
     q: 'There is a fire in a tunnel and the traffic ahead has stopped. You cannot drive out. What do you do?',
     options: ['Turn around and drive back the way you came', 'Stay in the car with the windows closed until the smoke clears', 'Stop, switch on the hazard lights, switch off the engine and leave the key, then walk to the nearest emergency exit', 'Reverse out of the tunnel'],
     answer: 2,
@@ -2468,6 +2739,7 @@ QB.push(
   {
     id: 'emergency-22',
     topic: 'emergency',
+    img: {"illus": {"kind": "aid", "pose": "aed"}},
     q: 'You are giving CPR and someone arrives with a public defibrillator (AED). What do you do?',
     options: ['Stop CPR and wait for the ambulance instead', 'Do not use it, only trained staff may use a defibrillator', 'Use it only if the person is breathing', 'Switch it on and follow its spoken instructions, continuing CPR when it tells you to'],
     answer: 3,
@@ -2476,6 +2748,7 @@ QB.push(
   {
     id: "emergency-23",
     topic: "emergency",
+    img: {"road": {"lanes": 4, "you": {"lane": "shoulder", "y": 220, "path": "stop"}, "objects": [{"kind": "car", "lane": "right", "y": 80, "color": "grey"}, {"kind": "truck", "lane": "left", "y": 330}]}},
     q: "Your car breaks down on a motorway and you manage to stop on the hard shoulder. In which order should you act?\n1) Call for help 2) Get everyone out and behind the crash barrier 3) Switch on the hazard warning lights 4) Put on a high-visibility vest",
     options: [
       "3, 4, 2 and 1",
@@ -2497,6 +2770,7 @@ QB.push(
   {
     id: 'environment-01',
     topic: 'environment',
+    img: {"illus": {"kind": "dash"}},
     q: 'Which way of using the gears saves the most fuel?',
     options: ['Let the engine rev high in every gear before shifting up', 'Stay in a low gear so the car responds quickly', 'Shift up early and drive in the highest gear that suits the speed', 'Use the same gear all the time in town'],
     answer: 2,
@@ -2559,6 +2833,7 @@ QB.push(
   {
     id: 'environment-08',
     topic: 'environment',
+    img: {"illus": {"kind": "side", "bg": "snow", "heater": true}},
     q: 'Why does an engine block heater (motorvärmare) help the environment?',
     options: ['It makes the engine more powerful', 'It reduces fuel consumption, harmful emissions and engine wear when you start in the cold', 'It makes the catalytic converter unnecessary', 'It removes carbon dioxide from the exhaust'],
     answer: 1,
@@ -2567,6 +2842,7 @@ QB.push(
   {
     id: 'environment-09',
     topic: 'environment',
+    img: {"illus": {"kind": "side", "bg": "snow", "exhaust": true}},
     q: 'Why are short trips with a cold engine especially bad for the environment?',
     options: ['The catalytic converter only cleans the exhaust well once it is warm', 'The tyres wear more when they are cold', 'The car uses less fuel but more oil', 'Cold engines give off more carbon dioxide per litre of fuel'],
     answer: 0,
@@ -2575,6 +2851,7 @@ QB.push(
   {
     id: 'environment-10',
     topic: 'environment',
+    img: {"illus": {"kind": "side", "exhaust": true, "color": "#dc2626"}},
     q: 'Which emission does a catalytic converter NOT reduce?',
     options: ['Carbon monoxide', 'Nitrogen oxides', 'Unburnt hydrocarbons', 'Carbon dioxide'],
     answer: 3,
@@ -2583,6 +2860,7 @@ QB.push(
   {
     id: 'environment-11',
     topic: 'environment',
+    img: {"illus": {"kind": "side", "exhaust": true, "bg": "motorway", "color": "#6b7280"}},
     q: 'Carbon dioxide (CO2) from cars running on petrol or diesel mainly contributes to which problem?',
     options: ['Climate change (the greenhouse effect)', 'Holes in the road surface', 'Acid rain only', 'Noise'],
     answer: 0,
@@ -2600,6 +2878,7 @@ QB.push(
   {
     id: 'environment-13',
     topic: 'environment',
+    img: {"illus": {"kind": "tyre", "flat": true}},
     q: 'What happens if your tyre pressure is too low?',
     options: ['The car uses less fuel because the tyre grips better', 'Nothing important, as long as the tyres are new', 'Rolling resistance and fuel consumption increase, the tyres wear faster and handling gets worse', 'Only the comfort gets worse'],
     answer: 2,
@@ -2608,6 +2887,7 @@ QB.push(
   {
     id: 'environment-14',
     topic: 'environment',
+    img: {"illus": {"kind": "side", "roofbox": true, "bg": "motorway"}},
     q: 'You have an empty roof box on the car that you will not need for several weeks. What should you do?',
     options: ['Take it off, because it increases air resistance and fuel use', 'Leave it on, an empty box weighs very little', 'Leave it on but drive in a lower gear', 'Open it while driving to reduce drag'],
     answer: 0,
@@ -2616,6 +2896,7 @@ QB.push(
   {
     id: 'environment-15',
     topic: 'environment',
+    img: {"illus": {"kind": "side", "heavy": true}},
     q: 'You keep heavy things you rarely use in the boot. How does that affect your fuel consumption?',
     options: ['It increases it, especially in town traffic where you often accelerate', 'It reduces it, because the car holds the road better', 'It makes no difference', 'It only matters on motorways'],
     answer: 0,
@@ -2624,6 +2905,7 @@ QB.push(
   {
     id: 'environment-16',
     topic: 'environment',
+    img: {"illus": {"kind": "dash", "lamps": ["ac"]}},
     q: 'How does using the air conditioning affect fuel consumption?',
     options: ['It has no effect', 'It increases fuel consumption', 'It reduces fuel consumption by cooling the engine', 'It only affects electric cars'],
     answer: 1,
@@ -2632,6 +2914,7 @@ QB.push(
   {
     id: 'environment-17',
     topic: 'environment',
+    img: {"view": {"signs": [{"name": "w-queue", "side": "right", "d": 0.12}], "objects": [{"kind": "car", "x": 0.5, "d": 0.3, "braking": true}, {"kind": "car", "x": 0.5, "d": 0.5, "braking": true, "color": "grey"}, {"kind": "truck", "x": 0.5, "d": 0.7}]}},
     q: 'Which of these is good route and trip planning from an environmental point of view?',
     options: ['Making several short trips with a cold engine during the day', 'Choosing the route with the most traffic lights because it is shorter', 'Combining several errands into one trip and avoiding queues where possible', 'Always taking the car, even for a few hundred metres'],
     answer: 2,
@@ -2640,6 +2923,7 @@ QB.push(
   {
     id: 'environment-18',
     topic: 'environment',
+    img: {"illus": {"kind": "side", "plug": true, "color": "#16a34a"}},
     q: 'What is true about an electric car\'s effect on the environment?',
     options: ['It gives no emissions of any kind, including particles', 'It pollutes more than a petrol car while driving', 'It is not affected by how you drive', 'It has no exhaust emissions while driving, but tyres, brakes and road wear still create particles'],
     answer: 3,
@@ -2648,6 +2932,7 @@ QB.push(
   {
     id: 'environment-19',
     topic: 'environment',
+    img: {"signs": ["h3", "h4", "h27"]},
     q: 'Why are renewable fuels such as biogas, ethanol and HVO better for the climate than petrol and diesel?',
     options: ['They give off no exhaust at all', 'They make the engine more powerful', 'The carbon in them comes from plants and waste, not from fossil sources, so they add less new carbon dioxide to the atmosphere', 'They do not burn, so no CO2 is formed'],
     answer: 2,
@@ -2656,6 +2941,7 @@ QB.push(
   {
     id: 'environment-20',
     topic: 'environment',
+    img: {"view": {"signs": [{"name": "speed-50", "side": "right", "d": 0.15}], "objects": [{"kind": "car", "x": 0.5, "d": 0.25, "braking": true}]}},
     q: 'How do hybrid and electric cars save energy when you slow down?',
     options: ['The electric motor works as a generator and charges the battery (regenerative braking)', 'They switch off the headlights', 'They use less brake fluid', 'They do not save any energy when slowing down'],
     answer: 0,
@@ -2664,6 +2950,7 @@ QB.push(
   {
     id: 'environment-21',
     topic: 'environment',
+    img: {"view": {"lanes": "motorway", "objects": [{"kind": "truck", "x": 0.5, "d": 0.35}, {"kind": "car", "x": -0.3, "d": 0.5, "color": "grey"}]}},
     q: 'Which of these increases the noise from your car the most?',
     options: ['Driving at a steady speed in a high gear', 'Using dipped headlights', 'Driving with the air conditioning off', 'Hard acceleration at high engine revs'],
     answer: 3,
@@ -2687,6 +2974,7 @@ QB.push(
   {
     id: 'parking-01',
     topic: 'parking',
+    img: {"road": {"lanes": 2, "you": {"lane": "right", "y": 300, "path": "pull-in"}, "objects": [{"kind": "ped", "lane": "verge", "y": 150}]}},
     q: 'You pull in at the side of the street so that your friend can get out of the car, then you drive on. In traffic law, what have you done?',
     options: [
       'Parked',
@@ -2700,6 +2988,7 @@ QB.push(
   {
     id: 'parking-02',
     topic: 'parking',
+    img: {"illus": {"kind": "side", "bg": "parking", "people": 1, "exhaust": true}},
     q: 'You stay in the car with the engine running while you wait ten minutes for a friend who is shopping. Is that parking?',
     options: [
       'No, because you are sitting in the car',
@@ -2782,6 +3071,7 @@ QB.push(
   {
     id: 'parking-09',
     topic: 'parking',
+    img: {"road": {"lanes": 2, "you": {"lane": "right", "y": 320}, "objects": [{"kind": "car", "lane": "shoulder", "y": 130, "color": "grey"}]}},
     q: 'Where is it forbidden even to stop your car (unless traffic forces you to)?',
     options: [
       'On a level crossing',
@@ -2795,6 +3085,7 @@ QB.push(
   {
     id: 'parking-10',
     topic: 'parking',
+    img: {"view": {"tunnel": true, "objects": [{"kind": "car", "x": 0.5, "d": 0.45, "color": "grey"}]}},
     q: 'Traffic is moving normally and you want to stop for a moment inside a road tunnel to check your route. Is this allowed?',
     options: [
       'Yes, if you put the hazard lights on',
@@ -2864,6 +3155,7 @@ QB.push(
   {
     id: 'parking-15',
     topic: 'parking',
+    img: {"illus": {"kind": "side", "bg": "parking", "color": "#16a34a"}},
     q: 'You want to park for a few minutes on the street right in front of the entrance to someone else\'s driveway. Is that allowed?',
     options: [
       'Yes, if you are back within five minutes',
@@ -2877,6 +3169,7 @@ QB.push(
   {
     id: 'parking-16',
     topic: 'parking',
+    img: {"view": {"objects": [{"kind": "bike", "x": 1.0, "d": 0.25}]}},
     q: 'May you stop in a cycle lane to let a passenger get out?',
     options: [
       'Yes, it only takes a moment',
@@ -2890,6 +3183,7 @@ QB.push(
   {
     id: 'parking-17',
     topic: 'parking',
+    img: {"illus": {"kind": "side", "bg": "hill"}},
     q: 'You park facing downhill next to a kerb. Which way should you turn the front wheels?',
     options: [
       'Towards the kerb',
@@ -2903,6 +3197,7 @@ QB.push(
   {
     id: 'parking-18',
     topic: 'parking',
+    img: {"illus": {"kind": "items", "items": ["key"]}},
     q: 'You are going to leave your parked car for a short while. What should you do?',
     options: [
       'Leave the engine running so the car stays warm',
@@ -3064,6 +3359,7 @@ QB.push(
   {
     id: "parking-29",
     topic: "parking",
+    img: {"view": {"yellowEdge": "solid", "objects": [{"kind": "car", "x": -0.5, "d": 0.5, "facing": "toward", "color": "grey"}]}},
     q: "There is a continuous yellow line along the edge of the road. What does it mean?",
     options: [
       "You may not stop or park along it",
@@ -3077,6 +3373,7 @@ QB.push(
   {
     id: "parking-30",
     topic: "parking",
+    img: {"view": {"yellowEdge": "dashed", "objects": [{"kind": "ped", "x": 1.3, "d": 0.3}]}},
     q: "There is a dashed yellow line along the kerb. May you stop here for a moment to let a passenger out?",
     options: [
       "Yes, a dashed yellow line only bans parking",
@@ -3088,6 +3385,7 @@ QB.push(
   {
     id: "parking-31",
     topic: "parking",
+    img: {"view": {"crossing": 0.3, "objects": [{"kind": "ped", "x": 1.3, "d": 0.28}]}},
     q: "Where are you NOT allowed to stop, even for a moment?\n1) On a pedestrian crossing 2) Less than 10 m before a pedestrian crossing 3) In a road tunnel 4) On a level crossing 5) Along a dashed yellow line",
     options: ["1, 2, 3 and 4", "1 and 4", "All five", "1, 3 and 5", "2, 3 and 4"],
     answer: 0,
@@ -3103,6 +3401,7 @@ QB.push(
   {
     id: 'people-01',
     topic: 'people',
+    img: {"illus": {"kind": "items", "items": ["beer", "wine", "key"]}},
     q: 'What is the legal blood alcohol limit for driving a car in Sweden?',
     options: ['0.5 per mille', '0.2 per mille', '0.0 per mille', '0.8 per mille'],
     answer: 1,
@@ -3111,6 +3410,7 @@ QB.push(
   {
     id: 'people-02',
     topic: 'people',
+    img: {"illus": {"kind": "items", "items": ["breath"]}},
     q: 'The police use a breath test. Which breath alcohol level corresponds to the drink-driving limit?',
     options: ['0.10 mg per litre of exhaled air', '0.20 mg per litre of exhaled air', '0.50 mg per litre of exhaled air'],
     answer: 0,
@@ -3119,6 +3419,7 @@ QB.push(
   {
     id: 'people-03',
     topic: 'people',
+    img: {"illus": {"kind": "items", "items": ["beer", "wine"]}},
     q: 'From what blood alcohol level is it always counted as gross drink driving (grov rattfylleri)?',
     options: ['0.5 per mille', '0.8 per mille', '1.0 per mille', '1.5 per mille'],
     answer: 2,
@@ -3127,6 +3428,7 @@ QB.push(
   {
     id: 'people-04',
     topic: 'people',
+    img: {"illus": {"kind": "items", "items": ["beer", "clock"]}},
     q: 'How can you get rid of alcohol in your body faster?',
     options: [
       'Drink strong coffee',
@@ -3153,6 +3455,7 @@ QB.push(
   {
     id: 'people-06',
     topic: 'people',
+    img: {"illus": {"kind": "items", "items": ["medicine"]}},
     q: 'Your medicine package has a red warning triangle on it. What does it mean?',
     options: [
       'The medicine can reduce your ability to drive safely',
@@ -3166,6 +3469,7 @@ QB.push(
   {
     id: 'people-07',
     topic: 'people',
+    img: {"illus": {"kind": "items", "items": ["pills", "key"]}},
     q: 'What applies to driving after using illegal drugs, such as cannabis?',
     options: [
       'It is allowed if you do not feel affected',
@@ -3248,6 +3552,7 @@ QB.push(
   {
     id: 'people-13',
     topic: 'people',
+    img: {"illus": {"kind": "seat", "seat": "booster"}},
     q: 'Who is responsible for making sure that a 12-year-old passenger uses a seat belt or child restraint?',
     options: ['The child', 'The child\'s parent, even if they are not in the car', 'The driver', 'The vehicle owner'],
     answer: 2,
@@ -3256,6 +3561,7 @@ QB.push(
   {
     id: 'people-14',
     topic: 'people',
+    img: {"illus": {"kind": "seat", "seat": "belt", "belt": false}},
     q: 'Your 17-year-old passenger does not wear a seat belt. Who is responsible?',
     options: ['You, as the driver', 'The passenger', 'Both of you equally', 'Nobody, if you drive in town'],
     answer: 1,
@@ -3264,6 +3570,7 @@ QB.push(
   {
     id: 'people-15',
     topic: 'people',
+    img: {"illus": {"kind": "seat", "seat": "belt"}},
     q: 'A child is shorter than 135 cm. How must the child travel in a car?',
     options: [
       'Using a child seat, booster seat or other child restraint suitable for their size',
@@ -3277,6 +3584,7 @@ QB.push(
   {
     id: 'people-16',
     topic: 'people',
+    img: {"illus": {"kind": "seat", "seat": "rear-facing", "front": true, "airbag": true}},
     q: 'May you place a rear-facing child seat in the front passenger seat if the passenger airbag is active?',
     options: [
       'Yes, if the seat is pushed back as far as possible',
@@ -3359,6 +3667,7 @@ QB.push(
   {
     id: 'people-22',
     topic: 'people',
+    img: {"view": {"icy": true, "signs": [{"name": "w-slippery", "side": "right", "d": 0.15}]}},
     q: 'What does the compulsory risk education (riskutbildning) for a B licence consist of?',
     options: [
       'One part on alcohol, drugs, fatigue and risky behaviour, and one part on driving in slippery conditions',
@@ -3400,6 +3709,7 @@ QB.push(
   {
     id: "people-25",
     topic: "people",
+    img: {"view": {"time": "night", "lanes": "motorway", "objects": [{"kind": "car", "x": 0.5, "d": 0.5}]}},
     q: "Which of these are signs that you are too tired to drive?\n1) You yawn again and again 2) You cannot remember the last few kilometres 3) You drift within your lane 4) Your eyelids feel heavy 5) You feel more alert with the window open",
     options: ["1, 2, 3 and 4", "1 and 4", "All five", "2 and 3", "1, 3 and 5"],
     answer: 0,
@@ -3409,6 +3719,7 @@ QB.push(
   {
     id: "people-26",
     topic: "people",
+    img: {"view": {"crossing": 0.45, "objects": [{"kind": "bike", "x": 1.15, "d": 0.22}, {"kind": "ped", "x": -1.3, "d": 0.35}, {"kind": "car", "x": -0.5, "d": 0.55, "facing": "toward", "color": "grey"}]}},
     q: "How do new drivers usually differ from experienced drivers in where they look?",
     options: [
       "They look closer in front of the car and check the sides and mirrors less",
@@ -3422,6 +3733,7 @@ QB.push(
   {
     id: "people-27",
     topic: "people",
+    img: {"view": {"curve": 0.6, "objects": [{"kind": "car", "x": -0.5, "d": 0.6, "facing": "toward", "color": "grey"}]}},
     q: "Which personal trait is linked to a higher risk of crashing?",
     options: [
       "Seeking excitement and acting on impulse",
@@ -3435,6 +3747,7 @@ QB.push(
   {
     id: "people-28",
     topic: "people",
+    img: {"illus": {"kind": "side", "people": 4, "color": "#dc2626"}},
     q: "Your friends in the car cheer you on to drive faster. What should you do?",
     options: [
       "Keep to a safe speed: you are responsible for everyone in the car",
@@ -3714,6 +4027,7 @@ QB.push(
   {
     id: 'priority-21',
     topic: 'priority',
+    img: {"junction": {"arms": ["N", "E", "S", "W"], "you": {"arm": "S", "path": "straight"}, "bikeCrossings": ["N"], "peds": [{"arm": "N", "x": 0.62, "kind": "bike", "label": "C"}]}},
     q: 'You are approaching a cycle crossing (cykelöverfart) with no traffic lights. A cyclist is about to ride out onto it. What must you do?',
     options: ['Keep your speed: cyclists must always wait for cars', 'Sound the horn to warn the cyclist', 'Give way and let the cyclist cross'],
     answer: 2,
@@ -3722,6 +4036,7 @@ QB.push(
   {
     id: 'priority-22',
     topic: 'priority',
+    img: {"junction": {"arms": ["N", "E", "S", "W"], "you": {"arm": "S", "path": "straight"}, "lights": {"S": "green"}, "signs": {"S": "yield"}, "vehicles": [{"arm": "E", "path": "straight", "kind": "police", "inside": true}]}},
     q: 'A police officer directs traffic at a junction that also has traffic lights and give-way signs. Which do you obey first?',
     options: ['The traffic lights', 'The police officer', 'The signs', 'The right-hand rule'],
     answer: 1,
@@ -3852,6 +4167,7 @@ QB.push(
   {
     id: 'roads-05',
     topic: 'roads',
+    img: {"view": {"lanes": "motorway", "signs": [{"name": "f4", "side": "right", "d": 0.25}]}},
     q: 'You have just driven past the motorway exit you wanted to take. What do you do?',
     options: [
       'Reverse carefully along the hard shoulder',
@@ -3893,6 +4209,7 @@ QB.push(
   {
     id: 'roads-08',
     topic: 'roads',
+    img: {"sign": "motorway"},
     q: 'Which vehicle is NOT allowed on a motorway?',
     options: ['A bus', 'A class II moped', 'A motorcycle', 'A car towing a trailer'],
     answer: 1,
@@ -3985,6 +4302,7 @@ QB.push(
   {
     id: 'roads-15',
     topic: 'roads',
+    img: {"view": {"rail": 0.35, "barriers": "down", "flashing": true}},
     q: 'At a level crossing, the red lights start flashing and the barriers begin to come down. You could just make it across. What do you do?',
     options: [
       'Drive across quickly before the barriers close',
@@ -3998,6 +4316,7 @@ QB.push(
   {
     id: 'roads-16',
     topic: 'roads',
+    img: {"view": {"rail": 0.3, "signs": [{"name": "a39", "side": "right", "d": 0.28}], "objects": [{"kind": "car", "x": 0.5, "d": 0.45, "braking": true}, {"kind": "car", "x": 0.5, "d": 0.62, "braking": true, "color": "grey"}]}},
     q: 'Traffic is queuing over a level crossing and the space after the tracks is full. What do you do?',
     options: [
       'Wait before the crossing until there is room for your car on the other side',
@@ -4011,6 +4330,7 @@ QB.push(
   {
     id: 'roads-17',
     topic: 'roads',
+    img: {"view": {"rail": 0.14, "signs": [{"name": "a39", "side": "right", "d": 0.16}]}},
     q: 'Your car stalls and will not start on a level crossing. What do you do first?',
     options: [
       'Keep trying to start the engine',
@@ -4024,6 +4344,7 @@ QB.push(
   {
     id: 'roads-18',
     topic: 'roads',
+    img: {"view": {"tunnel": true}},
     q: 'Which lights should you use when driving through a tunnel?',
     options: [
       'No lights, tunnels are lit',
@@ -4037,6 +4358,7 @@ QB.push(
   {
     id: 'roads-19',
     topic: 'roads',
+    img: {"view": {"tunnel": true, "smoke": true, "objects": [{"kind": "car", "x": 0.5, "d": 0.35, "braking": true}]}},
     q: 'There is a fire in a tunnel and you can no longer drive forward. What should you do?',
     options: [
       'Stay in the car with the windows closed',
@@ -4106,6 +4428,7 @@ QB.push(
   {
     id: 'roads-24',
     topic: 'roads',
+    img: {"road": {"lanes": 4, "centre": "barrier", "you": {"lane": "left", "y": 300}}},
     q: 'On the motorway you see a gap in the central reservation used by maintenance vehicles. May you use it to turn back?',
     options: [
       'Yes, if there is no traffic',
@@ -4119,6 +4442,7 @@ QB.push(
   {
     id: "roads-25",
     topic: "roads",
+    img: {"view": {"yellowLine": "shift", "objects": [{"kind": "cone", "x": 0.15, "d": 0.2}, {"kind": "cone", "x": 0.05, "d": 0.32}], "signs": [{"name": "w-roadworks", "side": "right", "d": 0.12}]}},
     q: "At roadworks the road has both white and yellow markings, and they do not match. Which do you follow?",
     options: [
       "The yellow markings",
@@ -4131,6 +4455,7 @@ QB.push(
   {
     id: "roads-26",
     topic: "roads",
+    img: {"view": {"rail": 0.45, "signs": [{"name": "a38", "side": "right", "d": 0.15}]}},
     q: "How close to a level crossing may you park?",
     options: [
       "No closer than 30 m",
@@ -4173,6 +4498,7 @@ QB.push(
   {
     id: 'signs-03',
     topic: 'signs',
+    img: {"sign": "bike-path"},
     q: 'What kind of sign is round with a blue background and a white symbol?',
     options: [
       'A mandatory sign: it tells you what you must do',
@@ -4428,6 +4754,7 @@ QB.push(
   {
     id: 'signs-22',
     topic: 'signs',
+    img: {"view": {"signs": [{"name": "e5", "side": "right", "d": 0.15}]}},
     q: 'There are no speed limit signs. What is the speed limit inside a built-up area (tättbebyggt område)?',
     options: ['30 km/h', '40 km/h', '50 km/h', '70 km/h'],
     answer: 2,
@@ -4480,6 +4807,7 @@ QB.push(
   {
     id: 'speed-01',
     topic: 'speed',
+    img: {"view": {"signs": [{"name": "e5", "side": "right", "d": 0.25}], "objects": [{"kind": "car", "x": 0.5, "d": 0.5}]}},
     q: 'You are driving inside a built-up area (tättbebyggt område). There are no speed limit signs. What is the highest speed you may drive?',
     options: ['30 km/h', '40 km/h', '50 km/h', '60 km/h'],
     answer: 2,
@@ -4488,6 +4816,7 @@ QB.push(
   {
     id: 'speed-02',
     topic: 'speed',
+    img: {"view": {"signs": [{"name": "e6", "side": "right", "d": 0.15}], "curve": -0.3}},
     q: 'You are driving outside a built-up area. There are no speed limit signs. What is the highest speed you may drive?',
     options: ['50 km/h', '70 km/h', '80 km/h', '90 km/h'],
     answer: 1,
@@ -4566,6 +4895,7 @@ QB.push(
   {
     id: 'speed-08',
     topic: 'speed',
+    img: {"illus": {"kind": "stopping"}},
     q: 'What is meant by the reaction distance?',
     options: [
       'The distance from when you start braking until the car stops',
@@ -4579,6 +4909,7 @@ QB.push(
   {
     id: 'speed-09',
     topic: 'speed',
+    img: {"view": {"signs": [{"name": "speed-80", "side": "right", "d": 0.2}], "objects": [{"kind": "car", "x": 0.5, "d": 0.4, "braking": true}]}},
     q: 'You double your speed, for example from 40 to 80 km/h. Roughly what happens to the braking distance?',
     options: [
       'It becomes about twice as long',
@@ -4592,6 +4923,7 @@ QB.push(
   {
     id: 'speed-10',
     topic: 'speed',
+    img: {"illus": {"kind": "stopping"}},
     q: 'What is the stopping distance?',
     options: [
       'The braking distance only',
@@ -4605,6 +4937,7 @@ QB.push(
   {
     id: 'speed-11',
     topic: 'speed',
+    img: {"view": {"signs": [{"name": "speed-90", "side": "right", "d": 0.15}], "objects": [{"kind": "moose", "x": 0.4, "d": 0.45}]}},
     q: 'You are driving at 90 km/h. Your reaction time is 1 second. About how far does the car travel before you even start to brake?',
     options: ['About 90 metres', 'About 50 metres', 'About 9 metres', 'About 25 metres'],
     answer: 3,
@@ -4613,6 +4946,7 @@ QB.push(
   {
     id: 'speed-12',
     topic: 'speed',
+    img: {"view": {"objects": [{"kind": "car", "x": 0.5, "d": 0.22, "braking": true}], "signs": [{"name": "speed-70", "side": "right", "d": 0.12}]}},
     q: 'Compared with a crash at 50 km/h, how much more energy is there in a crash at 70 km/h?',
     options: ['About the same', 'About 40% more', 'About twice as much', 'About five times as much'],
     answer: 2,
@@ -4621,6 +4955,7 @@ QB.push(
   {
     id: 'speed-13',
     topic: 'speed',
+    img: {"view": {"objects": [{"kind": "child", "x": 1.0, "d": 0.3}, {"kind": "ball", "x": 0.7, "d": 0.28}]}},
     q: 'Which of these makes your reaction distance longer?',
     options: [
       'Being tired or distracted, for example by your phone',
@@ -4676,6 +5011,7 @@ QB.push(
   {
     id: 'speed-17',
     topic: 'speed',
+    img: {"road": {"lanes": 2, "you": {"lane": "right", "y": 320}, "objects": [{"kind": "car", "x": 212, "y": 170, "color": "red", "label": "B"}]}},
     q: 'Car B in front of you has signalled left and moved towards the centre of the road to turn left. You are going straight on. On which side should you pass B?',
     options: [
       'On the right of B, if there is room',
@@ -4745,6 +5081,7 @@ QB.push(
   {
     id: 'speed-22',
     topic: 'speed',
+    img: {"view": {"signs": [{"name": "speed-camera", "side": "right", "d": 0.15}], "objects": [{"kind": "car", "x": 0.5, "d": 0.45}]}},
     q: 'What can happen if you are caught driving much faster than the speed limit?',
     options: [
       'Only a warning the first time',
@@ -4758,6 +5095,7 @@ QB.push(
   {
     id: 'speed-23',
     topic: 'speed',
+    img: {"illus": {"kind": "items", "items": ["licence"]}},
     q: 'You got your licence eight months ago. It is revoked because you drove much too fast. What applies when you want a licence again?',
     options: [
       'You get it back automatically when the revocation period ends',
@@ -4771,6 +5109,7 @@ QB.push(
   {
     id: 'speed-24',
     topic: 'speed',
+    img: {"view": {"signs": [{"name": "speed-90", "side": "right", "d": 0.15}], "objects": [{"kind": "car", "x": 0.5, "d": 0.1, "color": "grey"}]}},
     q: 'Are you allowed to drive well below the speed limit?',
     options: [
       'Yes, but you must not drive so slowly, without good reason, that you hold up other traffic unnecessarily',
@@ -4784,6 +5123,7 @@ QB.push(
   {
     id: "speed-25",
     topic: "speed",
+    img: {"illus": {"kind": "side", "trailer": "trailer", "bg": "motorway", "sign": "speed-120"}},
     q: "You are towing a braked trailer on a motorway where the limit is 120 km/h. How fast may you drive at most?",
     options: ["120 km/h", "110 km/h", "100 km/h", "90 km/h", "80 km/h"],
     answer: 4,
@@ -4817,6 +5157,7 @@ QB.push(
   {
     id: 'turning-03',
     topic: 'turning',
+    img: {"road": {"lanes": "oneway2", "you": {"lane": "right", "y": 320}, "signs": [{"name": "one-way", "y": 150, "side": "right"}]}},
     q: 'You are driving on a one-way street and want to turn left. Where should you position your car?',
     options: ['Close to the right-hand edge', 'In the middle of the street', 'Close to the left-hand edge'],
     answer: 2,
@@ -4973,6 +5314,7 @@ QB.push(
   {
     id: 'turning-16',
     topic: 'turning',
+    img: {"view": {"signs": [{"name": "w-roundabout", "side": "right", "d": 0.15}], "lanes": "motorway"}},
     q: 'You are in the inner lane of a two-lane roundabout and want to leave at the next exit. A car is beside you in the outer lane. What do you do?',
     options: ['Move out to the exit: cars in the outer lane must let you out', 'Give way to the car in the outer lane before changing lanes', 'Sound the horn and change lanes'],
     answer: 1,
@@ -4994,6 +5336,7 @@ QB.push(
   {
     id: 'turning-18',
     topic: 'turning',
+    img: {"junction": {"arms": ["N", "E", "S", "W"], "you": {"arm": "S", "path": "straight"}, "vehicles": [{"arm": "N", "path": "straight", "kind": "car", "color": "grey"}]}},
     q: 'You are in a lane with a painted arrow pointing straight ahead. You realise that you wanted to turn right. What do you do?',
     options: ['Turn right from your lane if nobody is coming', 'Follow the arrow and drive straight on, then find another way', 'Stop and wait for a gap to move into the right-turn lane'],
     answer: 1,
@@ -5047,6 +5390,7 @@ QB.push(
   {
     id: 'turning-22',
     topic: 'turning',
+    img: {"view": {"lanes": "motorway", "signs": [{"name": "f7", "side": "right", "d": 0.2}]}},
     q: 'You have driven past the exit you wanted on a motorway. What may you do?',
     options: ['Reverse carefully on the hard shoulder', 'Make a U-turn through a gap in the central reservation', 'Continue to the next exit'],
     answer: 2,
@@ -5055,6 +5399,7 @@ QB.push(
   {
     id: 'turning-23',
     topic: 'turning',
+    img: {"road": {"lanes": 2, "you": {"lane": "shoulder", "y": 220, "path": "stop"}, "objects": [{"kind": "car", "lane": "shoulder", "y": 320, "color": "grey"}, {"kind": "car", "lane": "right", "y": 80, "label": "B", "color": "red"}]}},
     q: 'When you reverse out of a parking space onto a street, who must give way?',
     options: ['You must give way to all other traffic', 'Traffic on the street must stop for you', 'Only pedestrians must give way to you'],
     answer: 0,
@@ -5103,6 +5448,7 @@ QB.push(
   {
     id: 'vehicle-01',
     topic: 'vehicle',
+    img: {"illus": {"kind": "side", "people": 2, "trailer": "caravan"}},
     q: 'What is the highest total weight (totalvikt) a car may have for you to drive it with a B licence?',
     options: ['2,500 kg', '3,000 kg', '3,500 kg', '4,250 kg'],
     answer: 2,
@@ -5111,6 +5457,7 @@ QB.push(
   {
     id: 'vehicle-02',
     topic: 'vehicle',
+    img: {"illus": {"kind": "side", "people": 5}},
     q: 'How many passengers may a vehicle you drive on a B licence be built to carry, not counting the driver?',
     options: ['At most 8', 'At most 6', 'At most 9', 'Any number, as long as the total weight is under 3,500 kg'],
     answer: 0,
@@ -5119,6 +5466,7 @@ QB.push(
   {
     id: 'vehicle-03',
     topic: 'vehicle',
+    img: {"illus": {"kind": "side", "trailer": "trailer"}},
     q: 'With a B licence you may always tow a "light trailer", whatever the car weighs. What is a light trailer?',
     options: ['A trailer with a total weight of at most 500 kg', 'A trailer with a total weight of at most 750 kg', 'A trailer with a total weight of at most 1,000 kg', 'Any trailer without its own brakes'],
     answer: 1,
@@ -5127,6 +5475,7 @@ QB.push(
   {
     id: 'vehicle-04',
     topic: 'vehicle',
+    img: {"illus": {"kind": "side", "trailer": "trailer", "color": "#6b7280"}},
     q: 'Your car has a total weight of 1,900 kg. You want to tow a trailer with a total weight of 1,400 kg (the car is approved to tow it). Is a B licence enough?',
     options: ['No, any trailer over 750 kg needs a BE licence', 'Yes, because the combined total weight is 3,300 kg, which is not more than 3,500 kg', 'No, you need B96 for every trailer heavier than the car\'s empty weight', 'Yes, but only on roads with a speed limit below 70 km/h'],
     answer: 1,
@@ -5135,6 +5484,7 @@ QB.push(
   {
     id: 'vehicle-05',
     topic: 'vehicle',
+    img: {"illus": {"kind": "side", "trailer": "caravan", "color": "#16a34a"}},
     q: 'You want to tow a trailer with a car where the combined total weight of car and trailer would be 4,000 kg. Which licence do you need?',
     options: ['B is enough because the car alone is under 3,500 kg', 'C1, because the combination counts as a truck', 'B96 or BE', 'B, if the trailer has its own brakes'],
     answer: 2,
@@ -5143,6 +5493,7 @@ QB.push(
   {
     id: 'vehicle-06',
     topic: 'vehicle',
+    img: {"illus": {"kind": "items", "items": ["licence"]}},
     q: 'You have had your licence for one year when it is revoked for a serious traffic offence. What must you do before you may drive again?',
     options: ['Just wait until the revocation period is over', 'Pass the driving test again, but not the theory test', 'Get a new learner\'s permit and pass both the theory test and the driving test again', 'Pay a fine and attend a one-day course'],
     answer: 2,
@@ -5187,6 +5538,7 @@ QB.push(
   {
     id: 'vehicle-11',
     topic: 'vehicle',
+    img: {"illus": {"kind": "dash", "button": true}},
     q: 'When should you use the hazard warning lights?',
     options: ['When you park for a short moment where parking is not allowed', 'When you drive slowly in heavy rain', 'When you want to thank another driver', 'When your vehicle has stopped somewhere it may be a danger to other traffic, for example after a breakdown'],
     answer: 3,
@@ -5222,6 +5574,7 @@ QB.push(
   {
     id: 'vehicle-15',
     topic: 'vehicle',
+    img: {"illus": {"kind": "seat", "seat": "rear-facing", "front": true, "airbag": true}},
     q: 'You want a small child in a rear-facing child seat to sit in the front passenger seat. What must you check?',
     options: ['That the passenger airbag is switched off', 'That the seat is pushed as far back as possible', 'Nothing, rear-facing seats are safe anywhere', 'That the passenger airbag is switched on'],
     answer: 0,
@@ -5230,6 +5583,7 @@ QB.push(
   {
     id: 'vehicle-16',
     topic: 'vehicle',
+    img: {"illus": {"kind": "dash"}},
     q: 'When you press the brake pedal it feels soft and goes further down than usual. What should you do?',
     options: ['Keep driving and pump the brakes when you need them', 'Drive on but keep a longer distance', 'Not drive the car until the brakes have been checked and repaired', 'Top up the windscreen washer fluid'],
     answer: 2,
@@ -5238,6 +5592,7 @@ QB.push(
   {
     id: 'vehicle-17',
     topic: 'vehicle',
+    img: {"illus": {"kind": "dash", "lamps": ["oil"]}},
     q: 'A red warning lamp (for example the oil pressure lamp) lights up on the dashboard while you drive. What do you do?',
     options: ['Stop as soon as it is safe, switch off the engine and find out what is wrong', 'Ignore it until the next service', 'Drive faster to get home before something breaks', 'Switch the engine off and on while driving to reset it'],
     answer: 0,
@@ -5246,6 +5601,7 @@ QB.push(
   {
     id: 'vehicle-18',
     topic: 'vehicle',
+    img: {"illus": {"kind": "side", "planks": true}},
     q: 'You carry long planks on a roof rack and they stick out behind the car. When must the load be specially marked?',
     options: ['Only when it sticks out more than 3 m', 'Never, as long as you drive slowly', 'Only on motorways', 'When it sticks out more than 1 m behind the vehicle'],
     answer: 3,
@@ -5254,6 +5610,7 @@ QB.push(
   {
     id: 'vehicle-19',
     topic: 'vehicle',
+    img: {"illus": {"kind": "items", "items": ["key", "papers"]}},
     q: 'You borrow a friend\'s car. While you are driving it, who is responsible for it being in a roadworthy condition and for the load being secured?',
     options: ['Your friend, because they own the car', 'You, the driver', 'The garage that last serviced it', 'The inspection company'],
     answer: 1,
@@ -5262,6 +5619,7 @@ QB.push(
   {
     id: 'vehicle-20',
     topic: 'vehicle',
+    img: {"illus": {"kind": "items", "items": ["papers"]}},
     q: 'Your car has a driving ban (körförbud) after failing its inspection. Where may you drive it?',
     options: ['Nowhere at all, it must be towed', 'Anywhere, during the first month', 'Only to a new inspection, or to and from a place where it will be repaired', 'Only during daylight'],
     answer: 2,
@@ -5270,6 +5628,7 @@ QB.push(
   {
     id: 'vehicle-21',
     topic: 'vehicle',
+    img: {"illus": {"kind": "items", "items": ["papers", "key"]}},
     q: 'Who is responsible for a car having valid traffic insurance and being taken to inspection on time?',
     options: ['The owner', 'Whoever drives it most', 'The person who sold it', 'The police'],
     answer: 0,
@@ -5287,6 +5646,7 @@ QB.push(
   {
     id: "vehicle-23",
     topic: "vehicle",
+    img: {"illus": {"kind": "side", "people": 2, "heavy": true}},
     q: "Which of these are included in a car's kerb weight (tjänstevikt)?\n1) A full fuel tank 2) The driver 3) Passengers 4) Spare wheel and tools 5) Luggage",
     options: ["1, 2 and 4", "1 and 4", "1, 2, 3 and 4", "All five", "2, 3 and 5"],
     answer: 0,
@@ -5296,6 +5656,7 @@ QB.push(
   {
     id: "vehicle-24",
     topic: "vehicle",
+    img: {"illus": {"kind": "side", "people": 3, "heavy": true, "roofbox": true}},
     q: "What is a vehicle's total weight (totalvikt)?",
     options: [
       "Its kerb weight plus the heaviest load it is allowed to carry",
@@ -5309,6 +5670,7 @@ QB.push(
   {
     id: "vehicle-25",
     topic: "vehicle",
+    img: {"view": {"lanes": 2, "objects": [{"kind": "truck", "x": 0.5, "d": 0.2}]}},
     q: "How wide may a vehicle be at most on Swedish roads, load included?",
     options: ["2.2 m", "2.4 m", "2.6 m", "2.8 m", "3.2 m"],
     answer: 2,
@@ -5318,6 +5680,7 @@ QB.push(
   {
     id: "vehicle-26",
     topic: "vehicle",
+    img: {"illus": {"kind": "dash", "temp": "hot"}},
     q: "The temperature gauge shows that the engine is getting too hot. What is the most likely cause?",
     options: [
       "Too little coolant",
@@ -5331,6 +5694,7 @@ QB.push(
   {
     id: "vehicle-27",
     topic: "vehicle",
+    img: {"view": {"lanes": "motorway", "objects": [{"kind": "truck", "x": 0.5, "d": 0.15, "plate": "dg"}]}},
     q: "A lorry has a rectangular orange plate at the front and at the back. What does it tell you?",
     options: [
       "It is carrying dangerous goods",
@@ -5344,6 +5708,7 @@ QB.push(
   {
     id: "vehicle-28",
     topic: "vehicle",
+    img: {"view": {"objects": [{"kind": "tractor", "x": 0.5, "d": 0.15, "plate": "lgf", "color": "green"}]}},
     q: "A vehicle has an orange triangle with a red border on its back. What does it mean?",
     options: [
       "It is a slow-moving vehicle, such as a tractor or an A-tractor",
@@ -5357,6 +5722,7 @@ QB.push(
   {
     id: "vehicle-29",
     topic: "vehicle",
+    img: {"view": {"weather": "rain", "objects": [{"kind": "car", "x": 0.5, "d": 0.25, "braking": true}]}},
     q: "Which of these affect the braking distance?\n1) Speed 2) The road surface 3) The condition of the tyres 4) The condition of the brakes 5) Your reaction time",
     options: ["1, 2, 3 and 4", "All five", "1, 2 and 3", "2, 3, 4 and 5", "1 and 2"],
     answer: 0,
@@ -5520,6 +5886,7 @@ QB.push(
   {
     id: 'vulnerable-11',
     topic: 'vulnerable',
+    img: {"view": {"objects": [{"kind": "horse", "x": 0.9, "d": 0.25}], "signs": [{"name": "a18", "side": "right", "d": 0.08}]}},
     q: 'You are about to pass a person riding a horse on a country road. How should you pass?',
     options: [
       'Slowly and with a wide gap, without using the horn',
@@ -5542,6 +5909,7 @@ QB.push(
   {
     id: 'vulnerable-13',
     topic: 'vulnerable',
+    img: {"sign": "pedestrian-zone"},
     q: 'In a gångfartsområde (pedestrian priority zone), who must give way?',
     options: [
       'Pedestrians must give way to vehicles on the roadway',
@@ -5582,6 +5950,7 @@ QB.push(
   {
     id: 'vulnerable-16',
     topic: 'vulnerable',
+    img: {"junction": {"arms": ["N", "E", "S", "W"], "you": {"arm": "S", "path": "right"}, "bikeCrossings": ["E"], "peds": [{"arm": "E", "x": -0.6, "kind": "bike", "label": "C"}]}},
     q: 'You turn right at a junction. Just after the turn there is a cycle crossing and a cyclist is about to ride out onto it. What applies?',
     options: [
       'The cyclist must wait because you are already turning',
@@ -5594,6 +5963,7 @@ QB.push(
   {
     id: 'vulnerable-17',
     topic: 'vulnerable',
+    img: {"road": {"lanes": 2, "you": {"lane": "right", "y": 220, "path": "stop"}, "objects": [{"kind": "ambulance", "lane": "right", "y": 340}, {"kind": "car", "lane": "right", "y": 120, "color": "grey"}]}},
     q: 'You are stopped in a queue at a red light. An emergency vehicle with blue lights and siren comes up behind and cannot get past. What do you do?',
     options: [
       'Stay where you are; you may never move at a red light',
@@ -5636,6 +6006,7 @@ QB.push(
   {
     id: 'vulnerable-20',
     topic: 'vulnerable',
+    img: {"road": {"lanes": 2, "you": {"lane": "right", "y": 330}, "objects": [{"kind": "moped", "lane": "right", "y": 160, "label": "M"}]}},
     q: 'What is the maximum design speed of a class II moped (moped klass II)?',
     options: ['25 km/h', '45 km/h', '30 km/h', '50 km/h'],
     answer: 0,
@@ -5657,6 +6028,7 @@ QB.push(
   {
     id: 'vulnerable-22',
     topic: 'vulnerable',
+    img: {"view": {"objects": [{"kind": "child", "x": 1.2, "d": 0.25}, {"kind": "ball", "x": 0.9, "d": 0.22}]}},
     q: 'Why are children especially at risk in traffic?',
     options: [
       'They always cross at zebra crossings',
@@ -5670,6 +6042,7 @@ QB.push(
   {
     id: 'vulnerable-23',
     topic: 'vulnerable',
+    img: {"junction": {"arms": ["N", "E", "S", "W"], "you": {"arm": "S", "path": "straight"}, "crossings": ["N"], "peds": [{"arm": "N", "x": 0.1}], "lights": {"S": "green"}}},
     q: 'An elderly pedestrian is crossing slowly in front of you. The light changes to green for you before they reach the pavement. What do you do?',
     options: [
       'Drive on, as you have a green light',
@@ -5683,6 +6056,7 @@ QB.push(
   {
     id: 'vulnerable-24',
     topic: 'vulnerable',
+    img: {"view": {"crossing": 0.25, "objects": [{"kind": "ped", "cane": true, "x": 1.2, "d": 0.2}]}},
     q: 'You see a pedestrian with a white cane waiting at the kerb. What does the cane tell you?',
     options: [
       'The person is blind or has poor sight, so take extra care',

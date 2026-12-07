@@ -3,6 +3,7 @@ QB.push(
   {
     id: 'vehicle-01',
     topic: 'vehicle',
+    img: {"illus": {"kind": "side", "people": 2, "trailer": "caravan"}},
     q: 'What is the highest total weight (totalvikt) a car may have for you to drive it with a B licence?',
     options: ['2,500 kg', '3,000 kg', '3,500 kg', '4,250 kg'],
     answer: 2,
@@ -11,6 +12,7 @@ QB.push(
   {
     id: 'vehicle-02',
     topic: 'vehicle',
+    img: {"illus": {"kind": "side", "people": 5}},
     q: 'How many passengers may a vehicle you drive on a B licence be built to carry, not counting the driver?',
     options: ['At most 8', 'At most 6', 'At most 9', 'Any number, as long as the total weight is under 3,500 kg'],
     answer: 0,
@@ -19,6 +21,7 @@ QB.push(
   {
     id: 'vehicle-03',
     topic: 'vehicle',
+    img: {"illus": {"kind": "side", "trailer": "trailer"}},
     q: 'With a B licence you may always tow a "light trailer", whatever the car weighs. What is a light trailer?',
     options: ['A trailer with a total weight of at most 500 kg', 'A trailer with a total weight of at most 750 kg', 'A trailer with a total weight of at most 1,000 kg', 'Any trailer without its own brakes'],
     answer: 1,
@@ -27,6 +30,7 @@ QB.push(
   {
     id: 'vehicle-04',
     topic: 'vehicle',
+    img: {"illus": {"kind": "side", "trailer": "trailer", "color": "#6b7280"}},
     q: 'Your car has a total weight of 1,900 kg. You want to tow a trailer with a total weight of 1,400 kg (the car is approved to tow it). Is a B licence enough?',
     options: ['No, any trailer over 750 kg needs a BE licence', 'Yes, because the combined total weight is 3,300 kg, which is not more than 3,500 kg', 'No, you need B96 for every trailer heavier than the car\'s empty weight', 'Yes, but only on roads with a speed limit below 70 km/h'],
     answer: 1,
@@ -35,6 +39,7 @@ QB.push(
   {
     id: 'vehicle-05',
     topic: 'vehicle',
+    img: {"illus": {"kind": "side", "trailer": "caravan", "color": "#16a34a"}},
     q: 'You want to tow a trailer with a car where the combined total weight of car and trailer would be 4,000 kg. Which licence do you need?',
     options: ['B is enough because the car alone is under 3,500 kg', 'C1, because the combination counts as a truck', 'B96 or BE', 'B, if the trailer has its own brakes'],
     answer: 2,
@@ -43,6 +48,7 @@ QB.push(
   {
     id: 'vehicle-06',
     topic: 'vehicle',
+    img: {"illus": {"kind": "items", "items": ["licence"]}},
     q: 'You have had your licence for one year when it is revoked for a serious traffic offence. What must you do before you may drive again?',
     options: ['Just wait until the revocation period is over', 'Pass the driving test again, but not the theory test', 'Get a new learner\'s permit and pass both the theory test and the driving test again', 'Pay a fine and attend a one-day course'],
     answer: 2,
@@ -87,6 +93,7 @@ QB.push(
   {
     id: 'vehicle-11',
     topic: 'vehicle',
+    img: {"illus": {"kind": "dash", "button": true}},
     q: 'When should you use the hazard warning lights?',
     options: ['When you park for a short moment where parking is not allowed', 'When you drive slowly in heavy rain', 'When you want to thank another driver', 'When your vehicle has stopped somewhere it may be a danger to other traffic, for example after a breakdown'],
     answer: 3,
@@ -122,6 +129,7 @@ QB.push(
   {
     id: 'vehicle-15',
     topic: 'vehicle',
+    img: {"illus": {"kind": "seat", "seat": "rear-facing", "front": true, "airbag": true}},
     q: 'You want a small child in a rear-facing child seat to sit in the front passenger seat. What must you check?',
     options: ['That the passenger airbag is switched off', 'That the seat is pushed as far back as possible', 'Nothing, rear-facing seats are safe anywhere', 'That the passenger airbag is switched on'],
     answer: 0,
@@ -130,6 +138,7 @@ QB.push(
   {
     id: 'vehicle-16',
     topic: 'vehicle',
+    img: {"illus": {"kind": "dash"}},
     q: 'When you press the brake pedal it feels soft and goes further down than usual. What should you do?',
     options: ['Keep driving and pump the brakes when you need them', 'Drive on but keep a longer distance', 'Not drive the car until the brakes have been checked and repaired', 'Top up the windscreen washer fluid'],
     answer: 2,
@@ -138,6 +147,7 @@ QB.push(
   {
     id: 'vehicle-17',
     topic: 'vehicle',
+    img: {"illus": {"kind": "dash", "lamps": ["oil"]}},
     q: 'A red warning lamp (for example the oil pressure lamp) lights up on the dashboard while you drive. What do you do?',
     options: ['Stop as soon as it is safe, switch off the engine and find out what is wrong', 'Ignore it until the next service', 'Drive faster to get home before something breaks', 'Switch the engine off and on while driving to reset it'],
     answer: 0,
@@ -146,6 +156,7 @@ QB.push(
   {
     id: 'vehicle-18',
     topic: 'vehicle',
+    img: {"illus": {"kind": "side", "planks": true}},
     q: 'You carry long planks on a roof rack and they stick out behind the car. When must the load be specially marked?',
     options: ['Only when it sticks out more than 3 m', 'Never, as long as you drive slowly', 'Only on motorways', 'When it sticks out more than 1 m behind the vehicle'],
     answer: 3,
@@ -154,6 +165,7 @@ QB.push(
   {
     id: 'vehicle-19',
     topic: 'vehicle',
+    img: {"illus": {"kind": "items", "items": ["key", "papers"]}},
     q: 'You borrow a friend\'s car. While you are driving it, who is responsible for it being in a roadworthy condition and for the load being secured?',
     options: ['Your friend, because they own the car', 'You, the driver', 'The garage that last serviced it', 'The inspection company'],
     answer: 1,
@@ -162,6 +174,7 @@ QB.push(
   {
     id: 'vehicle-20',
     topic: 'vehicle',
+    img: {"illus": {"kind": "items", "items": ["papers"]}},
     q: 'Your car has a driving ban (körförbud) after failing its inspection. Where may you drive it?',
     options: ['Nowhere at all, it must be towed', 'Anywhere, during the first month', 'Only to a new inspection, or to and from a place where it will be repaired', 'Only during daylight'],
     answer: 2,
@@ -170,6 +183,7 @@ QB.push(
   {
     id: 'vehicle-21',
     topic: 'vehicle',
+    img: {"illus": {"kind": "items", "items": ["papers", "key"]}},
     q: 'Who is responsible for a car having valid traffic insurance and being taken to inspection on time?',
     options: ['The owner', 'Whoever drives it most', 'The person who sold it', 'The police'],
     answer: 0,
@@ -187,6 +201,7 @@ QB.push(
   {
     id: "vehicle-23",
     topic: "vehicle",
+    img: {"illus": {"kind": "side", "people": 2, "heavy": true}},
     q: "Which of these are included in a car's kerb weight (tjänstevikt)?\n1) A full fuel tank 2) The driver 3) Passengers 4) Spare wheel and tools 5) Luggage",
     options: ["1, 2 and 4", "1 and 4", "1, 2, 3 and 4", "All five", "2, 3 and 5"],
     answer: 0,
@@ -196,6 +211,7 @@ QB.push(
   {
     id: "vehicle-24",
     topic: "vehicle",
+    img: {"illus": {"kind": "side", "people": 3, "heavy": true, "roofbox": true}},
     q: "What is a vehicle's total weight (totalvikt)?",
     options: [
       "Its kerb weight plus the heaviest load it is allowed to carry",
@@ -209,6 +225,7 @@ QB.push(
   {
     id: "vehicle-25",
     topic: "vehicle",
+    img: {"view": {"lanes": 2, "objects": [{"kind": "truck", "x": 0.5, "d": 0.2}]}},
     q: "How wide may a vehicle be at most on Swedish roads, load included?",
     options: ["2.2 m", "2.4 m", "2.6 m", "2.8 m", "3.2 m"],
     answer: 2,
@@ -218,6 +235,7 @@ QB.push(
   {
     id: "vehicle-26",
     topic: "vehicle",
+    img: {"illus": {"kind": "dash", "temp": "hot"}},
     q: "The temperature gauge shows that the engine is getting too hot. What is the most likely cause?",
     options: [
       "Too little coolant",
@@ -231,6 +249,7 @@ QB.push(
   {
     id: "vehicle-27",
     topic: "vehicle",
+    img: {"view": {"lanes": "motorway", "objects": [{"kind": "truck", "x": 0.5, "d": 0.15, "plate": "dg"}]}},
     q: "A lorry has a rectangular orange plate at the front and at the back. What does it tell you?",
     options: [
       "It is carrying dangerous goods",
@@ -244,6 +263,7 @@ QB.push(
   {
     id: "vehicle-28",
     topic: "vehicle",
+    img: {"view": {"objects": [{"kind": "tractor", "x": 0.5, "d": 0.15, "plate": "lgf", "color": "green"}]}},
     q: "A vehicle has an orange triangle with a red border on its back. What does it mean?",
     options: [
       "It is a slow-moving vehicle, such as a tractor or an A-tractor",
@@ -257,6 +277,7 @@ QB.push(
   {
     id: "vehicle-29",
     topic: "vehicle",
+    img: {"view": {"weather": "rain", "objects": [{"kind": "car", "x": 0.5, "d": 0.25, "braking": true}]}},
     q: "Which of these affect the braking distance?\n1) Speed 2) The road surface 3) The condition of the tyres 4) The condition of the brakes 5) Your reaction time",
     options: ["1, 2, 3 and 4", "All five", "1, 2 and 3", "2, 3, 4 and 5", "1 and 2"],
     answer: 0,

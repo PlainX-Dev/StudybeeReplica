@@ -72,6 +72,7 @@ QB.push(
   {
     id: 'conditions-06',
     topic: 'conditions',
+    img: {"view": {"weather": "fog", "objects": [{"kind": "car", "x": 0.5, "d": 0.3}]}},
     q: 'When may you use the rear fog light?',
     options: [
       'Whenever it is dark',
@@ -99,6 +100,7 @@ QB.push(
   {
     id: 'conditions-08',
     topic: 'conditions',
+    img: {"view": {"weather": "rain", "objects": [{"kind": "car", "x": 0.5, "d": 0.3}]}},
     q: 'It starts to rain after a long dry spell. Why do you need to be extra careful at first?',
     options: [
       'Dust, rubber and oil on the road mix with the water and make it very slippery',
@@ -137,6 +139,7 @@ QB.push(
   {
     id: 'conditions-11',
     topic: 'conditions',
+    img: {"illus": {"kind": "tyre", "tread": "deep", "winter": true}},
     q: 'When must a car have winter tyres in Sweden?',
     options: [
       '1 October to 30 April, whatever the weather',
@@ -150,6 +153,7 @@ QB.push(
   {
     id: 'conditions-12',
     topic: 'conditions',
+    img: {"illus": {"kind": "tyre", "tread": "deep", "winter": true, "studs": true}},
     q: 'When may you normally use studded tyres?',
     options: [
       '1 October to 15 April, and outside that period if there are winter road conditions',
@@ -163,6 +167,7 @@ QB.push(
   {
     id: 'conditions-13',
     topic: 'conditions',
+    img: {"illus": {"kind": "tyre", "tread": "deep", "winter": true, "gauge": true}},
     q: 'What is the minimum tread depth for winter tyres during the winter tyre period?',
     options: ['1.6 mm', '2 mm', '3 mm', '5 mm'],
     answer: 2,
@@ -171,6 +176,7 @@ QB.push(
   {
     id: 'conditions-14',
     topic: 'conditions',
+    img: {"illus": {"kind": "tyre", "tread": "worn", "gauge": true}},
     q: 'What is the legal minimum tread depth for summer tyres?',
     options: ['1.6 mm', '3 mm', '1 mm', '4 mm'],
     answer: 0,
@@ -179,6 +185,7 @@ QB.push(
   {
     id: 'conditions-15',
     topic: 'conditions',
+    img: {"illus": {"kind": "side", "snowy": true, "bg": "snow"}},
     q: 'Your car is covered in snow after a night outdoors. What must you do before driving?',
     options: [
       'Scrape a small hole in the windscreen to look through',
@@ -233,6 +240,7 @@ QB.push(
   {
     id: 'conditions-19',
     topic: 'conditions',
+    img: {"view": {"time": "dusk", "objects": [{"kind": "deer", "x": 1.25, "d": 0.3}], "signs": [{"name": "w-deer", "side": "right", "d": 0.12}]}},
     q: 'You hit a roe deer. It runs off into the forest. What must you do?',
     options: [
       'Nothing, since the animal was able to run away',
@@ -246,6 +254,7 @@ QB.push(
   {
     id: 'conditions-20',
     topic: 'conditions',
+    img: {"view": {"time": "dusk", "curve": 0.5, "signs": [{"name": "w-moose", "side": "right", "d": 0.2}]}},
     q: 'After a collision with which of these animals must you report to the police?',
     options: ['A hare', 'A fox', 'A wild boar', 'A badger'],
     answer: 2,
@@ -303,6 +312,7 @@ QB.push(
   {
     id: "conditions-25",
     topic: "conditions",
+    img: {"view": {"time": "night", "objects": [{"kind": "car", "x": -0.5, "d": 0.35, "facing": "toward", "color": "grey"}]}},
     q: "You dipped your headlights to meet a car in the dark. When should you switch back to full beam?",
     options: [
       "As you pass the oncoming car",

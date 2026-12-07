@@ -26,6 +26,7 @@ QB.push(
   {
     id: 'signs-03',
     topic: 'signs',
+    img: {"sign": "bike-path"},
     q: 'What kind of sign is round with a blue background and a white symbol?',
     options: [
       'A mandatory sign: it tells you what you must do',
@@ -281,6 +282,7 @@ QB.push(
   {
     id: 'signs-22',
     topic: 'signs',
+    img: {"view": {"signs": [{"name": "e5", "side": "right", "d": 0.15}]}},
     q: 'There are no speed limit signs. What is the speed limit inside a built-up area (tättbebyggt område)?',
     options: ['30 km/h', '40 km/h', '50 km/h', '70 km/h'],
     answer: 2,

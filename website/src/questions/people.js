@@ -3,6 +3,7 @@ QB.push(
   {
     id: 'people-01',
     topic: 'people',
+    img: {"illus": {"kind": "items", "items": ["beer", "wine", "key"]}},
     q: 'What is the legal blood alcohol limit for driving a car in Sweden?',
     options: ['0.5 per mille', '0.2 per mille', '0.0 per mille', '0.8 per mille'],
     answer: 1,
@@ -11,6 +12,7 @@ QB.push(
   {
     id: 'people-02',
     topic: 'people',
+    img: {"illus": {"kind": "items", "items": ["breath"]}},
     q: 'The police use a breath test. Which breath alcohol level corresponds to the drink-driving limit?',
     options: ['0.10 mg per litre of exhaled air', '0.20 mg per litre of exhaled air', '0.50 mg per litre of exhaled air'],
     answer: 0,
@@ -19,6 +21,7 @@ QB.push(
   {
     id: 'people-03',
     topic: 'people',
+    img: {"illus": {"kind": "items", "items": ["beer", "wine"]}},
     q: 'From what blood alcohol level is it always counted as gross drink driving (grov rattfylleri)?',
     options: ['0.5 per mille', '0.8 per mille', '1.0 per mille', '1.5 per mille'],
     answer: 2,
@@ -27,6 +30,7 @@ QB.push(
   {
     id: 'people-04',
     topic: 'people',
+    img: {"illus": {"kind": "items", "items": ["beer", "clock"]}},
     q: 'How can you get rid of alcohol in your body faster?',
     options: [
       'Drink strong coffee',
@@ -53,6 +57,7 @@ QB.push(
   {
     id: 'people-06',
     topic: 'people',
+    img: {"illus": {"kind": "items", "items": ["medicine"]}},
     q: 'Your medicine package has a red warning triangle on it. What does it mean?',
     options: [
       'The medicine can reduce your ability to drive safely',
@@ -66,6 +71,7 @@ QB.push(
   {
     id: 'people-07',
     topic: 'people',
+    img: {"illus": {"kind": "items", "items": ["pills", "key"]}},
     q: 'What applies to driving after using illegal drugs, such as cannabis?',
     options: [
       'It is allowed if you do not feel affected',
@@ -148,6 +154,7 @@ QB.push(
   {
     id: 'people-13',
     topic: 'people',
+    img: {"illus": {"kind": "seat", "seat": "booster"}},
     q: 'Who is responsible for making sure that a 12-year-old passenger uses a seat belt or child restraint?',
     options: ['The child', 'The child\'s parent, even if they are not in the car', 'The driver', 'The vehicle owner'],
     answer: 2,
@@ -156,6 +163,7 @@ QB.push(
   {
     id: 'people-14',
     topic: 'people',
+    img: {"illus": {"kind": "seat", "seat": "belt", "belt": false}},
     q: 'Your 17-year-old passenger does not wear a seat belt. Who is responsible?',
     options: ['You, as the driver', 'The passenger', 'Both of you equally', 'Nobody, if you drive in town'],
     answer: 1,
@@ -164,6 +172,7 @@ QB.push(
   {
     id: 'people-15',
     topic: 'people',
+    img: {"illus": {"kind": "seat", "seat": "belt"}},
     q: 'A child is shorter than 135 cm. How must the child travel in a car?',
     options: [
       'Using a child seat, booster seat or other child restraint suitable for their size',
@@ -177,6 +186,7 @@ QB.push(
   {
     id: 'people-16',
     topic: 'people',
+    img: {"illus": {"kind": "seat", "seat": "rear-facing", "front": true, "airbag": true}},
     q: 'May you place a rear-facing child seat in the front passenger seat if the passenger airbag is active?',
     options: [
       'Yes, if the seat is pushed back as far as possible',
@@ -259,6 +269,7 @@ QB.push(
   {
     id: 'people-22',
     topic: 'people',
+    img: {"view": {"icy": true, "signs": [{"name": "w-slippery", "side": "right", "d": 0.15}]}},
     q: 'What does the compulsory risk education (riskutbildning) for a B licence consist of?',
     options: [
       'One part on alcohol, drugs, fatigue and risky behaviour, and one part on driving in slippery conditions',
@@ -300,6 +311,7 @@ QB.push(
   {
     id: "people-25",
     topic: "people",
+    img: {"view": {"time": "night", "lanes": "motorway", "objects": [{"kind": "car", "x": 0.5, "d": 0.5}]}},
     q: "Which of these are signs that you are too tired to drive?\n1) You yawn again and again 2) You cannot remember the last few kilometres 3) You drift within your lane 4) Your eyelids feel heavy 5) You feel more alert with the window open",
     options: ["1, 2, 3 and 4", "1 and 4", "All five", "2 and 3", "1, 3 and 5"],
     answer: 0,
@@ -309,6 +321,7 @@ QB.push(
   {
     id: "people-26",
     topic: "people",
+    img: {"view": {"crossing": 0.45, "objects": [{"kind": "bike", "x": 1.15, "d": 0.22}, {"kind": "ped", "x": -1.3, "d": 0.35}, {"kind": "car", "x": -0.5, "d": 0.55, "facing": "toward", "color": "grey"}]}},
     q: "How do new drivers usually differ from experienced drivers in where they look?",
     options: [
       "They look closer in front of the car and check the sides and mirrors less",
@@ -322,6 +335,7 @@ QB.push(
   {
     id: "people-27",
     topic: "people",
+    img: {"view": {"curve": 0.6, "objects": [{"kind": "car", "x": -0.5, "d": 0.6, "facing": "toward", "color": "grey"}]}},
     q: "Which personal trait is linked to a higher risk of crashing?",
     options: [
       "Seeking excitement and acting on impulse",
@@ -335,6 +349,7 @@ QB.push(
   {
     id: "people-28",
     topic: "people",
+    img: {"illus": {"kind": "side", "people": 4, "color": "#dc2626"}},
     q: "Your friends in the car cheer you on to drive faster. What should you do?",
     options: [
       "Keep to a safe speed: you are responsible for everyone in the car",

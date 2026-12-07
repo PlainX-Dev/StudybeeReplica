@@ -151,6 +151,7 @@ QB.push(
   {
     id: 'vulnerable-11',
     topic: 'vulnerable',
+    img: {"view": {"objects": [{"kind": "horse", "x": 0.9, "d": 0.25}], "signs": [{"name": "a18", "side": "right", "d": 0.08}]}},
     q: 'You are about to pass a person riding a horse on a country road. How should you pass?',
     options: [
       'Slowly and with a wide gap, without using the horn',
@@ -173,6 +174,7 @@ QB.push(
   {
     id: 'vulnerable-13',
     topic: 'vulnerable',
+    img: {"sign": "pedestrian-zone"},
     q: 'In a gångfartsområde (pedestrian priority zone), who must give way?',
     options: [
       'Pedestrians must give way to vehicles on the roadway',
@@ -213,6 +215,7 @@ QB.push(
   {
     id: 'vulnerable-16',
     topic: 'vulnerable',
+    img: {"junction": {"arms": ["N", "E", "S", "W"], "you": {"arm": "S", "path": "right"}, "bikeCrossings": ["E"], "peds": [{"arm": "E", "x": -0.6, "kind": "bike", "label": "C"}]}},
     q: 'You turn right at a junction. Just after the turn there is a cycle crossing and a cyclist is about to ride out onto it. What applies?',
     options: [
       'The cyclist must wait because you are already turning',
@@ -225,6 +228,7 @@ QB.push(
   {
     id: 'vulnerable-17',
     topic: 'vulnerable',
+    img: {"road": {"lanes": 2, "you": {"lane": "right", "y": 220, "path": "stop"}, "objects": [{"kind": "ambulance", "lane": "right", "y": 340}, {"kind": "car", "lane": "right", "y": 120, "color": "grey"}]}},
     q: 'You are stopped in a queue at a red light. An emergency vehicle with blue lights and siren comes up behind and cannot get past. What do you do?',
     options: [
       'Stay where you are; you may never move at a red light',
@@ -267,6 +271,7 @@ QB.push(
   {
     id: 'vulnerable-20',
     topic: 'vulnerable',
+    img: {"road": {"lanes": 2, "you": {"lane": "right", "y": 330}, "objects": [{"kind": "moped", "lane": "right", "y": 160, "label": "M"}]}},
     q: 'What is the maximum design speed of a class II moped (moped klass II)?',
     options: ['25 km/h', '45 km/h', '30 km/h', '50 km/h'],
     answer: 0,
@@ -288,6 +293,7 @@ QB.push(
   {
     id: 'vulnerable-22',
     topic: 'vulnerable',
+    img: {"view": {"objects": [{"kind": "child", "x": 1.2, "d": 0.25}, {"kind": "ball", "x": 0.9, "d": 0.22}]}},
     q: 'Why are children especially at risk in traffic?',
     options: [
       'They always cross at zebra crossings',
@@ -301,6 +307,7 @@ QB.push(
   {
     id: 'vulnerable-23',
     topic: 'vulnerable',
+    img: {"junction": {"arms": ["N", "E", "S", "W"], "you": {"arm": "S", "path": "straight"}, "crossings": ["N"], "peds": [{"arm": "N", "x": 0.1}], "lights": {"S": "green"}}},
     q: 'An elderly pedestrian is crossing slowly in front of you. The light changes to green for you before they reach the pavement. What do you do?',
     options: [
       'Drive on, as you have a green light',
@@ -314,6 +321,7 @@ QB.push(
   {
     id: 'vulnerable-24',
     topic: 'vulnerable',
+    img: {"view": {"crossing": 0.25, "objects": [{"kind": "ped", "cane": true, "x": 1.2, "d": 0.2}]}},
     q: 'You see a pedestrian with a white cane waiting at the kerb. What does the cane tell you?',
     options: [
       'The person is blind or has poor sight, so take extra care',

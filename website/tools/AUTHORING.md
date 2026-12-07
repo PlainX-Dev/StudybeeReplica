@@ -100,9 +100,19 @@ Traffic goes anticlockwise (S → E → N → W).
   lanes: 2 | 1 | 'motorway', centre: 'dashed'|'solid'|'none',
   signs: [{ name: 'w-moose', side: 'right', d: 0.25 }],          // d: 0 near … 0.9 far
   objects: [{ kind: 'child', x: 0.9, d: 0.3, label: 'A' }],      // x: 0 centre line, 0.5 your lane, -0.5 oncoming lane, ±1.2 verge
-          // kinds: car truck bus tractor bike ped child ball moose deer; car options: facing:'toward', braking:true
+          // kinds: car truck bus tractor bike ped child ball moose deer cone horse; car options: facing:'toward', braking:true
+          // ped: cane:true (white cane); truck/car/tractor: plate:'dg' (orange dangerous-goods plate) | 'lgf' (slow-vehicle triangle)
+  tunnel: true, smoke: true, rail: d (railway across the road), barriers: 'down'|'up', flashing: true,
+  yellowLine: 'shift' (temporary yellow lane line), yellowEdge: 'solid'|'dashed' (yellow line along your kerb)
   crossing: 0.3, snowbanks: true, icy: true, glare: true, headlights: true } }
 ```
+
+### `{ illus: {...} }` — pictures without a traffic layout (src/illus.js), no words in them.
+`kind`: `dash` (lamps, temp, revs, button), `tyre` (tread, winter, studs, gauge, flat), `side` (a car from the side:
+trailer, roofbox, planks, people, heavy, smoke, exhaust, plug, heater, snowy, bg, sign), `aid` (pose: down hurt sitting
+seated aed), `phone` (112), `items` (beer wine key breath pills medicine licence papers clock), `seat` (child seats),
+`stopping` (reaction distance A + braking distance B). Read the header of src/illus.js for every option.
+The picture shows the situation, never the answer: a person lying down, not one in the recovery position.
 
 ## Lesson format
 

@@ -263,6 +263,7 @@ QB.push(
   {
     id: 'priority-21',
     topic: 'priority',
+    img: {"junction": {"arms": ["N", "E", "S", "W"], "you": {"arm": "S", "path": "straight"}, "bikeCrossings": ["N"], "peds": [{"arm": "N", "x": 0.62, "kind": "bike", "label": "C"}]}},
     q: 'You are approaching a cycle crossing (cykelöverfart) with no traffic lights. A cyclist is about to ride out onto it. What must you do?',
     options: ['Keep your speed: cyclists must always wait for cars', 'Sound the horn to warn the cyclist', 'Give way and let the cyclist cross'],
     answer: 2,
@@ -271,6 +272,7 @@ QB.push(
   {
     id: 'priority-22',
     topic: 'priority',
+    img: {"junction": {"arms": ["N", "E", "S", "W"], "you": {"arm": "S", "path": "straight"}, "lights": {"S": "green"}, "signs": {"S": "yield"}, "vehicles": [{"arm": "E", "path": "straight", "kind": "police", "inside": true}]}},
     q: 'A police officer directs traffic at a junction that also has traffic lights and give-way signs. Which do you obey first?',
     options: ['The traffic lights', 'The police officer', 'The signs', 'The right-hand rule'],
     answer: 1,

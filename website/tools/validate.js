@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const root = path.join(__dirname, '..', 'src');
 const ctx = { console }; ctx.window = ctx; ctx.globalThis = ctx; vm.createContext(ctx);
 const load = (f) => vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, { filename: f });
-load(path.join(root, 'signs-official.js')); load(path.join(root, 'signs-catalog.js')); load(path.join(root, 'scenes.js')); load(path.join(root, 'topics.js'));
+load(path.join(root, 'signs-official.js')); load(path.join(root, 'signs-catalog.js')); load(path.join(root, 'scenes.js')); load(path.join(root, 'illus.js')); load(path.join(root, 'topics.js'));
 const only = process.argv[2];
 for (const dir of ['questions', 'lessons'])
   for (const f of fs.readdirSync(path.join(root, dir)).filter((x) => x.endsWith('.js')).sort())

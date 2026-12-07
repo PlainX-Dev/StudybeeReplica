@@ -57,6 +57,7 @@ QB.push(
   {
     id: 'emergency-07',
     topic: 'emergency',
+    img: {"illus": {"kind": "phone"}},
     q: 'You call 112 after a road accident. What is most important to tell the operator?',
     options: ['Your own name and personal number first of all', 'Where the accident is, what has happened and how many are injured', 'Which insurance company the drivers have', 'The registration numbers of all cars'],
     answer: 1,
@@ -65,6 +66,7 @@ QB.push(
   {
     id: 'emergency-08',
     topic: 'emergency',
+    img: {"illus": {"kind": "aid", "pose": "down"}},
     q: 'In the first-aid rule L-ABC, what does "L" mean?',
     options: ['Look for injuries', 'Life-threatening location: move the injured out of danger if they are where they risk further injury', 'Lift the legs', 'Lie the person on their back'],
     answer: 1,
@@ -73,6 +75,7 @@ QB.push(
   {
     id: 'emergency-09',
     topic: 'emergency',
+    img: {"illus": {"kind": "aid", "pose": "hurt"}},
     q: 'In the Swedish first-aid rule L-ABC, what does "B" stand for?',
     options: ['Breathing', 'Blood pressure', 'Bleeding: stop heavy bleeding', 'Bandaging all wounds'],
     answer: 2,
@@ -81,6 +84,7 @@ QB.push(
   {
     id: 'emergency-10',
     topic: 'emergency',
+    img: {"illus": {"kind": "aid", "pose": "down"}},
     q: 'An injured person is unconscious but breathing normally. What do you do?',
     options: ['Sit the person up', 'Put the person in the recovery position, check breathing and keep them warm', 'Start chest compressions at once', 'Give the person water'],
     answer: 1,
@@ -89,6 +93,7 @@ QB.push(
   {
     id: 'emergency-11',
     topic: 'emergency',
+    img: {"illus": {"kind": "aid", "pose": "down"}},
     q: 'A person is unconscious and not breathing normally. 112 has been called. What do you do?',
     options: ['Start CPR: 30 chest compressions followed by 2 rescue breaths, and keep going', 'Put the person in the recovery position and wait', 'Give 2 chest compressions followed by 30 breaths', 'Shake the person and wait for the ambulance'],
     answer: 0,
@@ -97,6 +102,7 @@ QB.push(
   {
     id: 'emergency-12',
     topic: 'emergency',
+    img: {"illus": {"kind": "aid", "pose": "hurt"}},
     q: 'An injured person is bleeding heavily from an arm. What do you do?',
     options: ['Wash the wound with water first', 'Let it bleed to clean the wound', 'Give the person something to drink', 'Press hard directly on the wound, raise the arm if possible, and apply a pressure bandage'],
     answer: 3,
@@ -105,6 +111,7 @@ QB.push(
   {
     id: 'emergency-13',
     topic: 'emergency',
+    img: {"illus": {"kind": "aid", "pose": "sitting"}},
     q: 'An injured person is pale, cold, sweaty, anxious and has a fast, weak pulse. This may be shock. What do you do?',
     options: ['Let the person lie down, keep them warm and calm, and give nothing to eat or drink', 'Give the person coffee to raise their blood pressure', 'Get the person to walk around', 'Leave them alone, shock passes by itself'],
     answer: 0,
@@ -122,6 +129,7 @@ QB.push(
   {
     id: 'emergency-15',
     topic: 'emergency',
+    img: {"illus": {"kind": "aid", "pose": "seated"}},
     q: 'An injured driver is sitting in a crashed car. There is no fire and no risk of being hit by traffic. Should you move the driver out of the car?',
     options: ['Yes, always get injured people out of the car', 'No, not unless the person is in danger or you must move them to give life-saving first aid', 'Yes, but only if they ask you to', 'Yes, lay them on the road so they can rest'],
     answer: 1,
@@ -130,6 +138,7 @@ QB.push(
   {
     id: 'emergency-16',
     topic: 'emergency',
+    img: {"road": {"lanes": 2, "you": {"lane": "right", "y": 250}, "objects": [{"kind": "car", "lane": "right", "y": 178, "color": "red", "label": "B"}]}},
     q: 'You are involved in a minor collision. Nobody is hurt. What must you do?',
     options: ['Drive on if the damage is small', 'Stop, and give your name and address to the others involved', 'Only stop if the other driver signals to you', 'Exchange details only if the police come'],
     answer: 1,
@@ -138,6 +147,7 @@ QB.push(
   {
     id: 'emergency-17',
     topic: 'emergency',
+    img: {"road": {"lanes": 2, "you": {"lane": "right", "y": 220}, "objects": [{"kind": "car", "lane": "shoulder", "y": 300, "color": "grey"}, {"kind": "car", "lane": "shoulder", "y": 140, "color": "green"}]}},
     q: 'When you reverse out of a parking space, you damage a parked car. The owner is nowhere to be seen. What do you do?',
     options: ['Leave, since nobody saw it happen', 'Wait ten minutes and then leave', 'Leave your name and contact details for the owner and report it to the police', 'Only report it to your own insurance company'],
     answer: 2,
@@ -146,6 +156,7 @@ QB.push(
   {
     id: 'emergency-18',
     topic: 'emergency',
+    img: {"illus": {"kind": "side", "smoke": true, "people": 2}},
     q: 'Smoke comes from under the bonnet while you are driving. What do you do?',
     options: ['Stop, switch off the engine, get everyone out of the car and call 112 if it is burning', 'Open the bonnet wide at once to see what is wrong', 'Drive fast to the nearest garage', 'Keep the engine running so the fan cools it'],
     answer: 0,
@@ -154,6 +165,7 @@ QB.push(
   {
     id: 'emergency-19',
     topic: 'emergency',
+    img: {"illus": {"kind": "side", "bg": "water"}},
     q: 'Your car goes off the road into deep water. What is the best thing to do?',
     options: ['Wait until the car is full of water so the doors open easily', 'Stay calm in the car and wait for rescue', 'Undo your seat belt, open or break a side window at once and get out', 'Try to drive the car back up onto the road'],
     answer: 2,
@@ -162,6 +174,7 @@ QB.push(
   {
     id: 'emergency-20',
     topic: 'emergency',
+    img: {"view": {"tunnel": true, "smoke": true, "objects": [{"kind": "car", "x": 0.5, "d": 0.3, "braking": true}, {"kind": "car", "x": 0.5, "d": 0.55, "braking": true, "color": "grey"}]}},
     q: 'There is a fire in a tunnel and the traffic ahead has stopped. You cannot drive out. What do you do?',
     options: ['Turn around and drive back the way you came', 'Stay in the car with the windows closed until the smoke clears', 'Stop, switch on the hazard lights, switch off the engine and leave the key, then walk to the nearest emergency exit', 'Reverse out of the tunnel'],
     answer: 2,
@@ -179,6 +192,7 @@ QB.push(
   {
     id: 'emergency-22',
     topic: 'emergency',
+    img: {"illus": {"kind": "aid", "pose": "aed"}},
     q: 'You are giving CPR and someone arrives with a public defibrillator (AED). What do you do?',
     options: ['Stop CPR and wait for the ambulance instead', 'Do not use it, only trained staff may use a defibrillator', 'Use it only if the person is breathing', 'Switch it on and follow its spoken instructions, continuing CPR when it tells you to'],
     answer: 3,
@@ -187,6 +201,7 @@ QB.push(
   {
     id: "emergency-23",
     topic: "emergency",
+    img: {"road": {"lanes": 4, "you": {"lane": "shoulder", "y": 220, "path": "stop"}, "objects": [{"kind": "car", "lane": "right", "y": 80, "color": "grey"}, {"kind": "truck", "lane": "left", "y": 330}]}},
     q: "Your car breaks down on a motorway and you manage to stop on the hard shoulder. In which order should you act?\n1) Call for help 2) Get everyone out and behind the crash barrier 3) Switch on the hazard warning lights 4) Put on a high-visibility vest",
     options: [
       "3, 4, 2 and 1",

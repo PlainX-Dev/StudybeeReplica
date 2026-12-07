@@ -54,6 +54,7 @@ QB.push(
   {
     id: 'roads-05',
     topic: 'roads',
+    img: {"view": {"lanes": "motorway", "signs": [{"name": "f4", "side": "right", "d": 0.25}]}},
     q: 'You have just driven past the motorway exit you wanted to take. What do you do?',
     options: [
       'Reverse carefully along the hard shoulder',
@@ -95,6 +96,7 @@ QB.push(
   {
     id: 'roads-08',
     topic: 'roads',
+    img: {"sign": "motorway"},
     q: 'Which vehicle is NOT allowed on a motorway?',
     options: ['A bus', 'A class II moped', 'A motorcycle', 'A car towing a trailer'],
     answer: 1,
@@ -187,6 +189,7 @@ QB.push(
   {
     id: 'roads-15',
     topic: 'roads',
+    img: {"view": {"rail": 0.35, "barriers": "down", "flashing": true}},
     q: 'At a level crossing, the red lights start flashing and the barriers begin to come down. You could just make it across. What do you do?',
     options: [
       'Drive across quickly before the barriers close',
@@ -200,6 +203,7 @@ QB.push(
   {
     id: 'roads-16',
     topic: 'roads',
+    img: {"view": {"rail": 0.3, "signs": [{"name": "a39", "side": "right", "d": 0.28}], "objects": [{"kind": "car", "x": 0.5, "d": 0.45, "braking": true}, {"kind": "car", "x": 0.5, "d": 0.62, "braking": true, "color": "grey"}]}},
     q: 'Traffic is queuing over a level crossing and the space after the tracks is full. What do you do?',
     options: [
       'Wait before the crossing until there is room for your car on the other side',
@@ -213,6 +217,7 @@ QB.push(
   {
     id: 'roads-17',
     topic: 'roads',
+    img: {"view": {"rail": 0.14, "signs": [{"name": "a39", "side": "right", "d": 0.16}]}},
     q: 'Your car stalls and will not start on a level crossing. What do you do first?',
     options: [
       'Keep trying to start the engine',
@@ -226,6 +231,7 @@ QB.push(
   {
     id: 'roads-18',
     topic: 'roads',
+    img: {"view": {"tunnel": true}},
     q: 'Which lights should you use when driving through a tunnel?',
     options: [
       'No lights, tunnels are lit',
@@ -239,6 +245,7 @@ QB.push(
   {
     id: 'roads-19',
     topic: 'roads',
+    img: {"view": {"tunnel": true, "smoke": true, "objects": [{"kind": "car", "x": 0.5, "d": 0.35, "braking": true}]}},
     q: 'There is a fire in a tunnel and you can no longer drive forward. What should you do?',
     options: [
       'Stay in the car with the windows closed',
@@ -308,6 +315,7 @@ QB.push(
   {
     id: 'roads-24',
     topic: 'roads',
+    img: {"road": {"lanes": 4, "centre": "barrier", "you": {"lane": "left", "y": 300}}},
     q: 'On the motorway you see a gap in the central reservation used by maintenance vehicles. May you use it to turn back?',
     options: [
       'Yes, if there is no traffic',
@@ -321,6 +329,7 @@ QB.push(
   {
     id: "roads-25",
     topic: "roads",
+    img: {"view": {"yellowLine": "shift", "objects": [{"kind": "cone", "x": 0.15, "d": 0.2}, {"kind": "cone", "x": 0.05, "d": 0.32}], "signs": [{"name": "w-roadworks", "side": "right", "d": 0.12}]}},
     q: "At roadworks the road has both white and yellow markings, and they do not match. Which do you follow?",
     options: [
       "The yellow markings",
@@ -333,6 +342,7 @@ QB.push(
   {
     id: "roads-26",
     topic: "roads",
+    img: {"view": {"rail": 0.45, "signs": [{"name": "a38", "side": "right", "d": 0.15}]}},
     q: "How close to a level crossing may you park?",
     options: [
       "No closer than 30 m",

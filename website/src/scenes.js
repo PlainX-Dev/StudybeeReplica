@@ -233,7 +233,7 @@
    *   you: { arm:'S', path:'left'|'right'|'straight'|'uturn'|'stop', kind, at:85 },
    *   vehicles: [{ arm:'E', path:'straight', kind:'car'|'bus'|'bike'|..., color:'red', label:'B', at:85,
    *                lane:'in'|'out' (out = driving away), inside:true (already in the middle) }],
-   *   peds: [{ arm:'N', x:-0.5..0.5, label, color }],     // on the crossing of that arm
+   *   peds: [{ arm:'N', x:-0.5..0.5, label, color, kind:'bike' }],     // on the crossing of that arm
    *   people: [{ x, y, label, color }],                  // anywhere, absolute coords
    *   crossings: ['N'],  bikeCrossings: ['E'],
    *   signs: { S:'yield', E:'main-road' },  lights: { S:'red' },
@@ -335,7 +335,7 @@
     for (const p of o.peds || []) {
       const ang = ARM_ANGLE[p.arm || 'S'];
       const q = rot([200 + (p.x || 0) * 70, crossings.includes(p.arm) ? 264 : 266], ang);
-      objs += placed(pedTop(p.color || 'orange'), q[0], q[1], ang + 90);
+      objs += p.kind === 'bike' ? placed(vehicle('bike', p.color || 'green'), q[0], q[1], ang + 90) : placed(pedTop(p.color || 'orange'), q[0], q[1], ang + 90);
       if (p.label) labels += tag(q[0] + 16, q[1] - 16, p.label, '#9a3412');
     }
     for (const p of o.people || []) {
@@ -582,6 +582,11 @@
     // trees on horizon
     if (!o.weather || o.weather !== 'fog') g += `<path d="M0 ${HY} ${Array.from({ length: 21 }, (_, i) => `L${i * 20} ${HY - 8 - ((i * 37) % 13)} L${i * 20 + 10} ${HY}`).join(' ')} L400 ${HY} Z" fill="${night ? '#0f172a' : '#3f6b3a'}"/>`;
     g += `<rect y="${HY}" width="400" height="${300 - HY}" fill="${ground}"/>`;
+    if (o.tunnel) {
+      g += `<rect width="400" height="300" fill="#3b4048"/><path d="M0 0 L${f(cx(0.97) - 18)} ${HY - 26} L${f(cx(0.97) + 18)} ${HY - 26} L400 0 Z" fill="#2b2f36"/>` +
+        `<ellipse cx="${f(cx(0.97))}" cy="${HY - 8}" rx="22" ry="18" fill="${o.smoke ? '#6b7280' : '#fef3c7'}"/>`;
+      for (let i = 1; i < 9; i++) { const d = i / 10, y = HY - 26 * (1 - Math.pow(1 - d, 2.2)) - (HY) * Math.pow(1 - d, 2.2) * 0.9; g += `<ellipse cx="${f(cx(d))}" cy="${f(Math.max(6, y))}" rx="${f(26 * Math.pow(1 - d, 2) + 2)}" ry="${f(4 * Math.pow(1 - d, 2) + 1)}" fill="#fde68a"/>`; }
+    }
     // road polygon
     const N = 30;
     const L = [], R = [];
@@ -621,6 +626,29 @@
         g += `<path d="M${f(xa)} ${f(y0)} L${f(xb)} ${f(y0)} L${f(xc)} ${f(y1)} L${f(xd)} ${f(y1)} Z" fill="#f8fafc"/>`;
       }
     }
+    if (o.rail !== undefined) {
+      const d = o.rail;
+      for (const k of [0, 0.03]) g += `<path d="M0 ${f(yAt(d + k))} L400 ${f(yAt(d + k))}" stroke="#d1d5db" stroke-width="${f(4 * (1 - d) + 1)}"/>`;
+      for (let x = 10; x < 400; x += 26) g += `<rect x="${x}" y="${f(yAt(d) - 1)}" width="${f(8 * (1 - d) + 2)}" height="${f(yAt(d + 0.03) - yAt(d) + 2)}" fill="#57534e" opacity=".55"/>`;
+      if (o.barriers) {
+        const by = yAt(d - 0.04), down = o.barriers === 'down';
+        const bx = cx(d - 0.04) + half(d - 0.04) + 10;
+        g += `<rect x="${f(bx - 4)}" y="${f(by - 40)}" width="8" height="40" fill="#e5e7eb"/>`;
+        g += down ? `<path d="M${f(bx)} ${f(by - 34)} L${f(cx(d - 0.04) - 6)} ${f(by - 34)}" stroke="#dc2626" stroke-width="7" stroke-dasharray="14 10"/><path d="M${f(bx)} ${f(by - 34)} L${f(cx(d - 0.04) - 6)} ${f(by - 34)}" stroke="#fff" stroke-width="7" stroke-dasharray="10 14" stroke-dashoffset="-14"/>`
+          : `<path d="M${f(bx)} ${f(by - 34)} L${f(bx - 30)} ${f(by - 110)}" stroke="#dc2626" stroke-width="6"/>`;
+        if (o.flashing) g += `<circle cx="${f(bx - 7)}" cy="${f(by - 52)}" r="7" fill="#ef4444"/><circle cx="${f(bx - 7)}" cy="${f(by - 52)}" r="14" fill="#ef4444" opacity=".35"/><circle cx="${f(bx + 9)}" cy="${f(by - 52)}" r="7" fill="#450a0a"/>`;
+      }
+    }
+    if (o.yellowEdge) {
+      const E = [];
+      for (let i = 0; i <= 14; i++) { const d = i / 14 * 0.9; E.push([cx(d) + half(d) * 0.97, yAt(d)]); }
+      g += `<path d="${pts(E)}" stroke="#facc15" stroke-width="6" fill="none"${o.yellowEdge === 'dashed' ? ' stroke-dasharray="22 16"' : ''}/>`;
+    }
+    if (o.yellowLine) {
+      const L2 = [], k = o.yellowLine === 'shift' ? 1 : 0;
+      for (let i = 0; i <= 12; i++) { const d = i / 12 * 0.9; L2.push([cx(d) + (k ? -0.35 + 0.35 * Math.min(1, d * 2.2) : 0) * half(d), yAt(d)]); }
+      g += `<path d="${pts(L2)}" stroke="#facc15" stroke-width="5" fill="none" stroke-dasharray="${o.yellowLine === 'solid' ? 'none' : '16 12'}"/>`;
+    }
     // signs and objects sorted far -> near
     const items = [];
     for (const s of o.signs || []) items.push({ d: s.d ?? 0.3, draw: () => {
@@ -645,7 +673,13 @@
       switch (ob.kind) {
         case 'child': case 'ped': {
           const h = (ob.kind === 'child' ? 70 : 105) * sc;
-          s = `<g transform="translate(${f(x)} ${f(y)}) scale(${f(h / 40)})"><circle cx="0" cy="-35" r="5" fill="#f1c27d"/><rect x="-6" y="-30" width="12" height="16" rx="4" fill="${col(ob.color || 'orange')}"/><rect x="-5" y="-15" width="4" height="15" fill="#1e3a8a"/><rect x="1" y="-15" width="4" height="15" fill="#1e3a8a"/></g>`;
+          s = `<g transform="translate(${f(x)} ${f(y)}) scale(${f(h / 40)})"><circle cx="0" cy="-35" r="5" fill="#f1c27d"/><rect x="-6" y="-30" width="12" height="16" rx="4" fill="${col(ob.color || 'orange')}"/><rect x="-5" y="-15" width="4" height="15" fill="#1e3a8a"/><rect x="1" y="-15" width="4" height="15" fill="#1e3a8a"/>${ob.cane ? '<path d="M-8 -22 L-16 0" stroke="#fff" stroke-width="2"/><path d="M-14.5 -4 L-16 0" stroke="#dc2626" stroke-width="2"/>' : ''}</g>`;
+          break;
+        }
+        case 'cone': s = `<path d="M${f(x - 9 * sc - 2)} ${f(y)} L${f(x)} ${f(y - 40 * sc - 4)} L${f(x + 9 * sc + 2)} ${f(y)} Z" fill="#f97316"/><path d="M${f(x - 5 * sc - 1)} ${f(y - 16 * sc - 2)} L${f(x + 5 * sc + 1)} ${f(y - 16 * sc - 2)}" stroke="#fff" stroke-width="${f(5 * sc + 1)}"/>`; break;
+        case 'horse': {
+          s = `<g transform="translate(${f(x)} ${f(y)}) scale(${f(sc * 1.7)})"><g fill="#7c4a21"><path d="M-30 -40 Q-30 -55 -10 -55 L18 -55 L26 -70 L36 -66 L34 -56 L26 -50 L24 -40 L22 0 L17 0 L15 -36 L-18 -36 L-20 0 L-25 0 L-26 -36 Z"/><path d="M-30 -50 L-40 -30 L-36 -30 Z"/></g>` +
+            `<rect x="-6" y="-80" width="12" height="24" rx="4" fill="${col(ob.color || 'yellow')}"/><circle cx="0" cy="-86" r="6" fill="#f1c27d"/><path d="M-6 -90 Q0 -98 6 -90 Z" fill="#111"/><rect x="-3" y="-58" width="5" height="16" fill="#1e3a8a"/></g>`;
           break;
         }
         case 'ball': s = `<circle cx="${f(x)}" cy="${f(y - 10 * sc)}" r="${f(10 * sc + 1)}" fill="#ef4444" stroke="#fff" stroke-width="${f(2 * sc + 0.5)}"/>`; break;
@@ -670,6 +704,8 @@
             `<rect x="${f(-w * 0.44)}" y="${f(-h * 0.45)}" width="${f(w * 0.14)}" height="${f(h * 0.1)}" fill="${toward ? '#fffbe6' : '#ef4444'}"/><rect x="${f(w * 0.3)}" y="${f(-h * 0.45)}" width="${f(w * 0.14)}" height="${f(h * 0.1)}" fill="${toward ? '#fffbe6' : '#ef4444'}"/>` +
             (ob.braking ? `<rect x="${f(-w * 0.1)}" y="${f(-h * 0.98)}" width="${f(w * 0.2)}" height="${f(h * 0.05)}" fill="#ef4444"/>` : '') +
             (ob.kind === 'tractor' ? `<path d="M${f(-w * 0.3)} ${f(-h * 0.98)} L${f(w * 0.3)} ${f(-h * 0.98)} L${f(w * 0.2)} ${f(-h * 1.12)} L${f(-w * 0.2)} ${f(-h * 1.12)} Z" fill="#f97316"/>` : '') +
+            (ob.plate === 'dg' ? `<rect x="${f(-w * 0.16)}" y="${f(-h * 0.3)}" width="${f(w * 0.32)}" height="${f(h * 0.13)}" fill="#f97316" stroke="#111" stroke-width="${f(1.5 * sc + 0.5)}"/><path d="M${f(-w * 0.16)} ${f(-h * 0.235)} L${f(w * 0.16)} ${f(-h * 0.235)}" stroke="#111" stroke-width="${f(1 * sc + 0.4)}"/>` : '') +
+            (ob.plate === 'lgf' ? `<path d="M0 ${f(-h * 0.62)} L${f(w * 0.17)} ${f(-h * 0.33)} L${f(-w * 0.17)} ${f(-h * 0.33)} Z" fill="#f97316" stroke="#dc2626" stroke-width="${f(4 * sc + 1)}" stroke-linejoin="round"/>` : '') +
             (ob.kind === 'bus' ? `<rect x="${f(-w * 0.2)}" y="${f(-h * 0.6)}" width="${f(w * 0.4)}" height="${f(h * 0.12)}" fill="#fde047"/>` : '') +
             `</g>`;
           if (toward && night) s += `<circle cx="${f(x - w * 0.37)}" cy="${f(y - h * 0.4)}" r="${f(20 * sc + 3)}" fill="#fffbe6" opacity=".9"/><circle cx="${f(x + w * 0.37)}" cy="${f(y - h * 0.4)}" r="${f(20 * sc + 3)}" fill="#fffbe6" opacity=".9"/>`;

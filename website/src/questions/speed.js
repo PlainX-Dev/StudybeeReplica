@@ -3,6 +3,7 @@ QB.push(
   {
     id: 'speed-01',
     topic: 'speed',
+    img: {"view": {"signs": [{"name": "e5", "side": "right", "d": 0.25}], "objects": [{"kind": "car", "x": 0.5, "d": 0.5}]}},
     q: 'You are driving inside a built-up area (tättbebyggt område). There are no speed limit signs. What is the highest speed you may drive?',
     options: ['30 km/h', '40 km/h', '50 km/h', '60 km/h'],
     answer: 2,
@@ -11,6 +12,7 @@ QB.push(
   {
     id: 'speed-02',
     topic: 'speed',
+    img: {"view": {"signs": [{"name": "e6", "side": "right", "d": 0.15}], "curve": -0.3}},
     q: 'You are driving outside a built-up area. There are no speed limit signs. What is the highest speed you may drive?',
     options: ['50 km/h', '70 km/h', '80 km/h', '90 km/h'],
     answer: 1,
@@ -89,6 +91,7 @@ QB.push(
   {
     id: 'speed-08',
     topic: 'speed',
+    img: {"illus": {"kind": "stopping"}},
     q: 'What is meant by the reaction distance?',
     options: [
       'The distance from when you start braking until the car stops',
@@ -102,6 +105,7 @@ QB.push(
   {
     id: 'speed-09',
     topic: 'speed',
+    img: {"view": {"signs": [{"name": "speed-80", "side": "right", "d": 0.2}], "objects": [{"kind": "car", "x": 0.5, "d": 0.4, "braking": true}]}},
     q: 'You double your speed, for example from 40 to 80 km/h. Roughly what happens to the braking distance?',
     options: [
       'It becomes about twice as long',
@@ -115,6 +119,7 @@ QB.push(
   {
     id: 'speed-10',
     topic: 'speed',
+    img: {"illus": {"kind": "stopping"}},
     q: 'What is the stopping distance?',
     options: [
       'The braking distance only',
@@ -128,6 +133,7 @@ QB.push(
   {
     id: 'speed-11',
     topic: 'speed',
+    img: {"view": {"signs": [{"name": "speed-90", "side": "right", "d": 0.15}], "objects": [{"kind": "moose", "x": 0.4, "d": 0.45}]}},
     q: 'You are driving at 90 km/h. Your reaction time is 1 second. About how far does the car travel before you even start to brake?',
     options: ['About 90 metres', 'About 50 metres', 'About 9 metres', 'About 25 metres'],
     answer: 3,
@@ -136,6 +142,7 @@ QB.push(
   {
     id: 'speed-12',
     topic: 'speed',
+    img: {"view": {"objects": [{"kind": "car", "x": 0.5, "d": 0.22, "braking": true}], "signs": [{"name": "speed-70", "side": "right", "d": 0.12}]}},
     q: 'Compared with a crash at 50 km/h, how much more energy is there in a crash at 70 km/h?',
     options: ['About the same', 'About 40% more', 'About twice as much', 'About five times as much'],
     answer: 2,
@@ -144,6 +151,7 @@ QB.push(
   {
     id: 'speed-13',
     topic: 'speed',
+    img: {"view": {"objects": [{"kind": "child", "x": 1.0, "d": 0.3}, {"kind": "ball", "x": 0.7, "d": 0.28}]}},
     q: 'Which of these makes your reaction distance longer?',
     options: [
       'Being tired or distracted, for example by your phone',
@@ -199,6 +207,7 @@ QB.push(
   {
     id: 'speed-17',
     topic: 'speed',
+    img: {"road": {"lanes": 2, "you": {"lane": "right", "y": 320}, "objects": [{"kind": "car", "x": 212, "y": 170, "color": "red", "label": "B"}]}},
     q: 'Car B in front of you has signalled left and moved towards the centre of the road to turn left. You are going straight on. On which side should you pass B?',
     options: [
       'On the right of B, if there is room',
@@ -268,6 +277,7 @@ QB.push(
   {
     id: 'speed-22',
     topic: 'speed',
+    img: {"view": {"signs": [{"name": "speed-camera", "side": "right", "d": 0.15}], "objects": [{"kind": "car", "x": 0.5, "d": 0.45}]}},
     q: 'What can happen if you are caught driving much faster than the speed limit?',
     options: [
       'Only a warning the first time',
@@ -281,6 +291,7 @@ QB.push(
   {
     id: 'speed-23',
     topic: 'speed',
+    img: {"illus": {"kind": "items", "items": ["licence"]}},
     q: 'You got your licence eight months ago. It is revoked because you drove much too fast. What applies when you want a licence again?',
     options: [
       'You get it back automatically when the revocation period ends',
@@ -294,6 +305,7 @@ QB.push(
   {
     id: 'speed-24',
     topic: 'speed',
+    img: {"view": {"signs": [{"name": "speed-90", "side": "right", "d": 0.15}], "objects": [{"kind": "car", "x": 0.5, "d": 0.1, "color": "grey"}]}},
     q: 'Are you allowed to drive well below the speed limit?',
     options: [
       'Yes, but you must not drive so slowly, without good reason, that you hold up other traffic unnecessarily',
@@ -307,6 +319,7 @@ QB.push(
   {
     id: "speed-25",
     topic: "speed",
+    img: {"illus": {"kind": "side", "trailer": "trailer", "bg": "motorway", "sign": "speed-120"}},
     q: "You are towing a braked trailer on a motorway where the limit is 120 km/h. How fast may you drive at most?",
     options: ["120 km/h", "110 km/h", "100 km/h", "90 km/h", "80 km/h"],
     answer: 4,

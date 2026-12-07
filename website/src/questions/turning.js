@@ -21,6 +21,7 @@ QB.push(
   {
     id: 'turning-03',
     topic: 'turning',
+    img: {"road": {"lanes": "oneway2", "you": {"lane": "right", "y": 320}, "signs": [{"name": "one-way", "y": 150, "side": "right"}]}},
     q: 'You are driving on a one-way street and want to turn left. Where should you position your car?',
     options: ['Close to the right-hand edge', 'In the middle of the street', 'Close to the left-hand edge'],
     answer: 2,
@@ -177,6 +178,7 @@ QB.push(
   {
     id: 'turning-16',
     topic: 'turning',
+    img: {"view": {"signs": [{"name": "w-roundabout", "side": "right", "d": 0.15}], "lanes": "motorway"}},
     q: 'You are in the inner lane of a two-lane roundabout and want to leave at the next exit. A car is beside you in the outer lane. What do you do?',
     options: ['Move out to the exit: cars in the outer lane must let you out', 'Give way to the car in the outer lane before changing lanes', 'Sound the horn and change lanes'],
     answer: 1,
@@ -198,6 +200,7 @@ QB.push(
   {
     id: 'turning-18',
     topic: 'turning',
+    img: {"junction": {"arms": ["N", "E", "S", "W"], "you": {"arm": "S", "path": "straight"}, "vehicles": [{"arm": "N", "path": "straight", "kind": "car", "color": "grey"}]}},
     q: 'You are in a lane with a painted arrow pointing straight ahead. You realise that you wanted to turn right. What do you do?',
     options: ['Turn right from your lane if nobody is coming', 'Follow the arrow and drive straight on, then find another way', 'Stop and wait for a gap to move into the right-turn lane'],
     answer: 1,
@@ -251,6 +254,7 @@ QB.push(
   {
     id: 'turning-22',
     topic: 'turning',
+    img: {"view": {"lanes": "motorway", "signs": [{"name": "f7", "side": "right", "d": 0.2}]}},
     q: 'You have driven past the exit you wanted on a motorway. What may you do?',
     options: ['Reverse carefully on the hard shoulder', 'Make a U-turn through a gap in the central reservation', 'Continue to the next exit'],
     answer: 2,
@@ -259,6 +263,7 @@ QB.push(
   {
     id: 'turning-23',
     topic: 'turning',
+    img: {"road": {"lanes": 2, "you": {"lane": "shoulder", "y": 220, "path": "stop"}, "objects": [{"kind": "car", "lane": "shoulder", "y": 320, "color": "grey"}, {"kind": "car", "lane": "right", "y": 80, "label": "B", "color": "red"}]}},
     q: 'When you reverse out of a parking space onto a street, who must give way?',
     options: ['You must give way to all other traffic', 'Traffic on the street must stop for you', 'Only pedestrians must give way to you'],
     answer: 0,
