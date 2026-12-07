@@ -424,7 +424,7 @@
   const NAV = ['today', 'plan', 'lessons', 'practice', 'mock', 'mistakes', 'signs', 'progress'].map((id) => [id, T(`nav.${id}`), id]);
   const TABS = ['today', 'plan', 'lessons', 'practice', 'progress'];
   function activeSection() {
-    if (route.startsWith('lesson-') || route === 'facts') return 'lessons';
+    if (route.startsWith('lesson-') || route === 'facts' || route.startsWith('book')) return 'lessons';
     if (route.startsWith('day-')) return 'plan';
     if (route === 'quiz') return session && session.mode === 'mock' ? 'mock' : 'practice';
     return route;
@@ -453,6 +453,7 @@
     else if (route === 'lessons') html = viewLessons();
     else if (route.startsWith('lesson-')) html = viewLesson(route.slice(7));
     else if (route === 'facts') html = viewFacts();
+    else if (route === 'book' || route.startsWith('book-')) html = viewBook();
     else if (route === 'practice') html = viewPractice();
     else if (route === 'quiz') html = session ? viewQuiz() : viewPractice();
     else if (route === 'mock') html = viewMockIntro();
@@ -462,6 +463,7 @@
     else html = viewToday();
     main.innerHTML = html;
     main.classList.remove('enter'); void main.offsetWidth; main.classList.add('enter');
+    if (route.startsWith('book-')) requestAnimationFrame(() => chapterTo(route.slice(5)));
     if (route === 'quiz' && session && session.mode === 'mock' && !session.finished) tickTimer();
     if (celebrate && route !== 'quiz') showCelebrate();
     if (newBadges.length && !(route === 'quiz' && session && session.finished)) { for (const b of newBadges) toast(T('badge.unlocked', { name: b.name }), 'trophy'); newBadges = []; }
@@ -594,6 +596,7 @@
     for (const [d, r] of Object.entries(b.days || {})) { const o = m.days[d] || { a: 0, r: 0, t: 0 }; m.days[d] = { a: Math.max(o.a, r.a), r: Math.max(o.r, r.r), t: Math.max(o.t, r.t) }; }
     m.badges = { ...b.badges, ...a.badges };
     for (const k of ['xp', 'best', 'maxCombo']) m[k] = Math.max(a[k] || 0, b[k] || 0);
+    m.bookAt = ((b.bookAt || {}).t || 0) > ((a.bookAt || {}).t || 0) ? b.bookAt : a.bookAt || null;
     m.epoch = a.epoch || b.epoch; m.epochAt = Math.max(a.epochAt || 0, b.epochAt || 0);
     return m;
   }
@@ -856,6 +859,7 @@
   function viewLessons() {
     const read = TOPICS.filter((t) => lessonRead(t.id)).length;
     return `<header class="pagehead"><p class="eyebrow">${T('lessons.read', { n: read })}</p><h1 class="large-title">${T('nav.lessons')}</h1><p class="lede">${T('lessons.lede')}</p></header>
+      <a class="card feature" href="#book"><span class="tile" style="--tile:#0a84ff;--s:44px"><span style="color:#fff">${icon('lessons')}</span></span><div><b>${T('book.title')}</b><span class="muted">${T('book.cardSub', { n: TOPICS.filter((t) => LESSONS[t.id]).length, min: TOPICS.reduce((a, t) => a + ((LESSONS[t.id] || {}).minutes || 0), 0) })}</span></div>${icon('chevron', 'chev')}</a>
       <a class="card feature" href="#facts"><span class="tile" style="--tile:#34c759;--s:44px"><span style="color:#fff">${icon('lessons')}</span></span><div><b>${T('task.factsSheet')}</b><span class="muted">${T('lessons.factsSub')}</span></div>${icon('chevron', 'chev')}</a>
       <ul class="group">${TOPICS.map((t) => {
         const l = LESSONS[t.id]; const st = topicStats(t.id); const done = lessonRead(t.id);
@@ -870,6 +874,64 @@
     return `<div class="signlist">${Signs.list().filter((n) => Signs.group(n) === group).map((n) => `<figure>${Signs.svg(n, 64)}<figcaption>${esc(Signs.name(n))}</figcaption></figure>`).join('')}</div>`;
   }
 
+  /** Marks a lesson as read: XP the first time, and the plan task for it (also on earlier days, if it reopened). */
+  function markLessonRead(topic) {
+    const first = !S.lessons[topic]; S.lessons[topic] = Date.now(); if (first) addXP(30);
+    if (pendingTask && pendingTask.topic === topic) { markDone(pendingTask.key); pendingTask = null; }
+    else { const k = findTask('lesson', topic); if (k) markDone(k); }
+    // Earlier plan days whose task for this lesson reopened after an update count as done again.
+    PLAN.slice(0, planDay() - 1).forEach((d) => d.tasks.forEach((t, i) => { if (t.type === 'lesson' && t.topic === topic && !S.done[`${d.day}-${i}`]) markDone(`${d.day}-${i}`); }));
+    newBadges = []; checkBadges(); save();
+  }
+
+  /** One lesson's sections, pictures and sign lists. Shared by the lesson page and the book. */
+  function lessonBody(l, num = '', topic = '') {
+    return l.sections.map((s, i) => `<section class="lsec"${topic ? ` id="ch-${topic}-${i + 1}"` : ''}><h2>${num ? `<span class="secnum">${num}.${i + 1}</span> ` : ''}${esc(s.h)}</h2><div class="prose">${s.body}</div>
+        ${(s.pics || []).length ? `<div class="pics">${s.pics.map((p) => `<figure class="pic">${Scene.render(p)}${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}${s.signGroup ? signList(s.signGroup) : ''}</section>`).join('');
+  }
+
+  /** The whole theory as one book: every lesson is a chapter, with a table of contents. */
+  function viewBook() {
+    const chapters = TOPICS.filter((t) => LESSONS[t.id]);
+    const minutes = chapters.reduce((a, t) => a + (LESSONS[t.id].minutes || 15), 0);
+    const read = chapters.filter((t) => lessonRead(t.id)).length;
+    const at = S.bookAt && chapters.findIndex((t) => t.id === S.bookAt.id);
+    return `<article class="book">
+      <header class="pagehead"><p class="eyebrow"><a href="#lessons">${T('nav.lessons')}</a> · ${T('book.meta', { n: chapters.length, min: minutes, read })}</p><h1 class="large-title">${T('book.title')}</h1><p class="lede">${T('book.lede')}</p>
+        <div class="actions">${at > 0 ? `<button class="btn filled" data-act="chapter" data-topic="${chapters[at].id}">${T('book.continue', { n: at + 1, title: esc(LESSONS[chapters[at].id].title) })}</button>` : ''}<button class="btn plain" data-act="print">${T('book.print')}</button></div></header>
+      <nav class="card booktoc" aria-label="${T('book.contents')}"><h2>${T('book.contents')}</h2><ol>${chapters.map((t, i) => {
+        const l = LESSONS[t.id];
+        return `<li data-topic="${t.id}" class="${lessonRead(t.id) ? 'read' : ''}"><button class="toclink" data-act="chapter" data-topic="${t.id}"><span class="cnum">${i + 1}</span><span class="grow">${esc(l.title)}</span><span class="muted small">${l.minutes || 15} min</span>${icon('check', 'tocok')}</button>
+          <ol class="tocsecs">${l.sections.map((s, j) => `<li><button class="secklink" data-act="chapter" data-topic="${t.id}-${j + 1}">${i + 1}.${j + 1} ${esc(s.h)}</button></li>`).join('')}</ol></li>`;
+      }).join('')}</ol></nav>
+      ${chapters.map((t, i) => { const l = LESSONS[t.id]; return `<section class="chapter" id="ch-${t.id}" data-topic="${t.id}">
+        <header class="chapter-head">${topicTile(t.id, 48)}<p class="eyebrow">${T('book.chapter', { n: i + 1 })} · ${l.minutes || 15} min</p><h1 class="large-title">${esc(l.title)}</h1>${l.intro ? `<p class="lede">${esc(l.intro)}</p>` : ''}</header>
+        ${lessonBody(l, i + 1, t.id)}
+        <section class="card keyfacts"><h2>${T('lesson.keyFacts')}</h2><ul>${l.keyFacts.map((k) => `<li>${esc(k)}</li>`).join('')}</ul></section>
+        <div class="actions chapter-end">${lessonRead(t.id) ? `<span class="chip ok">${icon('check')}${T('book.chapterRead')}</span>` : `<button class="btn tinted" data-act="bookRead" data-topic="${t.id}">${T('book.markRead')}</button>`}
+          <button class="btn plain" data-act="quick" data-topics="${t.id}" data-n="10">${T('lesson.practiseTopic', { topic: esc(t.short) })}</button><a class="btn plain" href="#book">${T('book.toContents')}</a></div>
+      </section>`; }).join('')}
+    </article>`;
+  }
+
+  /** Scrolls the book to a chapter and remembers it, so the link can be shared or reloaded. */
+  function chapterTo(id) {
+    const el = document.getElementById('ch-' + id); if (!el) return;
+    el.scrollIntoView({ block: 'start' });
+    if (location.hash.slice(1) !== 'book-' + id) history.replaceState(null, '', '#book-' + id);
+  }
+
+  // Remember which chapter of the book you are reading, so "Continue" can bring you back.
+  let bookScrollT = null;
+  window.addEventListener('scroll', () => {
+    if (!route.startsWith('book') || bookScrollT) return;
+    bookScrollT = setTimeout(() => {
+      bookScrollT = null;
+      let cur = null; for (const c of document.querySelectorAll('.chapter')) if (c.getBoundingClientRect().top < 160) cur = c.dataset.topic;
+      if (cur && (!S.bookAt || S.bookAt.id !== cur)) { S.bookAt = { id: cur, t: Date.now() }; save(); }
+    }, 400);
+  }, { passive: true });
+
   function viewLesson(id) {
     const t = TOPIC[id]; const l = LESSONS[id];
     if (!t) return viewLessons();
@@ -878,8 +940,7 @@
     return `<article class="lesson">
       <header class="pagehead lesson-head">${topicTile(id, 56)}<p class="eyebrow"><a href="#lessons">${T('nav.lessons')}</a> · ${T('lesson.topicOf', { n: idx + 1 })} · ${l.minutes || 15} min</p><h1 class="large-title">${esc(l.title)}</h1>${l.intro ? `<p class="lede">${esc(l.intro)}</p>` : ''}</header>
       ${lessonStale(id) ? `<p class="note">${icon('lessons')} <span>${T('lesson.updatedNote')}</span></p>` : ''}
-      ${l.sections.map((s) => `<section class="lsec"><h2>${esc(s.h)}</h2><div class="prose">${s.body}</div>
-        ${(s.pics || []).length ? `<div class="pics">${s.pics.map((p) => `<figure class="pic">${Scene.render(p)}${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}${s.signGroup ? signList(s.signGroup) : ''}</section>`).join('')}
+      ${lessonBody(l)}
       <section class="card keyfacts"><h2>${T('lesson.keyFacts')}</h2><ul>${l.keyFacts.map((k) => `<li>${esc(k)}</li>`).join('')}</ul></section>
       <div class="actions">
         <button class="btn filled large" data-act="lessonDone" data-topic="${id}">${lessonRead(id) ? T('lesson.practiseThis') : T('lesson.markRead')}</button>
@@ -1154,14 +1215,17 @@
     else if (act === 'signdrill') startSession({ mode: 'practice', title: +b.dataset.n ? T('session.signDrill') : T('session.everySign'), items: pickSigns(+b.dataset.n) });
     else if (act === 'retryWrong') { const w = session.items.filter((x) => x.pick !== x.q.answer).map((x) => x.q); startSession({ mode: 'practice', title: T('session.retryMissed'), items: w }); }
     else if (act === 'lessonDone') {
-      const topic = b.dataset.topic; const first = !S.lessons[topic]; S.lessons[topic] = Date.now(); if (first) addXP(30);
-      if (pendingTask && pendingTask.topic === topic) { markDone(pendingTask.key); pendingTask = null; }
-      else { const k = findTask('lesson', topic); if (k) markDone(k); }
-      // Earlier plan days whose task for this lesson reopened after an update count as done again.
-      PLAN.slice(0, planDay() - 1).forEach((d) => d.tasks.forEach((t, i) => { if (t.type === 'lesson' && t.topic === topic && !S.done[`${d.day}-${i}`]) markDone(`${d.day}-${i}`); }));
-      newBadges = []; checkBadges(); save();
+      const topic = b.dataset.topic; markLessonRead(topic);
       startSession({ mode: 'practice', title: T('session.practiceTopics', { topics: TOPIC[topic].short }), items: pickPractice([topic], 10) });
     }
+    else if (act === 'bookRead') {
+      const topic = b.dataset.topic; markLessonRead(topic);
+      b.outerHTML = `<span class="chip ok">${icon('check')}${T('book.chapterRead')}</span>`;
+      const tocItem = document.querySelector(`.booktoc [data-topic="${topic}"]`); if (tocItem) tocItem.classList.add('read');
+      for (const x of newBadges) toast(T('badge.unlocked', { name: x.name }), 'trophy'); newBadges = [];
+    }
+    else if (act === 'chapter') chapterTo(b.dataset.topic);
+    else if (act === 'print') window.print();
     else if (act === 'factsDone') { if (pendingTask && pendingTask.facts) { markDone(pendingTask.key); pendingTask = null; checkBadges(); save(); } go('today'); }
     else if (act === 'flip') { const on = b.classList.toggle('on'); b.setAttribute('aria-expanded', on); }
     else if (act === 'revealAll') { document.querySelectorAll('.signcard').forEach((c) => { c.classList.add('on'); c.setAttribute('aria-expanded', 'true'); }); }

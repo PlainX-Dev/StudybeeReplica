@@ -591,3 +591,27 @@ input.text { font: inherit; font-size: 16px; padding: 0 14px; min-height: 44px; 
 .signlist figure { margin: 0; background: var(--surface); border-radius: var(--r); padding: 12px 8px 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; box-shadow: var(--shadow); }
 .signlist figure svg, .signlist figure img { width: 64px; height: auto; max-height: 64px; }
 .signlist figcaption { font-size: 12.5px; line-height: 1.3; text-align: center; color: var(--label); }
+
+/* ------------------------------------------------------------ theory book */
+.booktoc ol { list-style: none; margin: 0; padding: 0; }
+.booktoc > ol > li + li { border-top: 1px solid var(--sep); }
+.booktoc .toclink { display: flex; align-items: center; gap: 12px; width: 100%; font: inherit; font-weight: 600; color: var(--label); background: none; border: 0; padding: 12px 2px 4px; text-align: left; cursor: pointer; }
+.booktoc .toclink:hover .grow { color: var(--accent, #0a84ff); }
+.booktoc .cnum { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--fill, rgba(120,120,128,.16)); font-size: 13px; }
+.booktoc .tocok { width: 18px; height: 18px; color: #30d158; visibility: hidden; }
+.booktoc li.read .tocok { visibility: visible; }
+.booktoc .tocsecs { padding: 0 0 10px 40px; font-size: 13px; color: var(--label-2); line-height: 1.6; }
+.chapter { margin-top: 48px; padding-top: 28px; border-top: 2px solid var(--sep); scroll-margin-top: 12px; }
+.chapter-head { margin-bottom: 8px; }
+.secnum { color: var(--label-3); font-variant-numeric: tabular-nums; }
+.chip.ok { color: #248a3d; }
+@media print {
+  .sidebar, .tabbar, #tabs, .actions, .booktoc .tocok, #langSwitch, .toast, #celebrate { display: none !important; }
+  body, .main, #main { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+  .chapter { break-before: page; border: 0; margin: 0; }
+  .lsec, figure, .keyfacts { break-inside: avoid; }
+  .card { box-shadow: none !important; border: 1px solid #ddd; }
+}
+.booktoc .secklink { font: inherit; color: inherit; background: none; border: 0; padding: 1px 0; text-align: left; cursor: pointer; }
+.booktoc .secklink:hover { color: var(--accent, #0a84ff); text-decoration: underline; }
+.lsec { scroll-margin-top: 12px; }

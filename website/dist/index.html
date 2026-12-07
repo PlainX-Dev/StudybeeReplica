@@ -613,6 +613,30 @@ input.text { font: inherit; font-size: 16px; padding: 0 14px; min-height: 44px; 
 .signlist figure svg, .signlist figure img { width: 64px; height: auto; max-height: 64px; }
 .signlist figcaption { font-size: 12.5px; line-height: 1.3; text-align: center; color: var(--label); }
 
+/* ------------------------------------------------------------ theory book */
+.booktoc ol { list-style: none; margin: 0; padding: 0; }
+.booktoc > ol > li + li { border-top: 1px solid var(--sep); }
+.booktoc .toclink { display: flex; align-items: center; gap: 12px; width: 100%; font: inherit; font-weight: 600; color: var(--label); background: none; border: 0; padding: 12px 2px 4px; text-align: left; cursor: pointer; }
+.booktoc .toclink:hover .grow { color: var(--accent, #0a84ff); }
+.booktoc .cnum { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--fill, rgba(120,120,128,.16)); font-size: 13px; }
+.booktoc .tocok { width: 18px; height: 18px; color: #30d158; visibility: hidden; }
+.booktoc li.read .tocok { visibility: visible; }
+.booktoc .tocsecs { padding: 0 0 10px 40px; font-size: 13px; color: var(--label-2); line-height: 1.6; }
+.chapter { margin-top: 48px; padding-top: 28px; border-top: 2px solid var(--sep); scroll-margin-top: 12px; }
+.chapter-head { margin-bottom: 8px; }
+.secnum { color: var(--label-3); font-variant-numeric: tabular-nums; }
+.chip.ok { color: #248a3d; }
+@media print {
+  .sidebar, .tabbar, #tabs, .actions, .booktoc .tocok, #langSwitch, .toast, #celebrate { display: none !important; }
+  body, .main, #main { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+  .chapter { break-before: page; border: 0; margin: 0; }
+  .lsec, figure, .keyfacts { break-inside: avoid; }
+  .card { box-shadow: none !important; border: 1px solid #ddd; }
+}
+.booktoc .secklink { font: inherit; color: inherit; background: none; border: 0; padding: 1px 0; text-align: left; cursor: pointer; }
+.booktoc .secklink:hover { color: var(--accent, #0a84ff); text-decoration: underline; }
+.lsec { scroll-margin-top: 12px; }
+
 </style>
 </head>
 <body>
@@ -11012,6 +11036,17 @@ window.STRINGS = {
   // ---------------------------------------------------------------- lessons
   'lessons.read': { en: '{n} of 12 read', sv: '{n} av 12 lästa' },
   'lessons.lede': { en: 'One lesson per topic, with pictures and a key-facts box at the end. Read one, then practise it straight away.', sv: 'En lektion per område, med bilder och en faktaruta i slutet. Läs en och öva på den direkt.' },
+  'book.title': { en: 'Theory book', sv: 'Teoriboken' },
+  'book.cardSub': { en: 'All {n} lessons as chapters of one book, about {min} min. Read it from start to finish.', sv: 'Alla {n} lektioner som kapitel i en bok, cirka {min} min. Läs den från början till slut.' },
+  'book.meta': { en: '{n} chapters · about {min} min · {read} read', sv: '{n} kapitel · cirka {min} min · {read} lästa' },
+  'book.lede': { en: 'Everything the theory test asks about, in one place. Each chapter is one lesson, with its pictures, all the signs and a key-facts box at the end.', sv: 'Allt kunskapsprovet frågar om, på ett ställe. Varje kapitel är en lektion, med bilder, alla vägmärken och en faktaruta i slutet.' },
+  'book.contents': { en: 'Contents', sv: 'Innehåll' },
+  'book.chapter': { en: 'Chapter {n}', sv: 'Kapitel {n}' },
+  'book.continue': { en: 'Continue at chapter {n}: {title}', sv: 'Fortsätt i kapitel {n}: {title}' },
+  'book.print': { en: 'Print or save as PDF', sv: 'Skriv ut eller spara som PDF' },
+  'book.markRead': { en: 'Mark chapter as read', sv: 'Markera kapitlet som läst' },
+  'book.chapterRead': { en: 'Chapter read', sv: 'Kapitlet är läst' },
+  'book.toContents': { en: 'Back to contents', sv: 'Till innehållet' },
   'lessons.factsSub': { en: 'Every rule and number on one page. Read it on days 21, 24 and 30.', sv: 'Alla regler och siffror på en sida. Läs den dag 21, 24 och 30.' },
   'lessons.soon': { en: 'Coming soon', sv: 'Kommer snart' },
   'lessons.mastered': { en: '{n}% right last time', sv: '{n} % rätt senast' },
@@ -11583,7 +11618,7 @@ window.STRINGS = {
   const NAV = ['today', 'plan', 'lessons', 'practice', 'mock', 'mistakes', 'signs', 'progress'].map((id) => [id, T(`nav.${id}`), id]);
   const TABS = ['today', 'plan', 'lessons', 'practice', 'progress'];
   function activeSection() {
-    if (route.startsWith('lesson-') || route === 'facts') return 'lessons';
+    if (route.startsWith('lesson-') || route === 'facts' || route.startsWith('book')) return 'lessons';
     if (route.startsWith('day-')) return 'plan';
     if (route === 'quiz') return session && session.mode === 'mock' ? 'mock' : 'practice';
     return route;
@@ -11612,6 +11647,7 @@ window.STRINGS = {
     else if (route === 'lessons') html = viewLessons();
     else if (route.startsWith('lesson-')) html = viewLesson(route.slice(7));
     else if (route === 'facts') html = viewFacts();
+    else if (route === 'book' || route.startsWith('book-')) html = viewBook();
     else if (route === 'practice') html = viewPractice();
     else if (route === 'quiz') html = session ? viewQuiz() : viewPractice();
     else if (route === 'mock') html = viewMockIntro();
@@ -11621,6 +11657,7 @@ window.STRINGS = {
     else html = viewToday();
     main.innerHTML = html;
     main.classList.remove('enter'); void main.offsetWidth; main.classList.add('enter');
+    if (route.startsWith('book-')) requestAnimationFrame(() => chapterTo(route.slice(5)));
     if (route === 'quiz' && session && session.mode === 'mock' && !session.finished) tickTimer();
     if (celebrate && route !== 'quiz') showCelebrate();
     if (newBadges.length && !(route === 'quiz' && session && session.finished)) { for (const b of newBadges) toast(T('badge.unlocked', { name: b.name }), 'trophy'); newBadges = []; }
@@ -11753,6 +11790,7 @@ window.STRINGS = {
     for (const [d, r] of Object.entries(b.days || {})) { const o = m.days[d] || { a: 0, r: 0, t: 0 }; m.days[d] = { a: Math.max(o.a, r.a), r: Math.max(o.r, r.r), t: Math.max(o.t, r.t) }; }
     m.badges = { ...b.badges, ...a.badges };
     for (const k of ['xp', 'best', 'maxCombo']) m[k] = Math.max(a[k] || 0, b[k] || 0);
+    m.bookAt = ((b.bookAt || {}).t || 0) > ((a.bookAt || {}).t || 0) ? b.bookAt : a.bookAt || null;
     m.epoch = a.epoch || b.epoch; m.epochAt = Math.max(a.epochAt || 0, b.epochAt || 0);
     return m;
   }
@@ -12015,6 +12053,7 @@ window.STRINGS = {
   function viewLessons() {
     const read = TOPICS.filter((t) => lessonRead(t.id)).length;
     return `<header class="pagehead"><p class="eyebrow">${T('lessons.read', { n: read })}</p><h1 class="large-title">${T('nav.lessons')}</h1><p class="lede">${T('lessons.lede')}</p></header>
+      <a class="card feature" href="#book"><span class="tile" style="--tile:#0a84ff;--s:44px"><span style="color:#fff">${icon('lessons')}</span></span><div><b>${T('book.title')}</b><span class="muted">${T('book.cardSub', { n: TOPICS.filter((t) => LESSONS[t.id]).length, min: TOPICS.reduce((a, t) => a + ((LESSONS[t.id] || {}).minutes || 0), 0) })}</span></div>${icon('chevron', 'chev')}</a>
       <a class="card feature" href="#facts"><span class="tile" style="--tile:#34c759;--s:44px"><span style="color:#fff">${icon('lessons')}</span></span><div><b>${T('task.factsSheet')}</b><span class="muted">${T('lessons.factsSub')}</span></div>${icon('chevron', 'chev')}</a>
       <ul class="group">${TOPICS.map((t) => {
         const l = LESSONS[t.id]; const st = topicStats(t.id); const done = lessonRead(t.id);
@@ -12029,6 +12068,64 @@ window.STRINGS = {
     return `<div class="signlist">${Signs.list().filter((n) => Signs.group(n) === group).map((n) => `<figure>${Signs.svg(n, 64)}<figcaption>${esc(Signs.name(n))}</figcaption></figure>`).join('')}</div>`;
   }
 
+  /** Marks a lesson as read: XP the first time, and the plan task for it (also on earlier days, if it reopened). */
+  function markLessonRead(topic) {
+    const first = !S.lessons[topic]; S.lessons[topic] = Date.now(); if (first) addXP(30);
+    if (pendingTask && pendingTask.topic === topic) { markDone(pendingTask.key); pendingTask = null; }
+    else { const k = findTask('lesson', topic); if (k) markDone(k); }
+    // Earlier plan days whose task for this lesson reopened after an update count as done again.
+    PLAN.slice(0, planDay() - 1).forEach((d) => d.tasks.forEach((t, i) => { if (t.type === 'lesson' && t.topic === topic && !S.done[`${d.day}-${i}`]) markDone(`${d.day}-${i}`); }));
+    newBadges = []; checkBadges(); save();
+  }
+
+  /** One lesson's sections, pictures and sign lists. Shared by the lesson page and the book. */
+  function lessonBody(l, num = '', topic = '') {
+    return l.sections.map((s, i) => `<section class="lsec"${topic ? ` id="ch-${topic}-${i + 1}"` : ''}><h2>${num ? `<span class="secnum">${num}.${i + 1}</span> ` : ''}${esc(s.h)}</h2><div class="prose">${s.body}</div>
+        ${(s.pics || []).length ? `<div class="pics">${s.pics.map((p) => `<figure class="pic">${Scene.render(p)}${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}${s.signGroup ? signList(s.signGroup) : ''}</section>`).join('');
+  }
+
+  /** The whole theory as one book: every lesson is a chapter, with a table of contents. */
+  function viewBook() {
+    const chapters = TOPICS.filter((t) => LESSONS[t.id]);
+    const minutes = chapters.reduce((a, t) => a + (LESSONS[t.id].minutes || 15), 0);
+    const read = chapters.filter((t) => lessonRead(t.id)).length;
+    const at = S.bookAt && chapters.findIndex((t) => t.id === S.bookAt.id);
+    return `<article class="book">
+      <header class="pagehead"><p class="eyebrow"><a href="#lessons">${T('nav.lessons')}</a> · ${T('book.meta', { n: chapters.length, min: minutes, read })}</p><h1 class="large-title">${T('book.title')}</h1><p class="lede">${T('book.lede')}</p>
+        <div class="actions">${at > 0 ? `<button class="btn filled" data-act="chapter" data-topic="${chapters[at].id}">${T('book.continue', { n: at + 1, title: esc(LESSONS[chapters[at].id].title) })}</button>` : ''}<button class="btn plain" data-act="print">${T('book.print')}</button></div></header>
+      <nav class="card booktoc" aria-label="${T('book.contents')}"><h2>${T('book.contents')}</h2><ol>${chapters.map((t, i) => {
+        const l = LESSONS[t.id];
+        return `<li data-topic="${t.id}" class="${lessonRead(t.id) ? 'read' : ''}"><button class="toclink" data-act="chapter" data-topic="${t.id}"><span class="cnum">${i + 1}</span><span class="grow">${esc(l.title)}</span><span class="muted small">${l.minutes || 15} min</span>${icon('check', 'tocok')}</button>
+          <ol class="tocsecs">${l.sections.map((s, j) => `<li><button class="secklink" data-act="chapter" data-topic="${t.id}-${j + 1}">${i + 1}.${j + 1} ${esc(s.h)}</button></li>`).join('')}</ol></li>`;
+      }).join('')}</ol></nav>
+      ${chapters.map((t, i) => { const l = LESSONS[t.id]; return `<section class="chapter" id="ch-${t.id}" data-topic="${t.id}">
+        <header class="chapter-head">${topicTile(t.id, 48)}<p class="eyebrow">${T('book.chapter', { n: i + 1 })} · ${l.minutes || 15} min</p><h1 class="large-title">${esc(l.title)}</h1>${l.intro ? `<p class="lede">${esc(l.intro)}</p>` : ''}</header>
+        ${lessonBody(l, i + 1, t.id)}
+        <section class="card keyfacts"><h2>${T('lesson.keyFacts')}</h2><ul>${l.keyFacts.map((k) => `<li>${esc(k)}</li>`).join('')}</ul></section>
+        <div class="actions chapter-end">${lessonRead(t.id) ? `<span class="chip ok">${icon('check')}${T('book.chapterRead')}</span>` : `<button class="btn tinted" data-act="bookRead" data-topic="${t.id}">${T('book.markRead')}</button>`}
+          <button class="btn plain" data-act="quick" data-topics="${t.id}" data-n="10">${T('lesson.practiseTopic', { topic: esc(t.short) })}</button><a class="btn plain" href="#book">${T('book.toContents')}</a></div>
+      </section>`; }).join('')}
+    </article>`;
+  }
+
+  /** Scrolls the book to a chapter and remembers it, so the link can be shared or reloaded. */
+  function chapterTo(id) {
+    const el = document.getElementById('ch-' + id); if (!el) return;
+    el.scrollIntoView({ block: 'start' });
+    if (location.hash.slice(1) !== 'book-' + id) history.replaceState(null, '', '#book-' + id);
+  }
+
+  // Remember which chapter of the book you are reading, so "Continue" can bring you back.
+  let bookScrollT = null;
+  window.addEventListener('scroll', () => {
+    if (!route.startsWith('book') || bookScrollT) return;
+    bookScrollT = setTimeout(() => {
+      bookScrollT = null;
+      let cur = null; for (const c of document.querySelectorAll('.chapter')) if (c.getBoundingClientRect().top < 160) cur = c.dataset.topic;
+      if (cur && (!S.bookAt || S.bookAt.id !== cur)) { S.bookAt = { id: cur, t: Date.now() }; save(); }
+    }, 400);
+  }, { passive: true });
+
   function viewLesson(id) {
     const t = TOPIC[id]; const l = LESSONS[id];
     if (!t) return viewLessons();
@@ -12037,8 +12134,7 @@ window.STRINGS = {
     return `<article class="lesson">
       <header class="pagehead lesson-head">${topicTile(id, 56)}<p class="eyebrow"><a href="#lessons">${T('nav.lessons')}</a> · ${T('lesson.topicOf', { n: idx + 1 })} · ${l.minutes || 15} min</p><h1 class="large-title">${esc(l.title)}</h1>${l.intro ? `<p class="lede">${esc(l.intro)}</p>` : ''}</header>
       ${lessonStale(id) ? `<p class="note">${icon('lessons')} <span>${T('lesson.updatedNote')}</span></p>` : ''}
-      ${l.sections.map((s) => `<section class="lsec"><h2>${esc(s.h)}</h2><div class="prose">${s.body}</div>
-        ${(s.pics || []).length ? `<div class="pics">${s.pics.map((p) => `<figure class="pic">${Scene.render(p)}${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}${s.signGroup ? signList(s.signGroup) : ''}</section>`).join('')}
+      ${lessonBody(l)}
       <section class="card keyfacts"><h2>${T('lesson.keyFacts')}</h2><ul>${l.keyFacts.map((k) => `<li>${esc(k)}</li>`).join('')}</ul></section>
       <div class="actions">
         <button class="btn filled large" data-act="lessonDone" data-topic="${id}">${lessonRead(id) ? T('lesson.practiseThis') : T('lesson.markRead')}</button>
@@ -12313,14 +12409,17 @@ window.STRINGS = {
     else if (act === 'signdrill') startSession({ mode: 'practice', title: +b.dataset.n ? T('session.signDrill') : T('session.everySign'), items: pickSigns(+b.dataset.n) });
     else if (act === 'retryWrong') { const w = session.items.filter((x) => x.pick !== x.q.answer).map((x) => x.q); startSession({ mode: 'practice', title: T('session.retryMissed'), items: w }); }
     else if (act === 'lessonDone') {
-      const topic = b.dataset.topic; const first = !S.lessons[topic]; S.lessons[topic] = Date.now(); if (first) addXP(30);
-      if (pendingTask && pendingTask.topic === topic) { markDone(pendingTask.key); pendingTask = null; }
-      else { const k = findTask('lesson', topic); if (k) markDone(k); }
-      // Earlier plan days whose task for this lesson reopened after an update count as done again.
-      PLAN.slice(0, planDay() - 1).forEach((d) => d.tasks.forEach((t, i) => { if (t.type === 'lesson' && t.topic === topic && !S.done[`${d.day}-${i}`]) markDone(`${d.day}-${i}`); }));
-      newBadges = []; checkBadges(); save();
+      const topic = b.dataset.topic; markLessonRead(topic);
       startSession({ mode: 'practice', title: T('session.practiceTopics', { topics: TOPIC[topic].short }), items: pickPractice([topic], 10) });
     }
+    else if (act === 'bookRead') {
+      const topic = b.dataset.topic; markLessonRead(topic);
+      b.outerHTML = `<span class="chip ok">${icon('check')}${T('book.chapterRead')}</span>`;
+      const tocItem = document.querySelector(`.booktoc [data-topic="${topic}"]`); if (tocItem) tocItem.classList.add('read');
+      for (const x of newBadges) toast(T('badge.unlocked', { name: x.name }), 'trophy'); newBadges = [];
+    }
+    else if (act === 'chapter') chapterTo(b.dataset.topic);
+    else if (act === 'print') window.print();
     else if (act === 'factsDone') { if (pendingTask && pendingTask.facts) { markDone(pendingTask.key); pendingTask = null; checkBadges(); save(); } go('today'); }
     else if (act === 'flip') { const on = b.classList.toggle('on'); b.setAttribute('aria-expanded', on); }
     else if (act === 'revealAll') { document.querySelectorAll('.signcard').forEach((c) => { c.classList.add('on'); c.setAttribute('aria-expanded', 'true'); }); }
