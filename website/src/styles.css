@@ -585,3 +585,9 @@ input.text { font: inherit; font-size: 16px; padding: 0 14px; min-height: 44px; 
 .photo small a { color: inherit; text-decoration: underline; }
 .photo:not(.fail) + .photo-fallback, .photo.fail { display: none; }
 @media (max-width: 640px) { .qpic .photo img { max-height: 34svh; width: auto; max-width: 100%; margin: 0 auto; object-fit: contain; } }
+
+/* every sign in a group, with its name, inside the Signs lesson */
+.signlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; margin-top: 14px; }
+.signlist figure { margin: 0; background: var(--surface); border-radius: var(--r); padding: 12px 8px 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; box-shadow: var(--shadow); }
+.signlist figure svg, .signlist figure img { width: 64px; height: auto; max-height: 64px; }
+.signlist figcaption { font-size: 12.5px; line-height: 1.3; text-align: center; color: var(--label); }

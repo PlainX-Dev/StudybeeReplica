@@ -11,7 +11,8 @@ LESSONS.vehicle = {
         '<li>Vehicles with seats for <strong>at most 8 passengers</strong> besides the driver.</li>' +
         '<li>With a <strong>light trailer</strong> (total weight at most <strong>750 kg</strong>), behind any car you may drive.</li>' +
         '<li>With a <strong>heavier trailer</strong>, if the combined total weight of car + trailer is <strong>at most 3,500 kg</strong>.</li></ul>' +
-        '<p>For heavier combinations you need <strong>B96</strong> (combination up to 4,250 kg) or <strong>BE</strong>. The car\'s registration must also allow it to tow the trailer.</p>',
+        '<p>For heavier combinations you need <strong>B96</strong> (combination up to 4,250 kg) or <strong>BE</strong>. The car\'s registration must also allow it to tow the trailer.</p>' +
+        '<p>Example: a car with a total weight of 1,900 kg and a trailer with a total weight of 1,400 kg make <strong>3,300 kg</strong> together. That is not more than 3,500 kg, so a B licence is enough. With a 2,600 kg trailer the total would be 4,500 kg, which needs BE.</p>',
     },
     {
       h: 'The probationary period (prövotid)',

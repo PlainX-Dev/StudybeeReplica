@@ -865,6 +865,11 @@
       }).join('')}</ul>`;
   }
 
+  /** Every sign in one group with its name: the lesson's answer to each "What does this sign mean?" question. */
+  function signList(group) {
+    return `<div class="signlist">${Signs.list().filter((n) => Signs.group(n) === group).map((n) => `<figure>${Signs.svg(n, 64)}<figcaption>${esc(Signs.name(n))}</figcaption></figure>`).join('')}</div>`;
+  }
+
   function viewLesson(id) {
     const t = TOPIC[id]; const l = LESSONS[id];
     if (!t) return viewLessons();
@@ -874,7 +879,7 @@
       <header class="pagehead lesson-head">${topicTile(id, 56)}<p class="eyebrow"><a href="#lessons">${T('nav.lessons')}</a> · ${T('lesson.topicOf', { n: idx + 1 })} · ${l.minutes || 15} min</p><h1 class="large-title">${esc(l.title)}</h1>${l.intro ? `<p class="lede">${esc(l.intro)}</p>` : ''}</header>
       ${lessonStale(id) ? `<p class="note">${icon('lessons')} <span>${T('lesson.updatedNote')}</span></p>` : ''}
       ${l.sections.map((s) => `<section class="lsec"><h2>${esc(s.h)}</h2><div class="prose">${s.body}</div>
-        ${(s.pics || []).length ? `<div class="pics">${s.pics.map((p) => `<figure class="pic">${Scene.render(p)}${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}</section>`).join('')}
+        ${(s.pics || []).length ? `<div class="pics">${s.pics.map((p) => `<figure class="pic">${Scene.render(p)}${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}${s.signGroup ? signList(s.signGroup) : ''}</section>`).join('')}
       <section class="card keyfacts"><h2>${T('lesson.keyFacts')}</h2><ul>${l.keyFacts.map((k) => `<li>${esc(k)}</li>`).join('')}</ul></section>
       <div class="actions">
         <button class="btn filled large" data-act="lessonDone" data-topic="${id}">${lessonRead(id) ? T('lesson.practiseThis') : T('lesson.markRead')}</button>

@@ -607,6 +607,12 @@ input.text { font: inherit; font-size: 16px; padding: 0 14px; min-height: 44px; 
 .photo:not(.fail) + .photo-fallback, .photo.fail { display: none; }
 @media (max-width: 640px) { .qpic .photo img { max-height: 34svh; width: auto; max-width: 100%; margin: 0 auto; object-fit: contain; } }
 
+/* every sign in a group, with its name, inside the Signs lesson */
+.signlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; margin-top: 14px; }
+.signlist figure { margin: 0; background: var(--surface); border-radius: var(--r); padding: 12px 8px 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; box-shadow: var(--shadow); }
+.signlist figure svg, .signlist figure img { width: 64px; height: auto; max-height: 64px; }
+.signlist figcaption { font-size: 12.5px; line-height: 1.3; text-align: center; color: var(--label); }
+
 </style>
 </head>
 <body>
@@ -6605,7 +6611,7 @@ LESSONS.roads = {
         '<li>The sign showing a <strong>steam train</strong>: level crossing <strong>without barriers</strong>. There may be no warning lights either, so slow down, <strong>look and listen</strong> in both directions, and stop if a train is coming.</li>' +
         '<li>At the crossing itself stands the <strong>cross sign</strong> (kryssmärke), a white X with a red border. A <strong>double cross</strong> means there is <strong>more than one track</strong>: another train may come after the first.</li></ul>' +
         '<p>When the <strong>red lights flash</strong> or the barriers start to move, <strong>stop</strong>. Never try to beat the barriers or drive around them. Wait until the barriers are fully up and the lights have gone out.</p>' +
-        '<p><strong>Never stop on the tracks.</strong> Only drive onto a crossing if there is room for your whole car on the other side.</p>' +
+        '<p><strong>Never stop on the tracks.</strong> Only drive onto a crossing if there is room for your whole car on the other side. You may not <strong>park</strong> within <strong>30 m</strong> of a level crossing.</p>' +
         '<p>If your car gets <strong>stuck on the tracks</strong>: get everyone out and <strong>well away from the railway at once</strong>. Then call <strong>112</strong>, or the number shown at the crossing, so trains can be stopped.</p>',
       pics: [{ signs: ['w-level-crossing-gates', 'w-level-crossing'] }],
     },
@@ -6627,7 +6633,7 @@ LESSONS.roads = {
     'Passing place (M): use the one on your side; never park in it.',
     'Hit a large wild animal: report it to the police and mark the place.',
     'Long steep downhill: lower gear and engine braking. Constant footbrake can overheat the brakes.',
-    'Level crossing: never stop on the tracks; stop when red lights flash. Stuck? Everyone out and away, then call 112.',
+    'Level crossing: never stop on the tracks; stop when red lights flash. No parking within 30 m. Stuck? Everyone out and away, then call 112.',
     'Tunnel fire: engine off, key left in the car, walk to the emergency exit.',
     "Yellow road markings are temporary (for example at roadworks) and apply instead of the white ones.",
   ],
@@ -6637,7 +6643,7 @@ LESSONS.roads = {
 <script>/* lessons/signs.js */
 LESSONS.signs = {
   title: 'Road signs and road markings',
-  minutes: 27,
+  minutes: 50,
   updated: '2026-10-22T14:00:00Z',
   intro: 'Signs and markings tell you what you must do, what you must not do and what lies ahead. On the test you must recognise them quickly, so learn the shapes and colours first and the details second.',
   sections: [
@@ -6686,6 +6692,65 @@ LESSONS.signs = {
         'Where no speed limit is signed, the basic limit is <strong>50 km/h</strong> in built-up areas and <strong>70 km/h</strong> outside them. ' +
         'The <strong>M</strong> sign marks a passing place on a narrow road; never park there.</p>',
       pics: [{ signs: ['pedestrian-zone', 'meeting-place', 'ped-crossing', 'bike-crossing'], labels: ['Walking-pace zone', 'Passing place', 'Pedestrian crossing', 'Cycle crossing'] }],
+    },
+    {
+      h: "Every warning sign",
+      body: "<p>Warning signs are <strong>triangles pointing up</strong>, with a red border and a yellow face. They tell you about a danger ahead, such as a bend, a junction, animals, children or a level crossing. They do not change the rules by themselves: slow down and be ready for what the sign shows.</p>" +
+        "<p>A plate under the sign can say how far away the danger is, or how long the stretch is. Learn every sign below: on the test you are shown one and asked what it means.</p>",
+      signGroup: "Warning signs",
+    },
+    {
+      h: "Every priority sign",
+      body: "<p>Priority signs tell you <strong>who gives way</strong>: at the next junction (give way, stop, priority road) or on a narrow stretch where only one direction fits at a time.</p>",
+      signGroup: "Priority signs",
+    },
+    {
+      h: "Every prohibition sign",
+      body: "<p>Prohibition signs are mostly <strong>round with a red border</strong>. They tell you what you <strong>must not do</strong>: drive in, turn, overtake, stop or park, drive faster than the limit, or drive a vehicle that is too heavy, wide, high or long. Many apply only to certain vehicles, shown by the symbol.</p>" +
+        "<p>The same sign with the symbol <strong>greyed out and crossed by black diagonal lines</strong> marks where the ban <strong>ends</strong>.</p>",
+      signGroup: "Prohibition signs",
+    },
+    {
+      h: "Every mandatory sign",
+      body: "<p>Mandatory signs are <strong>round and blue</strong>. They tell you what you <strong>must do</strong>: which way to drive, which side of an island to pass, or that a path or lane is only for certain road users, such as a cycle path or a footpath.</p>",
+      signGroup: "Mandatory signs",
+    },
+    {
+      h: "Every information sign",
+      body: "<p>Information signs (anvisningsmärken) are mostly <strong>blue rectangles</strong>. They mark special roads and places and the rules that come with them: motorway, expressway, built-up area, one-way road, pedestrian street, walking-pace zone, bus stop, parking and more. A sign with a red diagonal bar marks where the road type or zone <strong>ends</strong>.</p>",
+      signGroup: "Information signs",
+    },
+    {
+      h: "Every direction sign",
+      body: "<p>Direction signs (vägvisning) <strong>show the way</strong>: to places and roads, which lane to use before a junction, where lanes are added or end, junction numbers, road numbers and diversions.</p>",
+      signGroup: "Direction signs",
+    },
+    {
+      h: "Every service and tourist sign",
+      body: "<p>Service signs point to things you may need on the way, such as <strong>fuel, charging, rest areas, food, toilets and places to stay</strong>. Tourist signs show sights and tourist routes.</p>",
+      signGroup: "Service and tourist signs",
+    },
+    {
+      h: "Every supplementary plate",
+      body: "<p>A supplementary plate (tilläggstavla) is a white plate <strong>under a sign</strong>. It limits or explains that sign: the distance to what the sign shows, how long the stretch is, which times or days it applies, which vehicles it applies to, a fee, a parking disc or a time limit for parking. A plate only applies to the sign it is under.</p>",
+      signGroup: "Supplementary plates",
+    },
+    {
+      h: "Every traffic signal",
+      body: "<p><strong>Red</strong>: stop. <strong>Red and yellow</strong>: green is coming, but wait. <strong>Green</strong>: drive if the way is clear. <strong>Yellow</strong>: stop, unless you are too close to stop safely. <strong>Flashing yellow</strong>: the lights are not controlling traffic, so follow the signs and take extra care.</p>" +
+        "<p>Signals with an <strong>S</strong> or a bar are for buses and trams. Lane signals over the road show whether a lane is open: a <strong>red cross</strong> means the lane is closed to you. <strong>Flashing red lights</strong>, for example at a level crossing or a bridge that opens, mean stop.</p>",
+      signGroup: "Traffic signals",
+    },
+    {
+      h: "Every road marking",
+      body: "<p>Road markings are lines and symbols on the road. <strong>Lines along the road</strong> divide lanes and show where you may cross: dashed lines may be crossed, a solid line may not. <strong>Lines across the road</strong> show where to stop or give way, and where pedestrians and cyclists cross. Arrows and symbols show which way a lane goes and who it is for.</p>" +
+        "<p><strong>Yellow</strong> markings are either temporary (they apply instead of the white ones, for example at roadworks) or ban stopping and parking along the kerb.</p>",
+      signGroup: "Road markings",
+    },
+    {
+      h: "Every other traffic device",
+      body: "<p>Marker arrows, posts, barriers and closures show the <strong>line of the road</strong> in a sharp bend, an <strong>obstacle</strong> you must pass, or that a road or lane is <strong>closed</strong>.</p>",
+      signGroup: "Other traffic devices",
     },
   ],
   keyFacts: [
@@ -6885,7 +6950,8 @@ LESSONS.vehicle = {
         '<li>Vehicles with seats for <strong>at most 8 passengers</strong> besides the driver.</li>' +
         '<li>With a <strong>light trailer</strong> (total weight at most <strong>750 kg</strong>), behind any car you may drive.</li>' +
         '<li>With a <strong>heavier trailer</strong>, if the combined total weight of car + trailer is <strong>at most 3,500 kg</strong>.</li></ul>' +
-        '<p>For heavier combinations you need <strong>B96</strong> (combination up to 4,250 kg) or <strong>BE</strong>. The car\'s registration must also allow it to tow the trailer.</p>',
+        '<p>For heavier combinations you need <strong>B96</strong> (combination up to 4,250 kg) or <strong>BE</strong>. The car\'s registration must also allow it to tow the trailer.</p>' +
+        '<p>Example: a car with a total weight of 1,900 kg and a trailer with a total weight of 1,400 kg make <strong>3,300 kg</strong> together. That is not more than 3,500 kg, so a B licence is enough. With a 2,600 kg trailer the total would be 4,500 kg, which needs BE.</p>',
     },
     {
       h: 'The probationary period (prövotid)',
@@ -7517,7 +7583,7 @@ SV.lessons.roads = {
         '<li>Märket med ett <strong>ånglok</strong>: plankorsning <strong>utan bommar</strong>. Det kan också saknas ljussignaler, så sänk farten, <strong>titta och lyssna</strong> åt båda hållen och stanna om ett tåg kommer.</li>' +
         '<li>Vid själva korsningen står <strong>kryssmärket</strong>, ett vitt kryss med röd kant. Ett <strong>dubbelt kryss</strong> betyder att det finns <strong>mer än ett spår</strong>: ett tåg till kan komma efter det första.</li></ul>' +
         '<p>När de <strong>röda ljusen blinkar</strong> eller bommarna börjar röra sig ska du <strong>stanna</strong>. Försök aldrig hinna före bommarna och kör aldrig runt dem. Vänta tills bommarna är helt uppe och ljusen har slocknat.</p>' +
-        '<p><strong>Stanna aldrig på spåret.</strong> Kör bara ut på en plankorsning om det finns plats för hela bilen på andra sidan.</p>' +
+        '<p><strong>Stanna aldrig på spåret.</strong> Kör bara ut på en plankorsning om det finns plats för hela bilen på andra sidan. Du får inte <strong>parkera</strong> inom <strong>30 meter</strong> från en plankorsning.</p>' +
         '<p>Om bilen <strong>fastnar på spåret</strong>: få ut alla och <strong>långt bort från järnvägen direkt</strong>. Ring sedan <strong>112</strong>, eller numret som står vid korsningen, så att tågen kan stoppas.</p>',
     },
     {
@@ -7538,7 +7604,7 @@ SV.lessons.roads = {
     'Mötesplats (M): använd den på din sida; parkera aldrig där.',
     'Kör du på ett stort vilt djur: anmäl det till polisen och märk ut platsen.',
     'Lång, brant nedförsbacke: lägre växel och motorbroms. Att bromsa hela tiden med fotbromsen kan överhetta bromsarna.',
-    'Plankorsning: stanna aldrig på spåret; stanna när de röda ljusen blinkar. Fast? Alla ut och bort, ring sedan 112.',
+    'Plankorsning: stanna aldrig på spåret; stanna när de röda ljusen blinkar. Ingen parkering inom 30 m. Fast? Alla ut och bort, ring sedan 112.',
     'Brand i tunnel: stäng av motorn, lämna nyckeln i bilen och gå till nödutgången.',
     "Gula vägmarkeringar är tillfälliga (till exempel vid vägarbete) och gäller i stället för de vita.",
   ],
@@ -7590,6 +7656,54 @@ SV.lessons.signs = {
       body: '<p>I ett <strong>gångfartsområde</strong> kör du i gångfart, har väjningsplikt mot gående och parkerar bara där det är markerat. ' +
         'Där ingen hastighetsbegränsning är skyltad är bashastigheten <strong>50 km/h</strong> inom tättbebyggt område och <strong>70 km/h</strong> utanför. ' +
         'Märket <strong>M</strong> visar en mötesplats på en smal väg; parkera aldrig där.</p>',
+    },
+    {
+      h: "Alla varningsmärken",
+      body: "<p>Varningsmärken är <strong>trianglar med spetsen uppåt</strong>, med röd kant och gul botten. De varnar för en fara längre fram, till exempel en kurva, en korsning, djur, barn eller en plankorsning. De ändrar inte reglerna i sig: sänk farten och var beredd på det märket visar.</p>" +
+        "<p>En tilläggstavla under märket kan visa hur långt det är till faran eller hur lång sträckan är. Lär dig alla märken nedan: på provet visas ett märke och du får svara på vad det betyder.</p>",
+    },
+    {
+      h: "Alla väjningspliktsmärken",
+      body: "<p>Väjningspliktsmärken visar <strong>vem som ska lämna företräde</strong>: i nästa korsning (väjningsplikt, stopplikt, huvudled) eller på en smal sträcka där bara en riktning får plats åt gången.</p>",
+    },
+    {
+      h: "Alla förbudsmärken",
+      body: "<p>Förbudsmärken är oftast <strong>runda med röd kant</strong>. De visar vad du <strong>inte får göra</strong>: köra in, svänga, köra om, stanna eller parkera, köra fortare än gränsen, eller köra ett fordon som är för tungt, brett, högt eller långt. Många gäller bara vissa fordon, som symbolen visar.</p>" +
+        "<p>Samma märke med symbolen <strong>i grått, överstruken med svarta snedstreck</strong>, visar var förbudet <strong>upphör</strong>.</p>",
+    },
+    {
+      h: "Alla påbudsmärken",
+      body: "<p>Påbudsmärken är <strong>runda och blå</strong>. De visar vad du <strong>måste göra</strong>: vilket håll du ska köra, vilken sida av en refug du ska passera, eller att en bana eller ett körfält bara är för vissa trafikanter, till exempel en cykelbana eller en gångbana.</p>",
+    },
+    {
+      h: "Alla anvisningsmärken",
+      body: "<p>Anvisningsmärken är oftast <strong>blå rektanglar</strong>. De märker ut särskilda vägar och platser och de regler som hör till dem: motorväg, motortrafikled, tättbebyggt område, enkelriktad väg, gågata, gångfartsområde, busshållplats, parkering med mera. Ett märke med rött snedstreck visar var vägtypen eller zonen <strong>upphör</strong>.</p>",
+    },
+    {
+      h: "All vägvisning",
+      body: "<p>Vägvisningsmärken <strong>visar vägen</strong>: till orter och vägar, vilket körfält du ska välja före en korsning, var körfält tillkommer eller upphör, trafikplatsnummer, vägnummer och omledningar.</p>",
+    },
+    {
+      h: "Alla serviceskyltar och turistskyltar",
+      body: "<p>Serviceskyltar visar vägen till sådant du kan behöva under resan, till exempel <strong>drivmedel, laddning, rastplatser, mat, toaletter och övernattning</strong>. Turistskyltar visar sevärdheter och turistvägar.</p>",
+    },
+    {
+      h: "Alla tilläggstavlor",
+      body: "<p>En tilläggstavla är en vit skylt <strong>under ett märke</strong>. Den begränsar eller förklarar märket: avståndet till det märket visar, hur lång sträckan är, vilka tider eller dagar det gäller, vilka fordon det gäller, en avgift, parkeringsskiva eller hur länge du får parkera. En tilläggstavla gäller bara det märke den sitter under.</p>",
+    },
+    {
+      h: "Alla trafiksignaler",
+      body: "<p><strong>Rött</strong>: stopp. <strong>Rött och gult</strong>: grönt kommer snart, men vänta. <strong>Grönt</strong>: kör om vägen är fri. <strong>Gult</strong>: stanna, om du inte är för nära för att kunna stanna säkert. <strong>Blinkande gult</strong>: signalerna reglerar inte trafiken, så följ vägmärkena och var extra försiktig.</p>" +
+        "<p>Signaler med ett <strong>S</strong> eller ett streck är för bussar och spårvagnar. Körfältssignaler ovanför vägen visar om ett körfält är öppet: ett <strong>rött kryss</strong> betyder att körfältet är stängt för dig. <strong>Blinkande röda ljus</strong>, till exempel vid en plankorsning eller en öppningsbar bro, betyder stopp.</p>",
+    },
+    {
+      h: "Alla vägmarkeringar",
+      body: "<p>Vägmarkeringar är linjer och symboler på vägen. <strong>Linjer längs vägen</strong> skiljer körfält åt och visar var du får korsa: streckade linjer får du korsa, en heldragen linje får du inte. <strong>Linjer tvärs över vägen</strong> visar var du ska stanna eller lämna företräde, och var gående och cyklister korsar. Pilar och symboler visar vart ett körfält går och vem det är till för.</p>" +
+        "<p><strong>Gula</strong> markeringar är antingen tillfälliga (de gäller i stället för de vita, till exempel vid vägarbete) eller förbjuder stannande och parkering längs kanten.</p>",
+    },
+    {
+      h: "Alla andra anordningar",
+      body: "<p>Markeringspilar, stolpar, bommar och avstängningar visar <strong>vägens sträckning</strong> i en skarp kurva, ett <strong>hinder</strong> du ska passera, eller att en väg eller ett körfält är <strong>avstängt</strong>.</p>",
     },
   ],
   keyFacts: [
@@ -7765,7 +7879,8 @@ SV.lessons.vehicle = {
         '<li>Fordon med plats för <strong>högst 8 passagerare</strong> utöver föraren.</li>' +
         '<li>Med ett <strong>lätt släp</strong> (totalvikt högst <strong>750 kg</strong>), efter vilken bil som helst som du får köra.</li>' +
         '<li>Med ett <strong>tyngre släp</strong>, om bilens och släpets sammanlagda totalvikt är <strong>högst 3 500 kg</strong>.</li></ul>' +
-        '<p>För tyngre kombinationer behöver du <strong>B96</strong> (kombination upp till 4 250 kg) eller <strong>BE</strong>. Bilens registrering måste också tillåta att den drar släpet.</p>',
+        '<p>För tyngre kombinationer behöver du <strong>B96</strong> (kombination upp till 4 250 kg) eller <strong>BE</strong>. Bilens registrering måste också tillåta att den drar släpet.</p>' +
+        '<p>Exempel: en bil med totalvikten 1 900 kg och en släpvagn med totalvikten 1 400 kg blir tillsammans <strong>3 300 kg</strong>. Det är inte mer än 3 500 kg, så B-körkort räcker. Med en släpvagn på 2 600 kg blir summan 4 500 kg, och då behövs BE.</p>',
     },
     {
       h: 'Prövotiden',
@@ -11909,6 +12024,11 @@ window.STRINGS = {
       }).join('')}</ul>`;
   }
 
+  /** Every sign in one group with its name: the lesson's answer to each "What does this sign mean?" question. */
+  function signList(group) {
+    return `<div class="signlist">${Signs.list().filter((n) => Signs.group(n) === group).map((n) => `<figure>${Signs.svg(n, 64)}<figcaption>${esc(Signs.name(n))}</figcaption></figure>`).join('')}</div>`;
+  }
+
   function viewLesson(id) {
     const t = TOPIC[id]; const l = LESSONS[id];
     if (!t) return viewLessons();
@@ -11918,7 +12038,7 @@ window.STRINGS = {
       <header class="pagehead lesson-head">${topicTile(id, 56)}<p class="eyebrow"><a href="#lessons">${T('nav.lessons')}</a> · ${T('lesson.topicOf', { n: idx + 1 })} · ${l.minutes || 15} min</p><h1 class="large-title">${esc(l.title)}</h1>${l.intro ? `<p class="lede">${esc(l.intro)}</p>` : ''}</header>
       ${lessonStale(id) ? `<p class="note">${icon('lessons')} <span>${T('lesson.updatedNote')}</span></p>` : ''}
       ${l.sections.map((s) => `<section class="lsec"><h2>${esc(s.h)}</h2><div class="prose">${s.body}</div>
-        ${(s.pics || []).length ? `<div class="pics">${s.pics.map((p) => `<figure class="pic">${Scene.render(p)}${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}</section>`).join('')}
+        ${(s.pics || []).length ? `<div class="pics">${s.pics.map((p) => `<figure class="pic">${Scene.render(p)}${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}${s.signGroup ? signList(s.signGroup) : ''}</section>`).join('')}
       <section class="card keyfacts"><h2>${T('lesson.keyFacts')}</h2><ul>${l.keyFacts.map((k) => `<li>${esc(k)}</li>`).join('')}</ul></section>
       <div class="actions">
         <button class="btn filled large" data-act="lessonDone" data-topic="${id}">${lessonRead(id) ? T('lesson.practiseThis') : T('lesson.markRead')}</button>

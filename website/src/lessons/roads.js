@@ -69,7 +69,7 @@ LESSONS.roads = {
         '<li>The sign showing a <strong>steam train</strong>: level crossing <strong>without barriers</strong>. There may be no warning lights either, so slow down, <strong>look and listen</strong> in both directions, and stop if a train is coming.</li>' +
         '<li>At the crossing itself stands the <strong>cross sign</strong> (kryssmärke), a white X with a red border. A <strong>double cross</strong> means there is <strong>more than one track</strong>: another train may come after the first.</li></ul>' +
         '<p>When the <strong>red lights flash</strong> or the barriers start to move, <strong>stop</strong>. Never try to beat the barriers or drive around them. Wait until the barriers are fully up and the lights have gone out.</p>' +
-        '<p><strong>Never stop on the tracks.</strong> Only drive onto a crossing if there is room for your whole car on the other side.</p>' +
+        '<p><strong>Never stop on the tracks.</strong> Only drive onto a crossing if there is room for your whole car on the other side. You may not <strong>park</strong> within <strong>30 m</strong> of a level crossing.</p>' +
         '<p>If your car gets <strong>stuck on the tracks</strong>: get everyone out and <strong>well away from the railway at once</strong>. Then call <strong>112</strong>, or the number shown at the crossing, so trains can be stopped.</p>',
       pics: [{ signs: ['w-level-crossing-gates', 'w-level-crossing'] }],
     },
@@ -91,7 +91,7 @@ LESSONS.roads = {
     'Passing place (M): use the one on your side; never park in it.',
     'Hit a large wild animal: report it to the police and mark the place.',
     'Long steep downhill: lower gear and engine braking. Constant footbrake can overheat the brakes.',
-    'Level crossing: never stop on the tracks; stop when red lights flash. Stuck? Everyone out and away, then call 112.',
+    'Level crossing: never stop on the tracks; stop when red lights flash. No parking within 30 m. Stuck? Everyone out and away, then call 112.',
     'Tunnel fire: engine off, key left in the car, walk to the emergency exit.',
     "Yellow road markings are temporary (for example at roadworks) and apply instead of the white ones.",
   ],

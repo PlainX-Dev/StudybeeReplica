@@ -10,7 +10,8 @@ SV.lessons.vehicle = {
         '<li>Fordon med plats för <strong>högst 8 passagerare</strong> utöver föraren.</li>' +
         '<li>Med ett <strong>lätt släp</strong> (totalvikt högst <strong>750 kg</strong>), efter vilken bil som helst som du får köra.</li>' +
         '<li>Med ett <strong>tyngre släp</strong>, om bilens och släpets sammanlagda totalvikt är <strong>högst 3 500 kg</strong>.</li></ul>' +
-        '<p>För tyngre kombinationer behöver du <strong>B96</strong> (kombination upp till 4 250 kg) eller <strong>BE</strong>. Bilens registrering måste också tillåta att den drar släpet.</p>',
+        '<p>För tyngre kombinationer behöver du <strong>B96</strong> (kombination upp till 4 250 kg) eller <strong>BE</strong>. Bilens registrering måste också tillåta att den drar släpet.</p>' +
+        '<p>Exempel: en bil med totalvikten 1 900 kg och en släpvagn med totalvikten 1 400 kg blir tillsammans <strong>3 300 kg</strong>. Det är inte mer än 3 500 kg, så B-körkort räcker. Med en släpvagn på 2 600 kg blir summan 4 500 kg, och då behövs BE.</p>',
     },
     {
       h: 'Prövotiden',

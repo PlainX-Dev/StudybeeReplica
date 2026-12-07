@@ -31,6 +31,28 @@ for (const [id, l] of Object.entries(ctx.LESSONS)) {
   if (!l.title || !Array.isArray(l.sections) || !l.sections.length) errors.push(`lesson ${id}: needs title + sections`);
   (l.sections || []).forEach((s, i) => { if (!s.h || !s.body) errors.push(`lesson ${id} section ${i}: needs h + body`); (s.pics || []).forEach((p, j) => checkSpec(p, `lesson ${id} s${i} pic${j}`)); });
   if (!Array.isArray(l.keyFacts) || l.keyFacts.length < 3) errors.push(`lesson ${id}: needs 3+ keyFacts`);
+  (l.sections || []).forEach((s, i) => { if (s.signGroup && !ctx.Signs.list().some((n) => ctx.Signs.group(n) === s.signGroup)) errors.push(`lesson ${id} section ${i}: no signs in group "${s.signGroup}"`); });
+}
+// A number in a correct answer ("30 m", "0.2 per mille") must be taught in the topic's lesson, unless the
+// question or its picture shows it. Combination answers ("1, 2 and 4") are exempt.
+if (!only) {
+  const num = (s) => String(s).replace(/(\d)[, ](\d{3})\b/g, '$1$2');
+  const lessonText = (l) => num([l.intro, ...l.sections.map((s) => s.h + ' ' + s.body), ...l.keyFacts].join(' ').replace(/<[^>]+>/g, ' '));
+  for (const q of ctx.QB) {
+    const l = ctx.LESSONS[q.topic]; if (!l) continue;
+    const a = num(q.options[q.answer]); if (/^(\d, )*\d and \d$|^All /.test(a)) continue;
+    const L = lessonText(l), shown = num(q.q + JSON.stringify(q.img || ''));
+    for (const n of a.match(/\d+(?:\.\d+)?/g) || []) {
+      const re = new RegExp(`(^|[^\\d.])${n.replace('.', '\\.')}(?!\\d)`);
+      if (!re.test(L) && !re.test(shown)) errors.push(`${q.id}: the answer's "${n}" is not taught in the ${q.topic} lesson`);
+    }
+  }
+}
+// Every sign is asked about ("What does this sign mean?"), so every sign must be shown with its name in
+// the Signs lesson: a section with signGroup lists all signs of that group.
+if (!only && ctx.LESSONS.signs) {
+  const taught = new Set(ctx.LESSONS.signs.sections.map((s) => s.signGroup).filter(Boolean));
+  for (const n of ctx.Signs.list()) if (!taught.has(ctx.Signs.group(n))) errors.push(`sign ${n}: its group "${ctx.Signs.group(n)}" is not taught in the Signs lesson`);
 }
 // Swedish overlays (src/sv/): every question, lesson, plan day, topic and sign must have Swedish text
 // in the same shape as the English, or the app silently falls back to English.

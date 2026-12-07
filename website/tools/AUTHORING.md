@@ -127,3 +127,9 @@ LESSONS.priority = {
   keyFacts: ['Short, testable facts. 5–10 of them.'],
 };
 ```
+
+Every question must be answerable from its topic's lesson: if you add a question, add the fact it tests
+to the lesson (English and Swedish). `validate.js` fails when a number in a correct answer is not in the
+lesson. A section with `signGroup: 'Warning signs'` (any group from the sign library) lists every sign in
+that group with its name; the Signs lesson has one for each group, so every sign question is covered, and
+`validate.js` fails if a new sign's group has no such section.

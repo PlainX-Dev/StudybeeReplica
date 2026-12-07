@@ -43,6 +43,54 @@ SV.lessons.signs = {
         'Där ingen hastighetsbegränsning är skyltad är bashastigheten <strong>50 km/h</strong> inom tättbebyggt område och <strong>70 km/h</strong> utanför. ' +
         'Märket <strong>M</strong> visar en mötesplats på en smal väg; parkera aldrig där.</p>',
     },
+    {
+      h: "Alla varningsmärken",
+      body: "<p>Varningsmärken är <strong>trianglar med spetsen uppåt</strong>, med röd kant och gul botten. De varnar för en fara längre fram, till exempel en kurva, en korsning, djur, barn eller en plankorsning. De ändrar inte reglerna i sig: sänk farten och var beredd på det märket visar.</p>" +
+        "<p>En tilläggstavla under märket kan visa hur långt det är till faran eller hur lång sträckan är. Lär dig alla märken nedan: på provet visas ett märke och du får svara på vad det betyder.</p>",
+    },
+    {
+      h: "Alla väjningspliktsmärken",
+      body: "<p>Väjningspliktsmärken visar <strong>vem som ska lämna företräde</strong>: i nästa korsning (väjningsplikt, stopplikt, huvudled) eller på en smal sträcka där bara en riktning får plats åt gången.</p>",
+    },
+    {
+      h: "Alla förbudsmärken",
+      body: "<p>Förbudsmärken är oftast <strong>runda med röd kant</strong>. De visar vad du <strong>inte får göra</strong>: köra in, svänga, köra om, stanna eller parkera, köra fortare än gränsen, eller köra ett fordon som är för tungt, brett, högt eller långt. Många gäller bara vissa fordon, som symbolen visar.</p>" +
+        "<p>Samma märke med symbolen <strong>i grått, överstruken med svarta snedstreck</strong>, visar var förbudet <strong>upphör</strong>.</p>",
+    },
+    {
+      h: "Alla påbudsmärken",
+      body: "<p>Påbudsmärken är <strong>runda och blå</strong>. De visar vad du <strong>måste göra</strong>: vilket håll du ska köra, vilken sida av en refug du ska passera, eller att en bana eller ett körfält bara är för vissa trafikanter, till exempel en cykelbana eller en gångbana.</p>",
+    },
+    {
+      h: "Alla anvisningsmärken",
+      body: "<p>Anvisningsmärken är oftast <strong>blå rektanglar</strong>. De märker ut särskilda vägar och platser och de regler som hör till dem: motorväg, motortrafikled, tättbebyggt område, enkelriktad väg, gågata, gångfartsområde, busshållplats, parkering med mera. Ett märke med rött snedstreck visar var vägtypen eller zonen <strong>upphör</strong>.</p>",
+    },
+    {
+      h: "All vägvisning",
+      body: "<p>Vägvisningsmärken <strong>visar vägen</strong>: till orter och vägar, vilket körfält du ska välja före en korsning, var körfält tillkommer eller upphör, trafikplatsnummer, vägnummer och omledningar.</p>",
+    },
+    {
+      h: "Alla serviceskyltar och turistskyltar",
+      body: "<p>Serviceskyltar visar vägen till sådant du kan behöva under resan, till exempel <strong>drivmedel, laddning, rastplatser, mat, toaletter och övernattning</strong>. Turistskyltar visar sevärdheter och turistvägar.</p>",
+    },
+    {
+      h: "Alla tilläggstavlor",
+      body: "<p>En tilläggstavla är en vit skylt <strong>under ett märke</strong>. Den begränsar eller förklarar märket: avståndet till det märket visar, hur lång sträckan är, vilka tider eller dagar det gäller, vilka fordon det gäller, en avgift, parkeringsskiva eller hur länge du får parkera. En tilläggstavla gäller bara det märke den sitter under.</p>",
+    },
+    {
+      h: "Alla trafiksignaler",
+      body: "<p><strong>Rött</strong>: stopp. <strong>Rött och gult</strong>: grönt kommer snart, men vänta. <strong>Grönt</strong>: kör om vägen är fri. <strong>Gult</strong>: stanna, om du inte är för nära för att kunna stanna säkert. <strong>Blinkande gult</strong>: signalerna reglerar inte trafiken, så följ vägmärkena och var extra försiktig.</p>" +
+        "<p>Signaler med ett <strong>S</strong> eller ett streck är för bussar och spårvagnar. Körfältssignaler ovanför vägen visar om ett körfält är öppet: ett <strong>rött kryss</strong> betyder att körfältet är stängt för dig. <strong>Blinkande röda ljus</strong>, till exempel vid en plankorsning eller en öppningsbar bro, betyder stopp.</p>",
+    },
+    {
+      h: "Alla vägmarkeringar",
+      body: "<p>Vägmarkeringar är linjer och symboler på vägen. <strong>Linjer längs vägen</strong> skiljer körfält åt och visar var du får korsa: streckade linjer får du korsa, en heldragen linje får du inte. <strong>Linjer tvärs över vägen</strong> visar var du ska stanna eller lämna företräde, och var gående och cyklister korsar. Pilar och symboler visar vart ett körfält går och vem det är till för.</p>" +
+        "<p><strong>Gula</strong> markeringar är antingen tillfälliga (de gäller i stället för de vita, till exempel vid vägarbete) eller förbjuder stannande och parkering längs kanten.</p>",
+    },
+    {
+      h: "Alla andra anordningar",
+      body: "<p>Markeringspilar, stolpar, bommar och avstängningar visar <strong>vägens sträckning</strong> i en skarp kurva, ett <strong>hinder</strong> du ska passera, eller att en väg eller ett körfält är <strong>avstängt</strong>.</p>",
+    },
   ],
   keyFacts: [
     'Varningsmärken är gula trianglar med röd kant.',

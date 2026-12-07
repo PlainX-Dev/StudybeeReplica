@@ -53,7 +53,7 @@ SV.lessons.roads = {
         '<li>Märket med ett <strong>ånglok</strong>: plankorsning <strong>utan bommar</strong>. Det kan också saknas ljussignaler, så sänk farten, <strong>titta och lyssna</strong> åt båda hållen och stanna om ett tåg kommer.</li>' +
         '<li>Vid själva korsningen står <strong>kryssmärket</strong>, ett vitt kryss med röd kant. Ett <strong>dubbelt kryss</strong> betyder att det finns <strong>mer än ett spår</strong>: ett tåg till kan komma efter det första.</li></ul>' +
         '<p>När de <strong>röda ljusen blinkar</strong> eller bommarna börjar röra sig ska du <strong>stanna</strong>. Försök aldrig hinna före bommarna och kör aldrig runt dem. Vänta tills bommarna är helt uppe och ljusen har slocknat.</p>' +
-        '<p><strong>Stanna aldrig på spåret.</strong> Kör bara ut på en plankorsning om det finns plats för hela bilen på andra sidan.</p>' +
+        '<p><strong>Stanna aldrig på spåret.</strong> Kör bara ut på en plankorsning om det finns plats för hela bilen på andra sidan. Du får inte <strong>parkera</strong> inom <strong>30 meter</strong> från en plankorsning.</p>' +
         '<p>Om bilen <strong>fastnar på spåret</strong>: få ut alla och <strong>långt bort från järnvägen direkt</strong>. Ring sedan <strong>112</strong>, eller numret som står vid korsningen, så att tågen kan stoppas.</p>',
     },
     {
@@ -74,7 +74,7 @@ SV.lessons.roads = {
     'Mötesplats (M): använd den på din sida; parkera aldrig där.',
     'Kör du på ett stort vilt djur: anmäl det till polisen och märk ut platsen.',
     'Lång, brant nedförsbacke: lägre växel och motorbroms. Att bromsa hela tiden med fotbromsen kan överhetta bromsarna.',
-    'Plankorsning: stanna aldrig på spåret; stanna när de röda ljusen blinkar. Fast? Alla ut och bort, ring sedan 112.',
+    'Plankorsning: stanna aldrig på spåret; stanna när de röda ljusen blinkar. Ingen parkering inom 30 m. Fast? Alla ut och bort, ring sedan 112.',
     'Brand i tunnel: stäng av motorn, lämna nyckeln i bilen och gå till nödutgången.',
     "Gula vägmarkeringar är tillfälliga (till exempel vid vägarbete) och gäller i stället för de vita.",
   ],

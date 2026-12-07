@@ -1,6 +1,6 @@
 LESSONS.signs = {
   title: 'Road signs and road markings',
-  minutes: 27,
+  minutes: 50,
   updated: '2026-10-22T14:00:00Z',
   intro: 'Signs and markings tell you what you must do, what you must not do and what lies ahead. On the test you must recognise them quickly, so learn the shapes and colours first and the details second.',
   sections: [
@@ -49,6 +49,65 @@ LESSONS.signs = {
         'Where no speed limit is signed, the basic limit is <strong>50 km/h</strong> in built-up areas and <strong>70 km/h</strong> outside them. ' +
         'The <strong>M</strong> sign marks a passing place on a narrow road; never park there.</p>',
       pics: [{ signs: ['pedestrian-zone', 'meeting-place', 'ped-crossing', 'bike-crossing'], labels: ['Walking-pace zone', 'Passing place', 'Pedestrian crossing', 'Cycle crossing'] }],
+    },
+    {
+      h: "Every warning sign",
+      body: "<p>Warning signs are <strong>triangles pointing up</strong>, with a red border and a yellow face. They tell you about a danger ahead, such as a bend, a junction, animals, children or a level crossing. They do not change the rules by themselves: slow down and be ready for what the sign shows.</p>" +
+        "<p>A plate under the sign can say how far away the danger is, or how long the stretch is. Learn every sign below: on the test you are shown one and asked what it means.</p>",
+      signGroup: "Warning signs",
+    },
+    {
+      h: "Every priority sign",
+      body: "<p>Priority signs tell you <strong>who gives way</strong>: at the next junction (give way, stop, priority road) or on a narrow stretch where only one direction fits at a time.</p>",
+      signGroup: "Priority signs",
+    },
+    {
+      h: "Every prohibition sign",
+      body: "<p>Prohibition signs are mostly <strong>round with a red border</strong>. They tell you what you <strong>must not do</strong>: drive in, turn, overtake, stop or park, drive faster than the limit, or drive a vehicle that is too heavy, wide, high or long. Many apply only to certain vehicles, shown by the symbol.</p>" +
+        "<p>The same sign with the symbol <strong>greyed out and crossed by black diagonal lines</strong> marks where the ban <strong>ends</strong>.</p>",
+      signGroup: "Prohibition signs",
+    },
+    {
+      h: "Every mandatory sign",
+      body: "<p>Mandatory signs are <strong>round and blue</strong>. They tell you what you <strong>must do</strong>: which way to drive, which side of an island to pass, or that a path or lane is only for certain road users, such as a cycle path or a footpath.</p>",
+      signGroup: "Mandatory signs",
+    },
+    {
+      h: "Every information sign",
+      body: "<p>Information signs (anvisningsmärken) are mostly <strong>blue rectangles</strong>. They mark special roads and places and the rules that come with them: motorway, expressway, built-up area, one-way road, pedestrian street, walking-pace zone, bus stop, parking and more. A sign with a red diagonal bar marks where the road type or zone <strong>ends</strong>.</p>",
+      signGroup: "Information signs",
+    },
+    {
+      h: "Every direction sign",
+      body: "<p>Direction signs (vägvisning) <strong>show the way</strong>: to places and roads, which lane to use before a junction, where lanes are added or end, junction numbers, road numbers and diversions.</p>",
+      signGroup: "Direction signs",
+    },
+    {
+      h: "Every service and tourist sign",
+      body: "<p>Service signs point to things you may need on the way, such as <strong>fuel, charging, rest areas, food, toilets and places to stay</strong>. Tourist signs show sights and tourist routes.</p>",
+      signGroup: "Service and tourist signs",
+    },
+    {
+      h: "Every supplementary plate",
+      body: "<p>A supplementary plate (tilläggstavla) is a white plate <strong>under a sign</strong>. It limits or explains that sign: the distance to what the sign shows, how long the stretch is, which times or days it applies, which vehicles it applies to, a fee, a parking disc or a time limit for parking. A plate only applies to the sign it is under.</p>",
+      signGroup: "Supplementary plates",
+    },
+    {
+      h: "Every traffic signal",
+      body: "<p><strong>Red</strong>: stop. <strong>Red and yellow</strong>: green is coming, but wait. <strong>Green</strong>: drive if the way is clear. <strong>Yellow</strong>: stop, unless you are too close to stop safely. <strong>Flashing yellow</strong>: the lights are not controlling traffic, so follow the signs and take extra care.</p>" +
+        "<p>Signals with an <strong>S</strong> or a bar are for buses and trams. Lane signals over the road show whether a lane is open: a <strong>red cross</strong> means the lane is closed to you. <strong>Flashing red lights</strong>, for example at a level crossing or a bridge that opens, mean stop.</p>",
+      signGroup: "Traffic signals",
+    },
+    {
+      h: "Every road marking",
+      body: "<p>Road markings are lines and symbols on the road. <strong>Lines along the road</strong> divide lanes and show where you may cross: dashed lines may be crossed, a solid line may not. <strong>Lines across the road</strong> show where to stop or give way, and where pedestrians and cyclists cross. Arrows and symbols show which way a lane goes and who it is for.</p>" +
+        "<p><strong>Yellow</strong> markings are either temporary (they apply instead of the white ones, for example at roadworks) or ban stopping and parking along the kerb.</p>",
+      signGroup: "Road markings",
+    },
+    {
+      h: "Every other traffic device",
+      body: "<p>Marker arrows, posts, barriers and closures show the <strong>line of the road</strong> in a sharp bend, an <strong>obstacle</strong> you must pass, or that a road or lane is <strong>closed</strong>.</p>",
+      signGroup: "Other traffic devices",
     },
   ],
   keyFacts: [
